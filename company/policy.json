@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "autonomy": {
+    "_comment": "auto_merge_paths だけを変更し、検査を通った PR は自動マージされる。それ以外は人間の承認(マージ)が必要。このファイル自体は保護パスなので、AI は自分の権限を広げられない。",
+    "auto_merge_paths": [
+      "company/STATE.md",
+      "company/board/**",
+      "company/log/**",
+      "company/outbox/**",
+      "company/inbox/processed/**",
+      "company/reviews/**",
+      "company/research/**",
+      "products/**"
+    ],
+    "append_only_paths": [
+      "company/log/**",
+      "company/reviews/**"
+    ],
+    "removable_paths": [
+      "company/inbox/*"
+    ],
+    "protected_paths": [
+      "CLAUDE.md",
+      "README.md",
+      ".claude/**",
+      ".github/**",
+      "ops/**",
+      "tests/**",
+      "company/policy.json",
+      "company/CHARTER.md",
+      "company/HALT",
+      "company/DASHBOARD.md",
+      "company/metrics/**",
+      "company/inbox/*",
+      "reports/**",
+      "research_notes/**"
+    ]
+  },
+  "budget": {
+    "max_heartbeats_per_day": 2,
+    "max_open_prs": 3,
+    "max_task_attempts": 3,
+    "max_new_tasks_per_planning": 3,
+    "max_files_changed_per_pr": 40
+  },
+  "guard": {
+    "_comment": "public_paths(外に出る文章)に banned_patterns が含まれると検査に落ちる。景品表示法・各販売基盤の禁止事項(一攫千金・収入保証の訴求)と、調査で確認した情報商材型の表現を避けるため。",
+    "public_paths": [
+      "products/**",
+      "site/**",
+      "content/**"
+    ],
+    "banned_patterns": [
+      "誰でも(?:簡単に|かんたんに|すぐに)?.{0,4}(?:稼げ|儲か|儲け)",
+      "(?:放置|ほったらかし|何もしなくても|何もせず|寝ている間に|全自動で).{0,12}(?:稼|儲|収益化|月収|収入)",
+      "(?:絶対|必ず|確実)に?.{0,6}(?:稼げ|儲か|利益が出|収益化でき)",
+      "(?:月収|月商|年収|年商|月)\\s*\\d+\\s*(?:万|億)円?.{0,12}(?:保証|確約|約束|達成でき|稼げ)",
+      "元本保証",
+      "不労所得",
+      "ノーリスク",
+      "guaranteed\\s+(?:income|profit|returns?|earnings)",
+      "get\\s+rich\\s+quick",
+      "passive\\s+income\\s+(?:guaranteed|on\\s+autopilot)",
+      "(?:がん|癌|糖尿病|うつ病|アトピー).{0,10}(?:治る|治せ|完治|治り)",
+      "飲むだけで.{0,8}(?:痩せ|やせ)"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "T-0001",
+  "title": "事業モデルと販売基盤を決める",
+  "role": "human",
+  "status": "todo",
+  "priority": 1,
+  "attempts": 0,
+  "acceptance": [
+    "company/CHARTER.md の「事業」欄に、選んだ事業モデル・対象顧客・販売基盤が書かれている",
+    "company/CHARTER.md に90日の目標と撤退基準が書かれている"
+  ],
+  "depends_on": [],
+  "created": "2026-12-16",
+  "updated": "2026-12-16"
+}

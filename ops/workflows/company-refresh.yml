@@ -1,0 +1,51 @@
+name: Company refresh
+
+# main の KPI スナップショット(company/metrics/)とダッシュボード(company/DASHBOARD.md)を
+# 機械的に書き直す。数字とダッシュボードを書くのはこのワークフローだけで、AI社員は書けない(保護パス)。
+# 売上・アクセスの取得元を接続するときは、このワークフローに取得ステップを足す。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * *' # 毎日 06:17 JST。定期実行が止まっていても現状を更新する
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: company-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Snapshot metrics and render dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls?state=all&per_page=50" > "$RUNNER_TEMP/prs.json"
+          node ops/cli.mjs metrics --prs "$RUNNER_TEMP/prs.json"
+          node ops/cli.mjs dashboard --prs "$RUNNER_TEMP/prs.json"
+          node ops/cli.mjs validate
+      - name: Commit if changed
+        run: |
+          git add company/metrics company/DASHBOARD.md
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(company): refresh metrics and dashboard"
+          # GITHUB_TOKEN による push は他のワークフローを起動しないので、ループしない
+          git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
