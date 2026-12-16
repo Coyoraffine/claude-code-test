@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI社員の事業モデルと導入手順</title>
+<meta name="claude:search" content="AI社員(Claude Code の定期実行で動く小さな事業体)について、所有者が決める2つの事項を説明する日本語の決裁資料。事業モデル3案の比較と推奨、Pull Request の中身、マージ後の手順、1回の実行の流れ図、安全装置と止め方を1ページにまとめている。読むだけのページで、入力欄はない。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* レイアウト: 1カラムの決裁資料。本文は 44rem、比較表と図だけ横に広げる。朱色は「あなたの承認」だけに使う。 */
+  --paper: #f4f5f8;
+  --surface: #ffffff;
+  --ink: #18212f;
+  --muted: #586474;
+  --line: #d3d8e0;
+  --accent: #2a4d8f;
+  --accent-soft: #e5ebf7;
+  --seal: #c0392d;
+  --seal-soft: #fbeae8;
+  --ok: #2b7654;
+  --warn: #8f5d00;
+  --font-display: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+    --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+  --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.85; font-feature-settings: "palt";
+}
+main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
+.col { max-width: 44rem; display: flex; flex-direction: column; gap: 1rem; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); font-weight: 900; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 900; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+strong { font-weight: 600; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; line-height: 1.7; }
+
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+.lead { font-size: 1.06rem; }
+.kicker { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--seal); letter-spacing: 0.08em; }
+
+/* 証拠の強さ */
+.ev { display: inline-block; font-size: 0.72rem; line-height: 1; padding: 0.3em 0.55em; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; vertical-align: 0.12em; font-family: var(--font-body); font-weight: 500; }
+.ev--a { border-color: var(--ok); color: var(--ok); }
+.ev--c { border-style: dashed; }
+
+/* 冒頭: 決めること */
+.ask { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.ask a { display: flex; gap: 0.9rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--seal); border-radius: 8px; padding: 1rem 1.1rem; color: inherit; text-decoration: none; min-width: 0; }
+.ask a:hover { border-color: var(--seal); }
+.ask .n { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1.1; color: var(--seal); }
+.ask b { font-family: var(--font-display); font-weight: 700; display: block; text-wrap: balance; }
+.settled { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem; color: var(--muted); }
+.settled span b { color: var(--ink); font-weight: 600; }
+
+/* 調査の要点 */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.facts > div { background: var(--surface); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.facts .big { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.facts p { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+
+/* 事業モデルの案 */
+.options { display: flex; flex-direction: column; gap: 1.25rem; }
+.option { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.25rem 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+.option--pick { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.option header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; }
+.option .letter { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--accent); line-height: 1; }
+.tag { font-size: 0.75rem; font-weight: 600; background: var(--accent); color: var(--surface); padding: 0.25em 0.7em; border-radius: 999px; line-height: 1.4; }
+.option dl { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; border-top: 1px solid var(--line); }
+.option dt, .option dd { margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; line-height: 1.75; }
+.option dt { font-weight: 600; color: var(--muted); padding-right: 1em; }
+.option dl > :nth-last-child(-n+2) { border-bottom: 0; }
+@media (max-width: 34rem) {
+  .option dl { grid-template-columns: 1fr; }
+  .option dt { border-bottom: 0; padding-bottom: 0; }
+  .option dl > :nth-last-child(2) { border-bottom: 0; }
+}
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.9rem; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-display); font-weight: 700; background: var(--accent-soft); }
+tbody th { font-weight: 600; color: var(--muted); white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+.good { color: var(--ok); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.note--seal { border-left-color: var(--seal); background: var(--seal-soft); }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* だれがやるか */
+.who { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 3.4rem; height: 3.4rem; border-radius: 50%; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; line-height: 1.15; text-align: center; border: 2px solid var(--line); color: var(--muted); background: var(--surface); }
+.who--you { border-color: var(--seal); color: var(--seal); transform: rotate(-6deg); }
+.who--ai { border-color: var(--accent); color: var(--accent); }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.steps li:last-child { border-bottom: 0; }
+.steps .body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.steps .body p { font-size: 0.93rem; line-height: 1.75; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.pair > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.pair h3 { font-size: 0.98rem; }
+.pair ul { font-size: 0.93rem; line-height: 1.75; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+figure .frame { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 0.75rem; display: flex; justify-content: center; }
+figure svg { width: 100%; max-width: 27rem; height: auto; font-family: var(--font-body); }
+figcaption { font-size: 0.88rem; line-height: 1.7; color: var(--muted); max-width: 44rem; }
+
+.branch { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: stretch; }
+.branch > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; font-size: 0.92rem; line-height: 1.7; }
+.branch .arrow { border: 0; background: none; padding: 0; justify-content: center; align-items: center; text-align: center; color: var(--seal); font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; }
+.branch .arrow i { font-style: normal; font-size: 1.5rem; line-height: 1; }
+@media (max-width: 38rem) { .branch { grid-template-columns: 1fr; } .branch .arrow i { transform: rotate(90deg); } }
+
+footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="col">
+  <p class="eyebrow">決裁資料 · 2026-12-16 · リポジトリ coyoraffine/claude-code-test</p>
+  <h1>AI社員の事業モデルと導入手順</h1>
+  <p class="lead">調査と土台づくりが終わりました。ここから先は、あなたにしか決められないことが2つあります。それぞれの中身と、決めたあとに何が起きるかを説明します。</p>
+</header>
+
+<section class="col" style="max-width:none" aria-label="決めていただくこと">
+  <div class="ask">
+    <a href="#model"><span class="n">1</span><span><b>どの事業を AI社員に任せるか</b><span class="small muted">3つの案を比べます。私の推奨は A です。</span></span></a>
+    <a href="#pr"><span class="n">2</span><span><b>土台を本番に入れる申請(Pull Request)を作ってよいか</b><span class="small muted">作っても、あなたがマージするまで何も変わりません。</span></span></a>
+  </div>
+  <div class="settled">
+    <span>決定済み: <b>実行は1日2回</b></span>
+    <span>決定済み: <b>モデルは Sonnet 5.5</b></span>
+    <span>現時点: <b>定期実行は未設定、公開・販売・支出はゼロ</b></span>
+  </div>
+</section>
+
+<section class="col" style="max-width:none">
+  <div class="col">
+    <h2>前提: 調査でわかったこと</h2>
+    <p>「AI社員が勝手に働いて、人間は何もしなくても収益が出る」ことを、第三者が確かめられる形で示した事例は見つかりませんでした。うまくいかなかった事例に共通するのは、作る力ではなく<strong>買い手を連れてくる力(集客)</strong>の不足です。</p>
+  </div>
+  <div class="facts">
+    <div><span class="big">0件</span><p>国内外で検証できた「人間が何もしない収益化」の事例。日本語圏では、AI社員による継続売上の公開証拠も見つかっていません。</p></div>
+    <div><span class="big">15事業中 0</span><p>2026年11〜12月の実験で黒字になった数。各 $1,000 を渡して77時間運営させ、売上は合計 $825.91。<span class="ev">要約経由</span></p></div>
+    <div><span class="big">月 $32〜261</span><p>決済データの読み取りで検証された「エージェント運営」事業の売上。<span class="ev">要約経由</span></p></div>
+    <div><span class="big">$2,649</span><p>Anthropic 自身の店舗実験(第2期)の売上。目標は $15,000。仕入れの承認と補充は人間でした。<span class="ev ev--a">一次確認</span></p></div>
+  </div>
+  <div class="col">
+    <p>大きな金額が動いているのは、「AI社員の作り方」を教材やスクールとして売る側と、人間が読者や顧客を握ったうえで AI を道具に使う事業です。そこで設計の方針を次の2点に置きました。</p>
+    <ul class="plain">
+      <li><strong>買い手が最初から集まっている場所で売る。</strong>集客をゼロから作る型は選ばない。</li>
+      <li><strong>人間の仕事を「承認」だけに絞る。</strong>ゼロにはしない。公開や出品の最終判断はあなたが持つ。</li>
+    </ul>
+    <p class="small muted"><span class="ev ev--a">一次確認</span> は公式ページの本文を直接読んだ事実、<span class="ev">要約経由</span> は検索結果の要約から得た数字で原典と未照合、<span class="ev ev--c">自己申告</span> は当事者が公表した数字です。要約経由と自己申告は桁の目安として読んでください。</p>
+  </div>
+</section>
+
+<section id="model" class="col" style="max-width:none">
+  <div class="col">
+    <p class="kicker">決めていただくこと 1</p>
+    <h2>どの事業を AI社員に任せるか</h2>
+    <p>調査では14種類の収益モデルを比べ、「AI が作業の9割以上を回せる」「既存の読者がいなくても始められる」「規約違反や停止のリスクが低い」「売上や利用状況を機械的に読める」の4条件で絞りました。残ったのが次の3案です。</p>
+  </div>
+
+  <div class="options">
+    <article class="option option--pick">
+      <header><span class="letter">A</span><h3>Apify Store で小さな自動化ツールを売る</h3><span class="tag">推奨</span></header>
+      <p>Apify Store は、開発者や企業がデータ取得・変換などの小さなツール(Actor と呼ばれます)を探して実行するマーケットです。利用者は使った分だけ Apify に支払い、その一部が作者に分配されます。</p>
+      <dl>
+        <dt>売るもの</dt><dd>用途を絞った自動化ツール。候補の例: 自分のサイトのリンク切れを調べるツール、サイトマップからページ一覧を作るツール、政府統計などの公開データを取り出すツール。規約リスクを避けるため、<strong>公式 API・公開データ・利用者自身のサイト</strong>を対象にしたものに限ります。</dd>
+        <dt>買い手の来かた</dt><dd>ストア内の検索と、Apify を API で使っている既存の利用者。集客がマーケットに内蔵されています。</dd>
+        <dt>お金の流れ</dt><dd>利用量に応じた課金。Apify の手数料は収益の <span class="num">20%</span> で、収益がなければ請求もありません <span class="ev ev--a">一次確認</span>。受け取りは月次で、最低額は PayPal / Wise なら <span class="num">$20</span> <span class="ev">要約経由</span>。ツールの実行コストが価格を上回ると赤字になるため、価格設定は検査対象にします。</dd>
+        <dt>AI社員の仕事</dt><dd>需要の調査、ツールの実装とテスト、説明文の作成、利用状況と収益の確認、不具合の修正。</dd>
+        <dt>あなたの仕事</dt><dd>初回: Apify のアカウント開設、受取口座の設定、API トークンの登録(専用フォームに入力。私には値が見えません)。継続: 新しいツールの公開と価格変更の承認。</dd>
+        <dt>弱点</dt><dd>ストアで人気があるのは他社サイトのスクレイピング系ですが、規約と法務のリスクが高いので扱いません。その分、需要は小さくなる見込みです。Apify 上の収益の中央値と、日本語圏向けの需要は確認できていません。</dd>
+        <dt>実測</dt><dd>有料化から3日で利益 <span class="num">$14.12</span>。別の開発者は初公開から3か月で利用者64人・月 <span class="num">$200</span>。<span class="ev ev--c">自己申告</span></dd>
+      </dl>
+    </article>
+
+    <article class="option">
+      <header><span class="letter">B</span><h3>開発者向けのデジタル商品を売る</h3></header>
+      <p>テンプレートやコード一式を、Polar などの販売代行サービスで売ります。販売代行サービスが税務上の販売者になるため、個人でも扱いやすい型です。</p>
+      <dl>
+        <dt>売るもの</dt><dd>今回作った「承認ゲート付きの定期実行エージェント運用テンプレート」など。すでに実物があるので、追加の開発はほぼ不要です。</dd>
+        <dt>買い手の来かた</dt><dd><strong>内蔵されていません。</strong>公開リポジトリと、あなた自身による告知(X や Zenn への投稿)が頼りです。</dd>
+        <dt>お金の流れ</dt><dd>買い切り販売。Polar の手数料は <span class="num">5% + 50¢</span> <span class="ev ev--a">一次確認</span>。日本への支払いに対応していますが、個人で登録できるかは未確認です。</dd>
+        <dt>AI社員の仕事</dt><dd>商品の整備、説明文、販売ページの下書き、売上の確認、告知文の下書き。</dd>
+        <dt>あなたの仕事</dt><dd>初回: アカウント開設と本人確認。継続: <strong>告知の投稿</strong>と公開の承認。</dd>
+        <dt>弱点</dt><dd>集客がないと売上0円が普通です。また各社の規約は「稼ぐ方法」そのものの販売を禁じているため、開発ツールとして売り、収入を連想させる訴求はできません。</dd>
+        <dt>実測</dt><dd>Gumroad では商品の <span class="num">44%</span> が売上 $0(推定値)。個人開発プロダクトの集計では、収益があるものの中央値が30日で <span class="num">$169</span>。<span class="ev">要約経由</span></dd>
+      </dl>
+    </article>
+
+    <article class="option">
+      <header><span class="letter">C</span><h3>無料の Web ツールを公開し、有料版へ誘導する</h3></header>
+      <p>計算機や変換ツールのように、訪問者が自分で操作する無料ツールを公開し、広告や有料版で収益化します。</p>
+      <dl>
+        <dt>売るもの</dt><dd>無料ツールの上位版、または広告枠。</dd>
+        <dt>買い手の来かた</dt><dd>検索エンジンからの流入。育つまで数か月かかり、2026年は AI による要約表示の影響で検索流入そのものが減っています。操作型のツールは要約で代替されにくい、というのが選ぶ理由です。</dd>
+        <dt>お金の流れ</dt><dd>広告収入か、B と同じ販売代行サービス経由の販売。</dd>
+        <dt>AI社員の仕事</dt><dd>ツールの実装、テスト、ページ作成、アクセス状況の確認。</dd>
+        <dt>あなたの仕事</dt><dd>初回: ホスティングのアカウント開設(GitHub Pages は商取引が主目的のサイトに使えない規約です <span class="ev ev--a">一次確認</span>)、広告なら審査の申請。継続: 公開の承認。</dd>
+        <dt>弱点</dt><dd>3案の中で最初の売上までが最も遅い。単体では弱く、B の集客装置として組み合わせるのが前提です。</dd>
+        <dt>実測</dt><dd>無料ツールサイトで月 <span class="num">$90</span> の報告。<span class="ev ev--c">自己申告</span></dd>
+      </dl>
+    </article>
+  </div>
+
+  <div class="scroll" tabindex="0" role="region" aria-label="3案の比較表">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">A: Apify Store</th><th scope="col">B: デジタル商品</th><th scope="col">C: 無料ツール</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">集客</th><td class="good">マーケットに内蔵</td><td class="bad">なし(あなたの告知次第)</td><td class="bad">検索頼み(数か月)</td></tr>
+        <tr><th scope="row">AI が回せる範囲</th><td class="good">広い(公開・更新・収益確認まで API あり)</td><td>中(告知は人間)</td><td>中(流入は待つしかない)</td></tr>
+        <tr><th scope="row">規約・法務リスク</th><td>中(対象を限定して下げる)</td><td class="good">低(訴求表現に制約)</td><td class="good">低</td></tr>
+        <tr><th scope="row">最初の売上まで</th><td class="good">数日〜数週間の報告あり</td><td>告知次第</td><td class="bad">数か月</td></tr>
+        <tr><th scope="row">あなたの継続作業</th><td class="good">公開・価格の承認</td><td class="bad">承認 + 告知の投稿</td><td>公開の承認</td></tr>
+        <tr><th scope="row">追加で要る登録</th><td>Apify、受取口座</td><td>Polar、本人確認</td><td>ホスティング、広告審査や販売代行</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <div class="note">
+      <h3>推奨は A です</h3>
+      <p>検証できた失敗事例の主因は集客でした。3案のうち、集客を自分で作らなくてよいのは A だけです。売上と利用状況を API で読めるので、AI社員が「数字を見て直す」循環を回せます。手数料は売上が出たときだけかかります。</p>
+      <p>B は捨てる案ではありません。商品の実物がすでにあるので、A を回しながら後から出品だけ足せます。</p>
+    </div>
+    <p><strong>期待値は低く置いてください。</strong>調査担当の見立ては「初月は $0〜数十ドル、3〜6か月で月数千〜数万円に届けば上位」です。Claude の利用料を回収できない可能性のほうが高い、という前提で始め、あらかじめ撤退の基準(例: 開始90日で検証済みの売上が0円なら、やり方を変えるか止める)を決めておくことを勧めます。</p>
+    <details>
+      <summary>選ばなかった型と理由</summary>
+      <ul class="plain small" style="margin-top:0.6rem">
+        <li>SEO 記事の量産: 2026年に検索エンジンのスパム対策が3回入り、AI 量産サイトの多くが流入を失いました。</li>
+        <li>顔出しなしの動画チャンネル: 量産型コンテンツは収益化の対象外になり、チャンネル削除の事例もあります。</li>
+        <li>Kindle 出版: AI 利用の申告義務と出版数の上限があり、公式の出品 API がありません。</li>
+        <li>X の収益分配: 旧制度は2026年9月に終了し、後継は自動生成の投稿を対象外にしています。</li>
+        <li>note の量産、公開バウンティ、ニュースレター: いずれも量産への締め付けか、人間の読者基盤が前提です。</li>
+      </ul>
+      <p class="small muted" style="margin-top:0.5rem">この一覧の根拠は大半が <span class="ev">要約経由</span> です。</p>
+    </details>
+  </div>
+</section>
+
+<section id="pr" class="col" style="max-width:none">
+  <div class="col">
+    <p class="kicker">決めていただくこと 2</p>
+    <h2>土台を本番に入れる申請(Pull Request)を作ってよいか</h2>
+    <p>Pull Request(PR)は、<strong>「作業用の場所にある変更を、本番に取り込んでよいですか」と伺う申請書</strong>です。作成しただけでは本番は1文字も変わりません。あなたが GitHub の画面で Merge ボタンを押したときに、初めて取り込まれます。私がマージすることはありません。</p>
+  </div>
+
+  <div class="branch" aria-label="いまの状態">
+    <div><h3>作業ブランチ</h3><span class="muted small"><code>claude/vigilant-cori-6yqs1g</code></span><span>今回作った土台一式が入っています。保存済みで、誰でも読める状態です(公開リポジトリのため)。</span></div>
+    <div class="arrow"><i aria-hidden="true">→</i>PR = 取り込みの申請<br>あなたの Merge で成立</div>
+    <div><h3>本番(main)</h3><span class="muted small">定期実行が毎回ここを読む</span><span>いまは README と <code>hello.py</code> と既存の設定だけ。AI社員の仕組みはまだ入っていません。</span></div>
+  </div>
+
+  <div class="col">
+    <h3>PR に入っているもの</h3>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="PR に入っているもの">
+    <table>
+      <thead><tr><th scope="col">なに</th><th scope="col">場所</th><th scope="col">役割</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">憲法</th><td><code>CLAUDE.md</code></td><td>AI社員が必ず守る13のルール。公開や支払いを自分でしない、数字を作らない、収入を約束する表現を書かない、自分の権限を広げない、など。</td></tr>
+        <tr><th scope="row">手順書</th><td><code>ops/heartbeat.md</code> ほか</td><td>1回の実行で何をどの順にするか。課題は1回につき1件だけ。</td></tr>
+        <tr><th scope="row">検査ツール</th><td><code>ops/cli.mjs</code>、<code>tests/</code></td><td>実行してよいかの判定、課題の管理、表現と秘密情報の検査、承認区分の判定。テスト23件に合格しています。</td></tr>
+        <tr><th scope="row">役割の定義</th><td><code>.claude/agents/</code></td><td>作る役、合否を判定する役、数字を見て計画する役の3つ。作る役と判定する役を分けています。</td></tr>
+        <tr><th scope="row">方針</th><td><code>company/</code></td><td>自動で通してよい変更の範囲、1日の実行回数などの上限、事業の約束(事業モデル・目標・撤退基準)、課題ボード。</td></tr>
+        <tr><th scope="row">承認ゲートの雛形</th><td><code>ops/workflows/</code></td><td>GitHub 上で動く自動検査2本。雛形として置いてあり、有効にするには設置作業が必要です(下の手順3)。</td></tr>
+        <tr><th scope="row">調査の記録</th><td><code>reports/</code>、<code>research_notes/</code></td><td>調査レポートと、その元になった調査ノート。</td></tr>
+        <tr><th scope="row">説明書</th><td><code>README.md</code></td><td>仕組み、あなたの仕事、止め方をまとめた内容に書き換えます。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pair">
+    <div>
+      <h3>マージすると起きること</h3>
+      <ul class="plain">
+        <li>上の表のファイルが本番(main)に入る</li>
+        <li>README が新しい内容に置き換わる</li>
+        <li>憲法と方針を、あなたが承認したことになる</li>
+      </ul>
+    </div>
+    <div>
+      <h3>マージしても起きないこと</h3>
+      <ul class="plain">
+        <li>定期実行は始まらない(まだ登録していません)</li>
+        <li>何も公開・販売されない</li>
+        <li>お金は使われない</li>
+        <li>既存の <code>hello.py</code> と既存の GitHub Actions は変わらない</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>そのあとの手順</h3>
+    <ol class="steps">
+      <li><span class="who who--ai">Claude</span><div class="body"><b>1. PR を作成する</b><p>あなたの許可をもらってから作ります。PR の説明欄に、変更点と確認方法を書きます。</p></div></li>
+      <li><span class="who who--you">あなた</span><div class="body"><b>2. PR を読んでマージする</b><p>とくに <code>CLAUDE.md</code>(ルール)と <code>company/policy.json</code>(自動で通す範囲)を見てください。納得できなければ、直してほしい点をチャットで伝えてください。</p></div></li>
+      <li><span class="who who--you">あなた</span><div class="body"><b>3. 自動検査を設置する</b><p>GitHub の画面で、<code>ops/workflows/</code> の2ファイルを <code>.github/workflows/</code> へ移動します。Claude の GitHub 連携にはこのフォルダへ書き込む権限がないため、ここだけ手作業です。手順は README に書いてあります。</p></div></li>
+      <li><span class="who who--you">あなた</span><div class="body"><b>4. 事業モデルを確定し、販売先のアカウントを開設する</b><p>A なら Apify。API トークンは専用フォームに入力していただき、私やリポジトリには値が残りません。</p></div></li>
+      <li><span class="who who--ai">Claude</span><div class="body"><b>5. 定期実行を登録する</b><p>1日2回、Sonnet 5.5。登録内容は「<code>ops/heartbeat.md</code> を読んで、その手順どおりに1回分を実行する」だけです。あわせて最初の課題を課題ボードに入れます。</p></div></li>
+      <li><span class="who">自動</span><div class="body"><b>6. AI社員が動きはじめる</b><p>以降は下の図の流れを1日2回くり返します。あなたは承認待ちが出たときだけ対応します。</p></div></li>
+    </ol>
+  </div>
+
+  <figure>
+    <div class="frame">
+      <svg viewBox="0 0 400 640" role="img" aria-label="1回の実行の流れ。タイマーが AI社員を起動し、AI社員は課題を1件進めて PR を出す。自動検査が main 側のルールで判定し、社内記録と下書きだけなら自動で取り込み、公開や方針の変更はあなたの承認待ちになる。取り込み後に数字とダッシュボードが機械的に更新される。">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+          <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--seal)"/></marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="90" y="8" width="220" height="46" rx="23"/>
+          <rect x="60" y="104" width="280" height="62" rx="8"/>
+          <rect x="60" y="222" width="280" height="62" rx="8"/>
+          <rect x="12" y="362" width="172" height="76" rx="8"/>
+          <rect x="60" y="508" width="280" height="46" rx="8"/>
+          <rect x="60" y="590" width="280" height="42" rx="8" stroke-dasharray="4 3"/>
+          <line x1="200" y1="54" x2="200" y2="102" marker-end="url(#ah)"/>
+          <line x1="200" y1="166" x2="200" y2="220" marker-end="url(#ah)"/>
+          <path d="M130 284 L98 360" marker-end="url(#ah)"/>
+          <path d="M98 438 L150 506" marker-end="url(#ah)"/>
+          <line x1="200" y1="554" x2="200" y2="588" marker-end="url(#ah)"/>
+        </g>
+        <g fill="none" stroke="var(--seal)" stroke-width="2">
+          <rect x="216" y="362" width="172" height="76" rx="8"/>
+          <path d="M270 284 L302 360" marker-end="url(#ahs)" stroke-width="1.4"/>
+          <path d="M302 438 L250 506" marker-end="url(#ahs)" stroke-width="1.4"/>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle">
+          <text x="200" y="36" font-weight="600">タイマー(1日2回)</text>
+          <text x="200" y="130" font-weight="600">AI社員のセッション</text>
+          <text x="200" y="151" font-size="12">課題を1件だけ進める</text>
+          <text x="200" y="248" font-weight="600">自動検査</text>
+          <text x="200" y="269" font-size="12">本番側のルールで判定する</text>
+          <text x="98" y="390" font-weight="600">自動で取り込み</text>
+          <text x="98" y="410" font-size="11.5">社内の記録と</text>
+          <text x="98" y="426" font-size="11.5">下書き中の商品だけ</text>
+          <text x="200" y="536" font-weight="600">本番(main)</text>
+          <text x="200" y="616" font-size="12">数字とダッシュボードを機械が更新</text>
+        </g>
+        <g fill="var(--seal)" font-size="13" text-anchor="middle">
+          <text x="302" y="390" font-weight="600">あなたの承認待ち</text>
+          <text x="302" y="410" font-size="11.5">公開・価格・方針・</text>
+          <text x="302" y="426" font-size="11.5">ルールの変更</text>
+        </g>
+        <g fill="currentColor" font-size="11.5">
+          <text x="210" y="82">起動</text>
+          <text x="210" y="198">PR を出す(自分ではマージできない)</text>
+          <text x="20" y="326">検査に合格</text>
+          <text x="294" y="482" fill="var(--seal)">マージ = 承認</text>
+        </g>
+        <text x="300" y="326" font-size="11.5" fill="var(--seal)">それ以外</text>
+      </svg>
+    </div>
+    <figcaption>1回の実行の流れ。AI社員の成果はすべて PR として提出され、自動で取り込まれるのは社内の記録と下書きだけです。公開・価格・方針・ルールに触れる変更は、あなたがマージしたときだけ有効になります。却下したいときは PR をクローズします。</figcaption>
+  </figure>
+
+  <div class="col">
+    <h3>安全装置</h3>
+    <ul class="plain">
+      <li><strong>判定は本番側のルールで行う。</strong>AI社員が PR の中で方針を緩めても、その PR には適用されません。</li>
+      <li><strong>AI社員は自分の権限を広げられない。</strong>ルール、方針、手順書、検査ツール、事業の約束の変更は、必ずあなたの承認待ちになります。</li>
+      <li><strong>商品は承認まで下書き。</strong>公開の状態に変える PR は自動では通りません。</li>
+      <li><strong>数字は機械が書く。</strong>売上やアクセスは GitHub 上の自動処理だけが記録します。販売先を接続するまでは 0・未検証と表示されます。</li>
+      <li><strong>上限で止まる。</strong>1日2回まで、承認待ち3件まで、1課題の試行3回まで。超えると新しい仕事を積まずに止まります。</li>
+      <li><strong>自分を増やせない。</strong>AI社員が新しいセッションや定期実行を作ることを禁じています。</li>
+    </ul>
+    <div class="note note--seal">
+      <h3>止め方</h3>
+      <p>本番(main)に <code>company/HALT</code> という名前のファイルを作ると、次回から何もせずに終了します(削除で再開)。完全に止めるときは、claude.ai/code のスケジュールタスクを無効にします。</p>
+    </div>
+    <h3>かかるもの</h3>
+    <ul class="plain">
+      <li><strong>Claude の利用枠:</strong> 1日2回の実行ぶん。普段の利用と同じ枠から消費されます。上限に達した回は実行されません。</li>
+      <li><strong>現金の支出:</strong> なし。販売先の手数料は売上が出たときだけ発生します。有料サービスの契約は AI社員に禁じています。</li>
+      <li><strong>あなたの時間:</strong> 初回の設定(マージ、ファイルの移動、アカウント開設)と、承認待ちへの対応、週1回のレビュー確認。</li>
+    </ul>
+    <p class="small muted">このリポジトリは公開されています。方針、課題、作業記録、下書き中の商品は誰でも読めます。非公開にしたい場合は、先にその旨を伝えてください。</p>
+  </div>
+</section>
+
+<footer class="col">
+  <h2>お返事のしかた</h2>
+  <p>チャットで次の2点を教えてください。</p>
+  <ul class="plain">
+    <li>事業モデルは <strong>A / B / C</strong> のどれにするか(別の案や、すでにお持ちの読者・専門分野があればそれも)</li>
+    <li>Pull Request を<strong>作成してよいか</strong></li>
+  </ul>
+  <p class="small muted">数字の出典と詳しい根拠は、リポジトリの <code>reports/</code> にある調査レポートに記載しています。</p>
+</footer>
+
+</main>
+</body>
+</html>
