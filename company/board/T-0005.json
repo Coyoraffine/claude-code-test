@@ -1,0 +1,16 @@
+{
+  "id": "T-0005",
+  "title": "求人フィード商品(ats-jobs)を扱うか決める",
+  "role": "human",
+  "status": "todo",
+  "priority": 2,
+  "attempts": 0,
+  "acceptance": [
+    "扱う・扱わないの決定と理由が company/CHARTER.md か company/inbox/ に書かれている",
+    "扱う場合、対象にする求人管理サービスと、それぞれの公開 API の文書を所有者が確認した日付が書かれている"
+  ],
+  "depends_on": [],
+  "notes": "判断材料は company/research/apify-portfolio.md の 4.2。需要は調べた中で最も確か(上位が月418/262/237人、直近の参入でも197人)。論点は、他社が公開した求人文を利用者に渡すことを憲法ルール6の範囲でどう扱うか。",
+  "created": "2026-12-18",
+  "updated": "2026-12-18"
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "site-audit",
+  "status": "draft",
+  "title": "Site Health Audit: Broken Links, Redirects & On-Page SEO",
+  "channel": "apify-store",
+  "price_jpy": 0,
+  "pricing": {
+    "model": "pay_per_event",
+    "currency": "USD",
+    "events": [{ "name": "page-audited", "price_usd": 0.002, "primary": true }],
+    "note": "初期案。公開前に所有者のアカウントで実行コストを実測して確定する。"
+  },
+  "ai_disclosure": true,
+  "claims": [
+    "robots.txt を守る",
+    "利用者が指定したサイトの中だけをたどる",
+    "ブラウザを使わない(JavaScript で描画する内容は点検しない)"
+  ]
+}

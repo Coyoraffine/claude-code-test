@@ -1,0 +1,19 @@
+{
+  "slug": "domain-check",
+  "status": "draft",
+  "title": "Bulk Domain Availability & Expiry Checker (RDAP)",
+  "channel": "apify-store",
+  "price_jpy": 0,
+  "pricing": {
+    "model": "pay_per_event",
+    "currency": "USD",
+    "events": [{ "name": "domain-checked", "price_usd": 0.001, "primary": true }],
+    "note": "初期案。公開前に所有者のアカウントで実行コストを実測して確定する。"
+  },
+  "ai_disclosure": true,
+  "claims": [
+    "情報源は RDAP(IANA が公開している照会先一覧を使う)",
+    "登録者の氏名・連絡先は出力しない",
+    "RDAP に対応していない末尾は「対応外」と返す"
+  ]
+}

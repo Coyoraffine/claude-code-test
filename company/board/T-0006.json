@@ -1,0 +1,17 @@
+{
+  "id": "T-0006",
+  "title": "Apify のアカウント・本人確認・支払い先を用意する",
+  "role": "human",
+  "status": "todo",
+  "priority": 3,
+  "attempts": 0,
+  "acceptance": [
+    "Apify のアカウントがあり、出品者としての本人確認が済んでいる",
+    "支払い先(PayPal など)が登録されている",
+    "アカウントの認証情報がリポジトリ・ログ・PR のどこにも書かれていない"
+  ],
+  "depends_on": ["T-0001"],
+  "notes": "手順と条件は company/research/apify-portfolio.md の 5 と 7。最低支払額は PayPal で $20。最初の Actor の実装(T-0002)と並行して進められる。",
+  "created": "2026-12-18",
+  "updated": "2026-12-18"
+}

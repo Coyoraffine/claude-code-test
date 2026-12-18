@@ -1,0 +1,22 @@
+{
+  "id": "T-0004",
+  "title": "site-audit を実装する(自分のサイトのリンク切れ・転送・SEO 点検)",
+  "role": "builder",
+  "status": "todo",
+  "priority": 3,
+  "attempts": 0,
+  "acceptance": [
+    "products/site-audit/ に Apify Actor 一式(.actor/actor.json、入力と出力のスキーマ、Dockerfile、package.json、src/)がある",
+    "HTML の解析と問題の判定(題名・説明文・正規 URL・言語指定・見出し・構造化データ・リンク切れ・転送の経路)に、保存した HTML と応答例を使ったテストがあり、ネットワークなしで node --test が通る",
+    "robots.txt で拒否された URL を取得しないこと、入力したサイトの外をたどらないことをテストで確認している",
+    "入力スキーマの既定値(prefill)だけで実行が成功し、結果が1件以上出る設計になっている(IANA の例示用サイトを使う)",
+    "課金は結果の保存後に1ページずつ行い、利用者の上限額に達したら終了する実装になっている",
+    "products/site-audit/README.md(ストア掲載用の英語の説明)に、できること・できないこと(JavaScript で描画する内容は対象外)・料金・AI を使って制作したことが書かれ、node ops/cli.mjs guard が通る",
+    "使った外部の部品とライセンスが products/site-audit/THIRD_PARTY.md に記録されている"
+  ],
+  "depends_on": ["T-0001"],
+  "product": "site-audit",
+  "notes": "仕様は products/site-audit/README.md。",
+  "created": "2026-12-18",
+  "updated": "2026-12-18"
+}

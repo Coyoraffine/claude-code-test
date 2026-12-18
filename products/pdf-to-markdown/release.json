@@ -1,0 +1,19 @@
+{
+  "slug": "pdf-to-markdown",
+  "status": "draft",
+  "title": "PDF to Markdown & Text Extractor",
+  "channel": "apify-store",
+  "price_jpy": 0,
+  "pricing": {
+    "model": "pay_per_event",
+    "currency": "USD",
+    "events": [{ "name": "document-processed", "price_usd": 0.003, "primary": true }],
+    "note": "初期案。200ページごとに1回課金。公開前に所有者のアカウントで実行コストを実測して確定する。"
+  },
+  "ai_disclosure": true,
+  "claims": [
+    "処理するのは利用者が指定した文書だけ",
+    "文字の層がないページは「文字認識が必要」と明示する(文字認識は行わない)",
+    "文書の内容を実行の外に保存しない"
+  ]
+}

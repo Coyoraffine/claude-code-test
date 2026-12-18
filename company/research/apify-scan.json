@@ -1,0 +1,13 @@
+{
+  "note": "ops/market-scan.mjs の入力。groups は「区分: 検索語の配列」。区分はポートフォリオ文書(apify-portfolio.md)の分類に対応する。",
+  "rank_offsets": [0, 1000, 3000, 6000, 10000, 15000, 20000, 30000, 40000, 60000, 100000, 140000],
+  "publishers": ["automation-lab", "memo23", "khadinakbar", "parseforge", "fetch_cat", "santamaria-automations", "logiover", "ryanclinton", "fayoussef"],
+  "groups": {
+    "wave1": ["domain availability", "rdap", "whois", "pdf extract", "pdf to markdown", "ocr", "image to text", "seo audit", "broken link checker", "url status checker", "redirect checker", "meta tags"],
+    "wave2": ["tech stack detector", "merge datasets", "deduplicate", "rss feed", "hacker news", "sitemap", "wayback machine", "company registry", "tenders"],
+    "owner_decision": ["ats jobs", "greenhouse jobs", "lever jobs", "ashby jobs", "app store", "pagespeed", "transcription", "trademark", "bluesky"],
+    "demand_but_excluded": ["instagram", "tiktok", "reddit", "amazon", "google maps", "linkedin", "facebook", "email validator", "phone validator", "website contact", "google news", "remote jobs"],
+    "free_incumbent": ["website to markdown", "screenshot", "google sheets"],
+    "no_demand": ["japan", "edinet", "rakuten", "npm", "pypi", "github", "cve", "usaspending", "earthquake", "robots.txt", "security headers", "ssl certificate", "dns records", "dmarc", "llms.txt", "wikipedia", "wikidata", "openalex", "crossref", "pubmed", "arxiv", "sec edgar", "world bank", "census", "exchange rates", "public holidays", "weather", "wordpress", "docker hub", "uptime monitor", "accessibility checker", "text diff", "json schema"]
+  }
+}

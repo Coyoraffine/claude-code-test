@@ -1,0 +1,22 @@
+{
+  "id": "T-0002",
+  "title": "domain-check を実装する(RDAP によるドメインの空き・期限確認)",
+  "role": "builder",
+  "status": "todo",
+  "priority": 2,
+  "attempts": 0,
+  "acceptance": [
+    "products/domain-check/ に Apify Actor 一式(.actor/actor.json、入力と出力のスキーマ、Dockerfile、package.json、src/)がある",
+    "RDAP の応答を判定する関数に、保存した応答例(registered / available / 未対応の末尾 / 429 / 壊れた応答)を使ったテストがあり、ネットワークなしで node --test が通る",
+    "出力に登録者・管理者の氏名、住所、メール、電話が含まれないことをテストで確認している",
+    "入力スキーマの既定値(prefill)だけで実行が成功し、結果が1件以上出る設計になっている(IANA の例示用ドメインを使う)",
+    "課金は結果の保存後に1件ずつ行い、利用者の上限額に達したら終了する実装になっている",
+    "products/domain-check/README.md(ストア掲載用の英語の説明)に、できること・できないこと・料金・AI を使って制作したことが書かれ、node ops/cli.mjs guard が通る",
+    "使った外部の部品とライセンスが products/domain-check/THIRD_PARTY.md に記録されている"
+  ],
+  "depends_on": ["T-0001"],
+  "product": "domain-check",
+  "notes": "仕様は products/domain-check/README.md。Apify 上での試験実行と公開は所有者が行う(T-0006 の後)。",
+  "created": "2026-12-18",
+  "updated": "2026-12-18"
+}
