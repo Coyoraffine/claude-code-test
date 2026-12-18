@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A案の商品ポートフォリオ</title>
+<meta name="claude:search" content="Apify Store で小さな自動化ツールを売る事業(A案)の商品ラインナップを説明する日本語の資料。ストアの公開データから取得した需要と競合の数字、最初に作る3商品、所有者の判断が必要な候補、扱わない分野、支払い条件、続けるか止めるかの基準を、棒グラフと表で示す。商品企画書、ポートフォリオ提案書にあたる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* レイアウト: 1カラムの企画資料。本文は 44rem、表とグラフだけ横に広げる。朱色は「あなたが決めること」だけに使う。グラフの色は役割で決める。 */
+  --paper: #f4f5f8;
+  --surface: #ffffff;
+  --ink: #18212f;
+  --muted: #586474;
+  --line: #d3d8e0;
+  --accent: #2a4d8f;
+  --accent-soft: #e5ebf7;
+  --seal: #c0392d;
+  --seal-soft: #fbeae8;
+  --ok: #2b7654;
+  --warn: #8f5d00;
+  /* グラフ */
+  --series-ours: #257de0;
+  --series-off: #f47230;
+  --track: #eef1f6;
+  --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #257de0; --seq-4: #1b64be; --seq-5: #0e3d7e;
+  --on-low: #0b0b0b;
+  --font-display: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+    --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+    --series-ours: #338ced; --series-off: #e76624; --track: #222a37;
+    --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+    --on-low: #ffffff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+  --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+  --series-ours: #338ced; --series-off: #e76624; --track: #222a37;
+  --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+  --on-low: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; font-feature-settings: "palt"; }
+main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
+section { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.col { max-width: 44rem; display: flex; flex-direction: column; gap: 1rem; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); font-weight: 900; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 900; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+h4 { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+strong { font-weight: 600; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; line-height: 1.7; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+.lead { font-size: 1.06rem; }
+.kicker { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--seal); letter-spacing: 0.08em; }
+ul.plain, ol.plain { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* 冒頭: 決めること */
+.ask { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.ask a { display: flex; gap: 0.9rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--seal); border-radius: 8px; padding: 1rem 1.1rem; color: inherit; text-decoration: none; min-width: 0; }
+.ask a:hover { border-color: var(--seal); }
+.ask .n { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1.1; color: var(--seal); }
+.ask b { font-family: var(--font-display); font-weight: 700; display: block; text-wrap: balance; }
+.ask span.small { color: var(--muted); display: block; }
+
+/* 数字のタイル */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.facts > div { background: var(--surface); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.facts .big { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.facts .big small { font-size: 0.95rem; font-weight: 700; margin-left: 0.15em; }
+.facts p { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 44rem; }
+.note--seal { border-left-color: var(--seal); background: var(--seal-soft); }
+
+/* 表 */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.9rem; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-display); font-weight: 700; background: var(--accent-soft); }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* グラフ共通 */
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.2rem 1.1rem; min-width: 0; }
+figure h3 { font-size: 1rem; }
+figure .sub { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+figcaption { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.82rem; color: var(--muted); list-style: none; margin: 0; padding: 0; }
+.legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 0.75rem; height: 0.75rem; border-radius: 3px; flex: none; }
+
+/* 横棒: 名前 | 棒 + 値 */
+.bars { display: grid; grid-template-columns: max-content 1fr; column-gap: 0.9rem; row-gap: 0.45rem; align-items: center; font-size: 0.86rem; line-height: 1.4; }
+.bars .name { color: var(--ink); }
+.bars .name small { display: block; color: var(--muted); font-size: 0.76rem; }
+.bars .plot { display: flex; align-items: center; gap: 0.5rem; min-width: 0; position: relative; border-left: 1px solid var(--line); padding: 2px 0; }
+.bars .bar { flex: 0 0 auto; width: calc((100% - 5.2rem) * var(--v) / var(--max)); min-width: 2px; height: 16px; border-radius: 0 4px 4px 0; background: var(--series-ours); }
+.bars .bar.off { background: var(--series-off); }
+.bars .val { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.bars.dense { font-size: 0.82rem; row-gap: 0.35rem; }
+.bars.dense .bar { height: 10px; }
+.bars.dense .name { max-width: 15rem; overflow-wrap: anywhere; color: var(--muted); }
+.bars.dense .name b { color: var(--ink); font-weight: 500; }
+@media (max-width: 34rem) {
+  .bars { grid-template-columns: 1fr; row-gap: 0.1rem; }
+  .bars .plot { margin-bottom: 0.45rem; }
+  .bars.dense .name { max-width: none; }
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 2;
+  background: var(--ink); color: var(--surface); font-size: 0.76rem; line-height: 1.5; padding: 0.35rem 0.55rem; border-radius: 6px;
+  width: max-content; max-width: min(18rem, 80vw); white-space: normal; pointer-events: none;
+}
+
+/* 帯: 全体の内訳 */
+.split { display: flex; gap: 2px; height: 28px; }
+.split > span { flex: var(--v) 0 0; min-width: 4px; border-radius: 4px; position: relative; display: flex; align-items: center; padding-left: 0.5rem; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--on-low); }
+.split > span:nth-child(n+3) { padding: 0; }
+.s1 { background: var(--seq-1); } .s2 { background: var(--seq-2); } .s3 { background: var(--seq-3); } .s4 { background: var(--seq-4); } .s5 { background: var(--seq-5); }
+
+/* 商品カード */
+.products { display: flex; flex-direction: column; gap: 1.25rem; }
+.product { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.product header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
+.product .no { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--accent); line-height: 1; }
+.product header code { font-size: 0.82rem; }
+.product .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem 1.5rem; }
+.product .grid > div { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.product p, .product li { font-size: 0.93rem; line-height: 1.75; }
+.price { display: inline-flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; font-size: 0.93rem; }
+.price b { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+.pill { display: inline-block; font-size: 0.74rem; font-weight: 600; line-height: 1.4; padding: 0.2em 0.65em; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill--go { border-color: var(--ok); color: var(--ok); }
+.pill--you { border-color: var(--seal); color: var(--seal); }
+.pill--hold { border-style: dashed; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.pair > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.pair h3 { font-size: 0.98rem; }
+.pair ul, .pair p { font-size: 0.93rem; line-height: 1.75; }
+
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.timeline li { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; font-size: 0.92rem; line-height: 1.7; }
+.timeline b { font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 44rem; }
+.steps li { display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.steps li:last-child { border-bottom: 0; }
+.who { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; line-height: 1.15; text-align: center; border: 2px solid var(--line); }
+.who--you { border-color: var(--seal); color: var(--seal); transform: rotate(-6deg); }
+.who--ai { border-color: var(--accent); color: var(--accent); }
+.steps .body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.steps .body p { font-size: 0.93rem; line-height: 1.75; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="col">
+  <p class="eyebrow">A案 ポートフォリオ ・ Apify Store の公開データ(2026年12月18日取得)</p>
+  <h1>Apify Store で何を売るか</h1>
+  <p class="lead">ストアの実データを78分野ぶん取得して、商品のラインナップを決めました。最初に作るのは3本です。数を増やす作戦は取りません。</p>
+  <p>先にお伝えします。データを見た結果、前回の資料で A案を薦めたときより見通しを下げました。需要の大半は SNS や通販サイトからの収集ツールにあり、それは会社のルールで扱わないと決めた分野だからです。それでも、現金を使わずに小さく試せる案であることは変わりません。</p>
+</header>
+
+<section id="decide">
+  <div class="col">
+    <p class="kicker">あなたが決めること</p>
+    <h2>決めていただきたいのは2つです</h2>
+  </div>
+  <div class="ask">
+    <a href="#lineup"><span class="n">1</span><span><b>この3本で A案を始めるか</b><span class="small">始める場合の目標と撤退基準の文案を用意してあります。</span></span></a>
+    <a href="#jobs"><span class="n">2</span><span><b>求人フィードを商品に加えるか</b><span class="small">需要はいちばん確かですが、他社の求人文を扱うため判断が必要です。</span></span></a>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="col">
+    <h2>まず、市場の事実</h2>
+    <p>ここからの「利用者」は、直近30日にそのツールを実行したアカウントの数です(無料プランを含む)。売上は公開されていないので、この資料には書いていません。Apify ではツールのことを Actor と呼びます。</p>
+  </div>
+
+  <div class="facts">
+    <div><span class="big num">144,706<small>本</small></span><p>ストアに公開されているツールの数</p></div>
+    <div><span class="big num">78<small>%</small></span><p>新しく参入したツール727本のうち、月の利用者が0〜1人だった割合(566本)</p></div>
+    <div><span class="big num">2.1<small>%</small></span><p>同じ727本のうち、月20人以上に使われた割合(15本)</p></div>
+    <div><span class="big num">1<small>人</small></span><p>1,990本を公開している出品者の、1本あたり利用者の中央値</p></div>
+  </div>
+
+  <figure>
+    <h3>使われているツールは上位のごく一部</h3>
+    <p class="sub">人気順の各位置から100本ずつ取り出し、月5人以上に使われている本数を数えたもの</p>
+    <div class="bars" style="--max:100">
+      <span class="name">1位〜</span><span class="plot" tabindex="0" data-tip="1〜100位: 100本中100本。利用者の中央値は2,369人"><span class="bar" style="--v:100"></span><span class="val">100本</span></span>
+      <span class="name">1,001位〜</span><span class="plot" tabindex="0" data-tip="1,001位からの100本: 91本。中央値は44人"><span class="bar" style="--v:91"></span><span class="val">91本</span></span>
+      <span class="name">3,001位〜</span><span class="plot" tabindex="0" data-tip="3,001位からの100本: 91本。中央値は18人"><span class="bar" style="--v:91"></span><span class="val">91本</span></span>
+      <span class="name">6,001位〜</span><span class="plot" tabindex="0" data-tip="6,001位からの100本: 78本。中央値は11人"><span class="bar" style="--v:78"></span><span class="val">78本</span></span>
+      <span class="name">10,001位〜</span><span class="plot" tabindex="0" data-tip="10,001位からの100本: 45本。中央値は3人"><span class="bar" style="--v:45"></span><span class="val">45本</span></span>
+      <span class="name">15,001位〜</span><span class="plot" tabindex="0" data-tip="15,001位からの100本: 31本。中央値は2人"><span class="bar" style="--v:31"></span><span class="val">31本</span></span>
+      <span class="name">20,001位〜</span><span class="plot" tabindex="0" data-tip="20,001位からの100本: 6本。中央値は1人"><span class="bar" style="--v:6"></span><span class="val">6本</span></span>
+      <span class="name">30,001位〜</span><span class="plot" tabindex="0" data-tip="30,001位からの100本: 1本。中央値は0人"><span class="bar" style="--v:1"></span><span class="val">1本</span></span>
+      <span class="name">60,001位〜</span><span class="plot" tabindex="0" data-tip="60,001位からの100本: 0本。99本が月0〜1人"><span class="bar" style="--v:0;min-width:0"></span><span class="val">0本</span></span>
+      <span class="name">100,001位〜</span><span class="plot" tabindex="0" data-tip="100,001位からの100本: 0本。100本すべてが月0〜1人"><span class="bar" style="--v:0;min-width:0"></span><span class="val">0本</span></span>
+    </div>
+    <figcaption>2万位を過ぎると、使われているツールはほとんどありません。全体の8割以上がそこにあります。</figcaption>
+  </figure>
+
+  <figure>
+    <h3>新しく参入したツール727本の、いまの月間利用者</h3>
+    <p class="sub">累計利用者の9割以上が直近90日に来たツールを「新規参入」とみなした(公開日は取得できないため)</p>
+    <div class="split" role="img" aria-label="月0〜1人が566本、2〜4人が130本、5〜19人が16本、20〜99人が8本、100人以上が7本">
+      <span class="s1" style="--v:566" tabindex="0" data-tip="月0〜1人: 566本(77.9%)">78%</span>
+      <span class="s2" style="--v:130" tabindex="0" data-tip="月2〜4人: 130本(17.9%)">18%</span>
+      <span class="s3" style="--v:16" tabindex="0" data-tip="月5〜19人: 16本(2.2%)"></span>
+      <span class="s4" style="--v:8" tabindex="0" data-tip="月20〜99人: 8本(1.1%)"></span>
+      <span class="s5" style="--v:7" tabindex="0" data-tip="月100人以上: 7本(1.0%)"></span>
+    </div>
+    <ul class="legend">
+      <li><i class="s1"></i>月0〜1人 566本</li>
+      <li><i class="s2"></i>2〜4人 130本</li>
+      <li><i class="s3"></i>5〜19人 16本</li>
+      <li><i class="s4"></i>20〜99人 8本</li>
+      <li><i class="s5"></i>100人以上 7本</li>
+    </ul>
+    <figcaption>月20人以上に届いた15本のうち10本は、求人・通販・広告の収集ツールでした。検索結果の上位から拾った数字なので、実際の全体はこれより厳しい可能性があります。</figcaption>
+  </figure>
+
+  <figure>
+    <h3>需要があるのは、扱わないと決めた分野</h3>
+    <p class="sub">分野ごとの、検索上位のツールの月間利用者の合計</p>
+    <ul class="legend">
+      <li><i style="background:var(--series-off)"></i>扱わない(大手サービスからの収集)</li>
+      <li><i style="background:var(--series-ours)"></i>扱う候補</li>
+    </ul>
+    <div class="bars" style="--max:280628">
+      <span class="name">Instagram</span><span class="plot" tabindex="0" data-tip="Instagram: 合計280,628人。1位のツールだけで74,347人"><span class="bar off" style="--v:280628"></span><span class="val">280,628</span></span>
+      <span class="name">LinkedIn</span><span class="plot" tabindex="0" data-tip="LinkedIn: 合計153,844人。1位は17,139人"><span class="bar off" style="--v:153844"></span><span class="val">153,844</span></span>
+      <span class="name">Facebook</span><span class="plot" tabindex="0" data-tip="Facebook: 合計100,767人。1位は20,287人"><span class="bar off" style="--v:100767"></span><span class="val">100,767</span></span>
+      <span class="name">TikTok</span><span class="plot" tabindex="0" data-tip="TikTok: 合計96,224人。1位は40,305人"><span class="bar off" style="--v:96224"></span><span class="val">96,224</span></span>
+      <span class="name">Google マップ</span><span class="plot" tabindex="0" data-tip="Google マップ: 合計74,155人。1位は50,896人"><span class="bar off" style="--v:74155"></span><span class="val">74,155</span></span>
+      <span class="name">求人フィード<small>判断待ち</small></span><span class="plot" tabindex="0" data-tip="求人フィード: 合計2,303人。1位は418人"><span class="bar" style="--v:2303"></span><span class="val">2,303</span></span>
+      <span class="name">サイト点検<small>第1弾</small></span><span class="plot" tabindex="0" data-tip="サイト点検(seo audit): 合計738人。1位は260人"><span class="bar" style="--v:738"></span><span class="val">738</span></span>
+      <span class="name">PDF 抽出<small>第1弾</small></span><span class="plot" tabindex="0" data-tip="PDF 抽出(pdf extract): 合計723人。1位は196人"><span class="bar" style="--v:723"></span><span class="val">723</span></span>
+      <span class="name">ドメイン確認<small>第1弾</small></span><span class="plot" tabindex="0" data-tip="ドメイン確認(whois): 合計623人。1位は119人"><span class="bar" style="--v:623"></span><span class="val">623</span></span>
+    </div>
+    <figcaption>各分野の検索上位100件のうち、検索語に合うツールの利用者を足したもの。同じ人が複数のツールを使うと重ねて数えます。扱う候補の棒は細すぎて見えにくいですが、それがそのまま規模の差です。</figcaption>
+  </figure>
+
+  <div class="col">
+    <h3>たくさん出品しても、1本あたりは増えない</h3>
+    <p>数百〜約2,000本を公開している出品者を9者調べました。利用者を集めているのは、どの出品者でも大手サービスからの収集ツールです。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>出品者</th><th class="r">公開数</th><th class="r">利用者の合計</th><th class="r">1本あたり中央値</th><th class="r">月0〜1人の本数</th><th>いちばん使われているもの</th></tr></thead>
+      <tbody>
+        <tr><th>parseforge</th><td class="r">1,990</td><td class="r">3,827</td><td class="r">1</td><td class="r">1,671</td><td>TikTok ハッシュタグ分析(315人)</td></tr>
+        <tr><th>memo23</th><td class="r">1,247</td><td class="r">32,705</td><td class="r">2</td><td class="r">590</td><td>Instagram リール検索(2,133人)</td></tr>
+        <tr><th>automation-lab</th><td class="r">842</td><td class="r">30,248</td><td class="r">2</td><td class="r">412</td><td>Reddit 収集(8,460人)</td></tr>
+        <tr><th>khadinakbar</th><td class="r">704</td><td class="r">5,006</td><td class="r">1</td><td class="r">483</td><td>Instagram ハイライト(793人)</td></tr>
+        <tr><th>fetch_cat</th><td class="r">372</td><td class="r">2,072</td><td class="r">1</td><td class="r">252</td><td>TikTok 広告ライブラリ(301人)</td></tr>
+        <tr><th>logiover</th><td class="r">329</td><td class="r">874</td><td class="r">1</td><td class="r">211</td><td>LinkedIn 企業情報(36人)</td></tr>
+        <tr><th>santamaria-automations</th><td class="r">309</td><td class="r">3,252</td><td class="r">1</td><td class="r">194</td><td>Amazon 検索(1,515人)</td></tr>
+        <tr><th>ryanclinton</th><td class="r">147</td><td class="r">425</td><td class="r">1</td><td class="r">106</td><td>メール検証(65人)</td></tr>
+        <tr><th>fayoussef</th><td class="r">68</td><td class="r">867</td><td class="r">2</td><td class="r">33</td><td>記者の取材依頼検索(218人)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">公式 API や公開データが中心の出品者(ryanclinton)は、147本で利用者の合計が425人でした。これが、ルールを守る範囲での現実的な規模感です。</p>
+</section>
+
+<section id="criteria">
+  <div class="col">
+    <h2>商品を選んだ基準</h2>
+    <ol class="plain">
+      <li><strong>扱ってよい情報だけを使う。</strong>利用者が自分で渡したデータ、利用者自身のサイト、公開が制度上の前提になっている仕組み。SNS・通販・検索結果の収集と、個人の連絡先は扱いません。</li>
+      <li><strong>需要を数字で確認できる。</strong>同じ分野に月20人以上のツールが複数あり、最近参入したツールにも利用者がついている。</li>
+      <li><strong>赤字にならない。</strong>有料の外部サービスを使わず、1件あたりの実行コストが単価より十分小さい。</li>
+      <li><strong>無人で保守できる。</strong>相手サイトの変更で壊れず、ネットワークなしのテストで正しさを確認できる。</li>
+      <li><strong>Apify の毎日の自動テストを通る。</strong>既定の入力で5分以内に成功し、結果が1件以上出る。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="lineup">
+  <div class="col">
+    <p class="kicker">決めること 1</p>
+    <h2>第1弾: 最初に作る3本</h2>
+    <p>棒は、いま同じ分野で使われているツールの月間利用者です(3枚とも同じ目盛り、右端が200人)。金額は1件あたりの単価です。</p>
+  </div>
+
+  <div class="products">
+    <article class="product">
+      <header><span class="no">1</span><h3>ドメインの空き・期限の一括確認</h3><code>domain-check</code><span class="pill pill--go">下書きあり</span></header>
+      <div class="grid">
+        <div>
+          <h4>何をするか</h4>
+          <p>ドメイン名の一覧を受け取り、空いているか、いつ期限が切れるかを返します。期限が近いものだけを知らせる監視用の設定を持ちます。</p>
+          <h4>誰が使うか</h4>
+          <p>サービス名を決める人、複数のドメインを管理する人、自社に似たドメインを見張る人。</p>
+          <h4>情報の出どころ</h4>
+          <p>RDAP という、登録情報を照会するための公式の仕組みです。登録者の氏名や連絡先は出力しません。対応していない末尾(国別のものに多い)は「対応外」と正直に返します。</p>
+        </div>
+        <div>
+          <h4>いまの競合</h4>
+          <div class="bars dense" style="--max:200">
+            <span class="name"><b>automation-lab</b> $0.002</span><span class="plot" tabindex="0" data-tip="automation-lab/domain-availability-checker: 月87人、1件 $0.002"><span class="bar" style="--v:87"></span><span class="val">87</span></span>
+            <span class="name"><b>bridgeworks</b> 無料・評価1.0</span><span class="plot" tabindex="0" data-tip="bridgeworks/domain-checker: 月43人、無料、評価1.0(1件)"><span class="bar" style="--v:43"></span><span class="val">43</span></span>
+            <span class="name"><b>ucchiii</b> $0.0005</span><span class="plot" tabindex="0" data-tip="ucchiii/domain-availability-checker: 月34人、1件 $0.0005。累計43人なので最近の参入"><span class="bar" style="--v:34"></span><span class="val">34</span></span>
+            <span class="name"><b>santamaria-automations</b> $0.003</span><span class="plot" tabindex="0" data-tip="santamaria-automations/domain-whois-dns: 月32人、1件 $0.003"><span class="bar" style="--v:32"></span><span class="val">32</span></span>
+          </div>
+          <h4>違いの出し方</h4>
+          <p>期限の監視、名前と末尾の組み合わせ入力、わからないものを推測で埋めないこと。</p>
+          <p class="price"><b>$0.001</b><span class="muted">1ドメインあたり(初期案)</span></p>
+          <p class="small muted">主なリスク: 登録機関ごとの照会制限。上位4本に利用者が分かれていて独占されていないのは好材料です。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <header><span class="no">2</span><h3>PDF から文章と構造を取り出す</h3><code>pdf-to-markdown</code><span class="pill pill--go">下書きあり</span></header>
+      <div class="grid">
+        <div>
+          <h4>何をするか</h4>
+          <p>指定された PDF から、見出しや箇条書きを保ったまま文章を取り出します。AI に読ませるための分割(ページ番号つき)も1回で出せます。文字の層がないスキャン画像のページは、その旨を明示します。</p>
+          <h4>誰が使うか</h4>
+          <p>社内文書や報告書を AI に読ませたい人、資料を大量に処理する人、ツールを呼び出して使う AI エージェント。</p>
+          <h4>情報の出どころ</h4>
+          <p>利用者が渡した文書だけです。Web の巡回はしません。文書の内容を実行の外に保存しません。</p>
+        </div>
+        <div>
+          <h4>いまの競合</h4>
+          <div class="bars dense" style="--max:200">
+            <span class="name"><b>automation-lab</b> $0.003</span><span class="plot" tabindex="0" data-tip="automation-lab/pdf-text-extractor: 月179人、1文書 $0.003"><span class="bar" style="--v:179"></span><span class="val">179</span></span>
+            <span class="name"><b>memo23</b> $0.005</span><span class="plot" tabindex="0" data-tip="memo23/pdf-text-extractor: 月124人、1文書 $0.005"><span class="bar" style="--v:124"></span><span class="val">124</span></span>
+            <span class="name"><b>gochujang</b> $0.005</span><span class="plot" tabindex="0" data-tip="gochujang/pdf-text-extractor: 月29人、1文書 $0.005"><span class="bar" style="--v:29"></span><span class="val">29</span></span>
+            <span class="name"><b>lergassy</b> $0.0035</span><span class="plot" tabindex="0" data-tip="lergassy/document-text-extractor: 月22人、1文書 $0.0035"><span class="bar" style="--v:22"></span><span class="val">22</span></span>
+          </div>
+          <h4>違いの出し方</h4>
+          <p>構造を保った出力、ページ番号つきの分割、日本語を含む文書の検査、空の結果を返さず理由を返すこと。</p>
+          <p class="price"><b>$0.003</b><span class="muted">1文書あたり(初期案)</span></p>
+          <p class="small muted">主なリスク: 上位2本に利用者が集中しています。3本の中で差別化がいちばん必要です。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <header><span class="no">3</span><h3>自分のサイトのリンク切れ・転送・SEO 点検</h3><code>site-audit</code><span class="pill pill--go">下書きあり</span></header>
+      <div class="grid">
+        <div>
+          <h4>何をするか</h4>
+          <p>サイトマップを受け取り、各ページの応答、転送の経路、題名や説明文などの設定の問題、内部のリンク切れをまとめて返します。前回との差分(新しく出た問題だけ)も出せます。</p>
+          <h4>誰が使うか</h4>
+          <p>サイトの持ち主、制作会社、公開前や定期点検で自動実行したい開発者。</p>
+          <h4>情報の出どころ</h4>
+          <p>利用者自身のサイトです。巡回の可否を示す robots.txt を守り、指定されたサイトの外はたどりません。ブラウザは使わないので速く安い反面、画面を JavaScript で組み立てるサイトは対象外です。</p>
+        </div>
+        <div>
+          <h4>いまの競合</h4>
+          <div class="bars dense" style="--max:200">
+            <span class="name"><b>automation-lab</b> $0.00085</span><span class="plot" tabindex="0" data-tip="automation-lab/bulk-url-status-checker: 月120人、1 URL $0.00085"><span class="bar" style="--v:120"></span><span class="val">120</span></span>
+            <span class="name"><b>smart-digital</b> $0.04</span><span class="plot" tabindex="0" data-tip="smart-digital/complete-seo-audit-tool: 月73人、1ページ $0.04"><span class="bar" style="--v:73"></span><span class="val">73</span></span>
+            <span class="name"><b>khadinakbar</b> $0.001</span><span class="plot" tabindex="0" data-tip="khadinakbar/broken-link-checker: 月43人、1リンク $0.001"><span class="bar" style="--v:43"></span><span class="val">43</span></span>
+            <span class="name"><b>fayoussef</b> $0.0045</span><span class="plot" tabindex="0" data-tip="fayoussef/seo-geo-aeo-audit: 月35人、1件 $0.0045"><span class="bar" style="--v:35"></span><span class="val">35</span></span>
+            <span class="name"><b>logiover</b> $0.01</span><span class="plot" tabindex="0" data-tip="logiover/website-seo-audit-crawler: 月33人、1件 $0.01"><span class="bar" style="--v:33"></span><span class="val">33</span></span>
+          </div>
+          <h4>違いの出し方</h4>
+          <p>リンクの健全性とページ内の問題を1回で確認、問題ごとの重要度、前回との差分。</p>
+          <p class="price"><b>$0.002</b><span class="muted">1ページあたり(初期案)</span></p>
+          <p class="small muted">主なリスク: 似たツールが検索で80本以上あります。題名と説明で用途を絞らないと埋もれます。</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="jobs">
+  <div class="col">
+    <p class="kicker">決めること 2</p>
+    <h2>求人フィードを加えるか</h2>
+    <p>企業が採用管理サービス(Greenhouse、Lever、Ashby など)で公開している求人を、決まった形式で取り出すツールです。調べた中で、ルールの範囲に近く、かつ需要がいちばん確かでした。</p>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>数字</h3>
+      <div class="bars dense" style="--max:500">
+        <span class="name"><b>jobo.world</b> $0.004</span><span class="plot" tabindex="0" data-tip="jobo.world/ats-jobs-api: 月418人、1件 $0.004"><span class="bar" style="--v:418"></span><span class="val">418</span></span>
+        <span class="name"><b>factpipe</b> $0.007</span><span class="plot" tabindex="0" data-tip="factpipe/ats-jobs-feed: 月262人、1件 $0.007"><span class="bar" style="--v:262"></span><span class="val">262</span></span>
+        <span class="name"><b>yugenox</b> $0.002</span><span class="plot" tabindex="0" data-tip="yugenox/ats-jobs-search: 月237人、1件 $0.002"><span class="bar" style="--v:237"></span><span class="val">237</span></span>
+        <span class="name"><b>pumpkinapi</b> $0.002</span><span class="plot" tabindex="0" data-tip="pumpkinapi/ats-jobs-scraper: 月197人、1件 $0.002。累計231人なので最近の参入"><span class="bar" style="--v:197"></span><span class="val">197</span></span>
+        <span class="name"><b>jtpalms</b> $0.003</span><span class="plot" tabindex="0" data-tip="jtpalms/ats-jobs-index: 月122人、1件 $0.003"><span class="bar" style="--v:122"></span><span class="val">122</span></span>
+        <span class="name"><b>cleanrowdata</b> $0.0025</span><span class="plot" tabindex="0" data-tip="cleanrowdata/fresh-jobs-index: 月119人、1件 $0.0025。累計129人なので最近の参入"><span class="bar" style="--v:119"></span><span class="val">119</span></span>
+      </div>
+      <p class="small muted">この図だけ右端が500人です。月20人以上のツールが15本あり、最近参入した2本も197人、119人を集めています。</p>
+    </div>
+    <div>
+      <h3>判断が必要な理由</h3>
+      <ul class="plain">
+        <li>求人文は各企業が書いた文章で、それを利用者に渡す商品になります。</li>
+        <li>公開 API は、採用企業が自社の採用ページを作るために用意されたものです。</li>
+        <li>Lever は公式文書に「公開中の求人は第三者に取得されうる」と書いています。Greenhouse は「認証不要、利用制限あり」とだけ書いています。Ashby は今回確認できていません。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note note--seal">
+    <p><strong>私の提案: 加える。</strong>ただし範囲を絞ります。利用者が指定した企業の求人だけを返し、全社ぶんを集めて蓄積することはしません。応募に関する機能は使いません。公開の前に、対象にする各社の文書をあなたが確認する、という条件をつけます。</p>
+    <p class="small">加えない場合でも第1弾の3本はそのまま進められます。</p>
+  </div>
+</section>
+
+<section id="others">
+  <div class="col">
+    <h2>そのほかの候補</h2>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>候補</th><th>上位の月間利用者</th><th>扱い</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><th>画像・スキャンの文字認識</th><td class="num">265 / 196 / 70 / 24</td><td><span class="pill">第2弾</span></td><td>計算が重い。1ページあたりのコストを測ってから単価を決める</td></tr>
+        <tr><th>サイトの使用技術の判定</th><td class="num">112 / 55 / 49 / 23</td><td><span class="pill">第2弾</span></td><td>判定用データのライセンス確認が先</td></tr>
+        <tr><th>データの差分・統合</th><td class="num">123 / 94 / 63 / 60</td><td><span class="pill">第2弾</span></td><td>無料の定番(674人)がある。別の用途に絞れる場合のみ</td></tr>
+        <tr><th>アプリストアのレビュー</th><td class="num">623 / 357 / 319</td><td><span class="pill pill--hold">保留</span></td><td>Apple の公開フィードの利用条件を確認できていない。投稿者名を含む</td></tr>
+        <tr><th>表示速度の計測(Google の公式 API)</th><td class="num">260 / 59 / 35 / 29</td><td><span class="pill pill--hold">保留</span></td><td>Google の API 規約に、同じ機能を第三者へ提供することを制限する条項があったと記憶している。原文は未確認</td></tr>
+        <tr><th>音声の文字起こし</th><td class="num">392 / 381 / 187 / 119</td><td><span class="pill pill--hold">保留</span></td><td>有料の音声認識サービスか重い計算が必要で、「お金を使わない」に触れる</td></tr>
+        <tr><th>日本の公的データ(EDINET など)</th><td class="num">1 / 1 / 0</td><td><span class="pill pill--hold">作らない</span></td><td>このストアでは需要を確認できなかった</td></tr>
+        <tr><th>npm・PyPI・脆弱性情報・祝日・為替など</th><td class="num">最大でも月数人</td><td><span class="pill pill--hold">作らない</span></td><td>どの分野にも数十〜100本あり、ほぼ使われていない</td></tr>
+        <tr><th>Web ページの Markdown 化、スクリーンショット</th><td class="num">12,581 / 3,771</td><td><span class="pill pill--hold">作らない</span></td><td>Apify 公式の無料ツールが利用者のほとんどを持っている</td></tr>
+        <tr><th>SNS・通販・地図・ニュースの収集、メールや電話番号の検証</th><td class="num">数千〜数万</td><td><span class="pill pill--hold">扱わない</span></td><td>相手サービスの規約と個人情報の点で、会社のルール4・6に反する</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="money">
+  <div class="col">
+    <h2>お金の計算</h2>
+    <p>ここは規約に書かれた事実と、そこから出る算数だけを書きます。売上の見込みは書きません。利用者1人が何件使うか、有料プランの人が何割かは公開されておらず、推測になるためです。</p>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>取り分の決まり方</h3>
+      <ul class="plain">
+        <li>取り分 = 利用者が払った額 × 80% − 実行コスト</li>
+        <li>無料プランの利用者の実行は、売上にも費用にも数えません。</li>
+        <li>計算資源の単価は、メモリ 1GB を1時間使って $0.2 です。</li>
+        <li>値上げは月1回まで。有料の利用者がいる場合は14日前の告知が必要です。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>受け取りの条件</h3>
+      <ul class="plain">
+        <li>最低支払額は PayPal で $20、それ以外は $100。届かない月は翌月に繰り越します。</li>
+        <li>12か月続けて届かなければ失効します。</li>
+        <li>本人確認(身分証、住所、税務情報)が必要です。18歳以上であること。</li>
+        <li>利用者からの問い合わせには14日以内に対応する義務があります。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll">
+    <table style="min-width:28rem">
+      <thead><tr><th>単価</th><th class="r">1件あたりの取り分</th><th class="r">$20 に届くのに必要な件数</th><th>該当する商品</th></tr></thead>
+      <tbody>
+        <tr><th class="num">$0.001</th><td class="r">$0.0008</td><td class="r">25,000件</td><td>domain-check</td></tr>
+        <tr><th class="num">$0.002</th><td class="r">$0.0016</td><td class="r">12,500件</td><td>site-audit</td></tr>
+        <tr><th class="num">$0.003</th><td class="r">$0.0024</td><td class="r">8,334件</td><td>pdf-to-markdown</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">実行コストを引く前の数字です。最初の関門は、有料の利用者による課金でこの件数に届くかどうかです。届くまでの見込みは、公開後に Apify の分析画面の数字で判断します。</p>
+</section>
+
+<section id="rules">
+  <div class="col">
+    <h2>続けるか止めるかの決め方</h2>
+    <p>公開中のツールは最大3本にします。月20人以上のツールが1本できるまで4本目は出しません。公開した日から数えて、次の時点で機械的に判定します。</p>
+  </div>
+  <ol class="timeline">
+    <li><b>60日</b>月5人未満なら、題名・説明・既定の入力を1回だけ見直す。</li>
+    <li><b>90日</b>月5人未満なら公開を取り下げ、枠を次の候補に回す。</li>
+    <li><b>月20人以上</b>維持し、その分野の隣の用途を次の候補にする。</li>
+    <li><b>事業全体</b>最初の公開から90日で、全ツールの利用者の合計が15人未満なら、新しい商品を作るのをやめて事業モデルを見直す。</li>
+  </ol>
+  <div class="col">
+    <p class="small muted">基準の根拠: 月5人は人気順で1万位あたり(その位置の100本中45本が届く水準)、月20人は3,000〜6,000位あたり(同46本、35本)です。やらないことも決めています。ストア外の商品への誘導、レビューの依頼や自作、複数アカウント、他のツールの文章やコードの流用はしません。</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="col">
+    <h2>このあとの流れ</h2>
+  </div>
+  <ol class="steps">
+    <li><span class="who who--you">あなた</span><div class="body"><strong>A案をこの内容で始めるか決める</strong><p>始める場合は、目標と撤退基準の文案(<code>company/outbox/2026-12-18-charter-proposal.md</code>)をそのまま採用するか、数字を変えるかを教えてください。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><strong>求人フィードを加えるか決める</strong><p>加える場合は、4本目ではなく第1弾の3本のどれかと入れ替えるかどうかも決めます。</p></div></li>
+    <li><span class="who who--ai">AI社員</span><div class="body"><strong>3本を順に実装する</strong><p>仕様の下書きと完了条件は用意済みです。1回の実行で1本ずつ、テストつきで下書きとして作ります。あなたが決めるまでは着手しない設定にしてあります。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><strong>Apify のアカウント、本人確認、支払い先を用意する</strong><p>実装と並行して進められます。認証情報はリポジトリに書かないでください。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><strong>試験実行でコストを確かめ、公開を承認する</strong><p>1件あたりのコストが取り分の2割以下であることを確かめてから、価格を確定して公開します。公開はあなたの承認があるときだけ行われます。</p></div></li>
+  </ol>
+</section>
+
+<footer class="col small muted">
+  <p><strong>数字の出どころ</strong> Apify Store の公開 API から 2026年12月18日に取得しました。78分野の検索結果、人気順の12か所の標本、9出品者の一覧です。取得に使った道具(<code>ops/market-scan.mjs</code>)と結果(<code>company/research/apify-store-snapshot-2026-12-18.json</code>)はリポジトリにあり、同じ手順で取り直せます。</p>
+  <p><strong>規約の出どころ</strong> Apify 公式ドキュメント(収益化、従量課金、品質スコア、自動テスト)と Store Publishing Terms(2026年9月15日更新版)の原文です。</p>
+  <p>この資料は AI(Claude)が作成しました。全文は <code>company/research/apify-portfolio.md</code> にあります。</p>
+</footer>
+
+</main>
+</body>
+</html>
