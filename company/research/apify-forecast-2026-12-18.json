@@ -1,0 +1,653 @@
+{
+ "basis": "2026-12-18T08:45:04.737Z",
+ "note": "予測であり実績ではない。仮定は assumptions に記載。",
+ "products": {
+  "domain-check": {
+   "inputs": {
+    "peers_31_90": 110,
+    "peers_91_365": 56,
+    "peers_with_no_real_runs_91_365": 50,
+    "net_per_paid_run_usd": {
+     "low": 0.0075,
+     "mid": 0.0195,
+     "high": 0.0835
+    },
+    "net_per_run_usd": {
+     "low": 0.0011,
+     "mid": 0.0059,
+     "high": 0.0418
+    }
+   },
+   "scenarios": {
+    "median": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top25": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top10": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 1,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0.01,
+      "high": 0.04
+     },
+     "year1_usd": {
+      "low": 0.01,
+      "mid": 0.05,
+      "high": 0.38
+     }
+    },
+    "top5": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 413,
+     "monthly_usd_month_4_12": {
+      "low": 0.46,
+      "mid": 2.42,
+      "high": 17.24
+     },
+     "year1_usd": {
+      "low": 4.18,
+      "mid": 21.74,
+      "high": 155.18
+     }
+    },
+    "best": {
+     "runs_month_1_3": 347,
+     "runs_month_4_12": 3059,
+     "monthly_usd_month_4_12": {
+      "low": 3.44,
+      "mid": 17.9,
+      "high": 127.71
+     },
+     "year1_usd": {
+      "low": 32.14,
+      "mid": 167.15,
+      "high": 1192.88
+     }
+    }
+   },
+   "payout": {
+    "runs_needed_per_month": 285,
+    "peers_at_or_above": 3,
+    "peers": 56
+   },
+   "leaders": [
+    {
+     "slug": "automation-lab/domain-availability-checker",
+     "age_days": 292,
+     "users": 89,
+     "runs30": 443,
+     "start_usd": 0.035,
+     "event_usd": 0.002,
+     "monthly_usd": {
+      "low": 2.2,
+      "mid": 7.37,
+      "high": 38.72
+     }
+    },
+    {
+     "slug": "ucchiii/domain-availability-checker",
+     "age_days": 56,
+     "users": 34,
+     "runs30": 377,
+     "start_usd": 0,
+     "event_usd": 0.0005,
+     "monthly_usd": {
+      "low": 0.08,
+      "mid": 0.78,
+      "high": 6.85
+     }
+    },
+    {
+     "slug": "santamaria-automations/domain-whois-dns",
+     "age_days": 252,
+     "users": 31,
+     "runs30": 3089,
+     "start_usd": 0.001,
+     "event_usd": 0.003,
+     "monthly_usd": {
+      "low": 5.64,
+      "mid": 44.32,
+      "high": 367.54
+     }
+    }
+   ]
+  },
+  "pdf-to-markdown": {
+   "inputs": {
+    "peers_31_90": 108,
+    "peers_91_365": 56,
+    "peers_with_no_real_runs_91_365": 49,
+    "net_per_paid_run_usd": {
+     "low": 0.0044,
+     "mid": 0.0092,
+     "high": 0.026
+    },
+    "net_per_run_usd": {
+     "low": 0.0007,
+     "mid": 0.0028,
+     "high": 0.013
+    }
+   },
+   "scenarios": {
+    "median": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top25": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top10": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 31,
+     "monthly_usd_month_4_12": {
+      "low": 0.02,
+      "mid": 0.09,
+      "high": 0.4
+     },
+     "year1_usd": {
+      "low": 0.18,
+      "mid": 0.77,
+      "high": 3.63
+     }
+    },
+    "top5": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 811,
+     "monthly_usd_month_4_12": {
+      "low": 0.54,
+      "mid": 2.24,
+      "high": 10.54
+     },
+     "year1_usd": {
+      "low": 4.82,
+      "mid": 20.15,
+      "high": 94.89
+     }
+    },
+    "best": {
+     "runs_month_1_3": 571,
+     "runs_month_4_12": 4303,
+     "monthly_usd_month_4_12": {
+      "low": 2.84,
+      "mid": 11.88,
+      "high": 55.94
+     },
+     "year1_usd": {
+      "low": 26.69,
+      "mid": 111.61,
+      "high": 525.72
+     }
+    }
+   },
+   "payout": {
+    "runs_needed_per_month": 604,
+    "peers_at_or_above": 3,
+    "peers": 56
+   },
+   "leaders": [
+    {
+     "slug": "steadydata/image-ocr-text",
+     "age_days": 93,
+     "users": 265,
+     "runs30": 623,
+     "start_usd": 0.0005,
+     "event_usd": 0.001,
+     "monthly_usd": {
+      "low": -0.07,
+      "mid": 0.14,
+      "high": 1.9
+     }
+    },
+    {
+     "slug": "zenomastro/image-ocr-text-extractor",
+     "age_days": 189,
+     "users": 197,
+     "runs30": 841,
+     "start_usd": 0.0001,
+     "event_usd": 0.005,
+     "monthly_usd": {
+      "low": 0.25,
+      "mid": 2.45,
+      "high": 15.44
+     }
+    },
+    {
+     "slug": "automation-lab/pdf-text-extractor",
+     "age_days": 253,
+     "users": 175,
+     "runs30": 2257,
+     "start_usd": 0.005,
+     "event_usd": 0.003,
+     "monthly_usd": {
+      "low": 1.47,
+      "mid": 6.15,
+      "high": 28.95
+     }
+    }
+   ]
+  },
+  "site-audit": {
+   "inputs": {
+    "peers_31_90": 219,
+    "peers_91_365": 92,
+    "peers_with_no_real_runs_91_365": 79,
+    "net_per_paid_run_usd": {
+     "low": 0.018,
+     "mid": 0.082,
+     "high": 0.322
+    },
+    "net_per_run_usd": {
+     "low": 0.0027,
+     "mid": 0.0246,
+     "high": 0.161
+    }
+   },
+   "scenarios": {
+    "median": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top25": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top10": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 39,
+     "monthly_usd_month_4_12": {
+      "low": 0.11,
+      "mid": 0.96,
+      "high": 6.28
+     },
+     "year1_usd": {
+      "low": 0.95,
+      "mid": 8.63,
+      "high": 56.51
+     }
+    },
+    "top5": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 126,
+     "monthly_usd_month_4_12": {
+      "low": 0.34,
+      "mid": 3.1,
+      "high": 20.29
+     },
+     "year1_usd": {
+      "low": 3.06,
+      "mid": 27.9,
+      "high": 182.57
+     }
+    },
+    "best": {
+     "runs_month_1_3": 70,
+     "runs_month_4_12": 684,
+     "monthly_usd_month_4_12": {
+      "low": 1.85,
+      "mid": 16.83,
+      "high": 110.12
+     },
+     "year1_usd": {
+      "low": 17.19,
+      "mid": 156.6,
+      "high": 1024.93
+     }
+    }
+   },
+   "payout": {
+    "runs_needed_per_month": 68,
+    "peers_at_or_above": 8,
+    "peers": 92
+   },
+   "leaders": [
+    {
+     "slug": "automation-lab/bulk-url-status-checker",
+     "age_days": 179,
+     "users": 121,
+     "runs30": 654,
+     "start_usd": 0.005,
+     "event_usd": 0.00085,
+     "monthly_usd": {
+      "low": 0.82,
+      "mid": 6.74,
+      "high": 43.06
+     }
+    },
+    {
+     "slug": "smart-digital/complete-seo-audit-tool",
+     "age_days": 402,
+     "users": 70,
+     "runs30": 308,
+     "start_usd": 0,
+     "event_usd": 0.04,
+     "monthly_usd": {
+      "low": 13.26,
+      "mid": 133.27,
+      "high": 889.32
+     }
+    },
+    {
+     "slug": "khadinakbar/broken-link-checker",
+     "age_days": 229,
+     "users": 43,
+     "runs30": 157,
+     "start_usd": 0.002,
+     "event_usd": 0.0005,
+     "monthly_usd": {
+      "low": 0.07,
+      "mid": 0.75,
+      "high": 5.05
+     }
+    }
+   ]
+  },
+  "ats-jobs": {
+   "inputs": {
+    "peers_31_90": 158,
+    "peers_91_365": 164,
+    "peers_with_no_real_runs_91_365": 135,
+    "net_per_paid_run_usd": {
+     "low": 0.014,
+     "mid": 0.078,
+     "high": 0.318
+    },
+    "net_per_run_usd": {
+     "low": 0.0021,
+     "mid": 0.0234,
+     "high": 0.159
+    }
+   },
+   "scenarios": {
+    "median": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top25": {
+     "runs_month_1_3": 0,
+     "runs_month_4_12": 0,
+     "monthly_usd_month_4_12": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     },
+     "year1_usd": {
+      "low": 0,
+      "mid": 0,
+      "high": 0
+     }
+    },
+    "top10": {
+     "runs_month_1_3": 97,
+     "runs_month_4_12": 229,
+     "monthly_usd_month_4_12": {
+      "low": 0.48,
+      "mid": 5.36,
+      "high": 36.41
+     },
+     "year1_usd": {
+      "low": 4.94,
+      "mid": 55.04,
+      "high": 373.97
+     }
+    },
+    "top5": {
+     "runs_month_1_3": 185,
+     "runs_month_4_12": 710,
+     "monthly_usd_month_4_12": {
+      "low": 1.49,
+      "mid": 16.61,
+      "high": 112.89
+     },
+     "year1_usd": {
+      "low": 14.58,
+      "mid": 162.51,
+      "high": 1104.26
+     }
+    },
+    "best": {
+     "runs_month_1_3": 2282,
+     "runs_month_4_12": 49971,
+     "monthly_usd_month_4_12": {
+      "low": 104.94,
+      "mid": 1169.32,
+      "high": 7945.39
+     },
+     "year1_usd": {
+      "low": 958.83,
+      "mid": 10684.09,
+      "high": 72597.02
+     }
+    }
+   },
+   "payout": {
+    "runs_needed_per_month": 72,
+    "peers_at_or_above": 22,
+    "peers": 164
+   },
+   "leaders": [
+    {
+     "slug": "fantastic-jobs/career-site-job-listing-api",
+     "age_days": 552,
+     "users": 1670,
+     "runs30": 180999,
+     "start_usd": 0.01,
+     "event_usd": 0.012,
+     "monthly_usd": {
+      "low": 2768.83,
+      "mid": 26385.28,
+      "high": 174273.15
+     }
+    },
+    {
+     "slug": "jobo.world/ats-jobs-api",
+     "age_days": 344,
+     "users": 434,
+     "runs30": 50001,
+     "start_usd": 0.00005,
+     "event_usd": 0.004,
+     "monthly_usd": {
+      "low": 225.17,
+      "mid": 2369.23,
+      "high": 15941.75
+     }
+    },
+    {
+     "slug": "factpipe/ats-jobs-feed",
+     "age_days": 90,
+     "users": 260,
+     "runs30": 2118,
+     "start_usd": 0,
+     "event_usd": 0.007,
+     "monthly_usd": {
+      "low": 16.91,
+      "mid": 174.14,
+      "high": 1167.19
+     }
+    }
+   ]
+  }
+ },
+ "portfolio": {
+  "wave1": {
+   "products": [
+    "domain-check",
+    "pdf-to-markdown",
+    "site-audit"
+   ],
+   "low": {
+    "year1_usd": {
+     "p50": 0,
+     "p75": 0.68,
+     "p90": 7.1,
+     "p95": 15.27,
+     "p99": 32.14
+    },
+    "chance_year1_at_least": {
+     "usd_1": 0.223,
+     "usd_20": 0.037,
+     "usd_100": 0,
+     "usd_1000": 0
+    }
+   },
+   "mid": {
+    "year1_usd": {
+     "p50": 0,
+     "p75": 3.68,
+     "p90": 36.91,
+     "p95": 110.07,
+     "p99": 167.15
+    },
+    "chance_year1_at_least": {
+     "usd_1": 0.286,
+     "usd_20": 0.173,
+     "usd_100": 0.058,
+     "usd_1000": 0
+    }
+   },
+   "high": {
+    "year1_usd": {
+     "p50": 0,
+     "p75": 17.39,
+     "p90": 260.56,
+     "p95": 643.36,
+     "p99": 1192.88
+    },
+    "chance_year1_at_least": {
+     "usd_1": 0.3,
+     "usd_20": 0.241,
+     "usd_100": 0.168,
+     "usd_1000": 0.028
+    }
+   }
+  },
+  "wave1_plus_jobs": {
+   "products": [
+    "domain-check",
+    "pdf-to-markdown",
+    "site-audit",
+    "ats-jobs"
+   ],
+   "low": {
+    "year1_usd": {
+     "p50": 0,
+     "p75": 3.09,
+     "p90": 15.62,
+     "p95": 26.69,
+     "p99": 92.63
+    },
+    "chance_year1_at_least": {
+     "usd_1": 0.336,
+     "usd_20": 0.072,
+     "usd_100": 0.006,
+     "usd_1000": 0
+    }
+   },
+   "mid": {
+    "year1_usd": {
+     "p50": 0,
+     "p75": 21.74,
+     "p90": 139.11,
+     "p95": 195.92,
+     "p99": 1032.15
+    },
+    "chance_year1_at_least": {
+     "usd_1": 0.408,
+     "usd_20": 0.28,
+     "usd_100": 0.135,
+     "usd_1000": 0.012
+    }
+   },
+   "high": {
+    "year1_usd": {
+     "p50": 0,
+     "p75": 146.35,
+     "p90": 910.46,
+     "p95": 1317.58,
+     "p99": 7013.33
+    },
+    "chance_year1_at_least": {
+     "usd_1": 0.424,
+     "usd_20": 0.366,
+     "usd_100": 0.281,
+     "usd_1000": 0.087
+    }
+   }
+  }
+ }
+}

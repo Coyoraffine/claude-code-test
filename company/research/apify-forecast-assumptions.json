@@ -1,0 +1,69 @@
+{
+  "note": "ops/forecast.mjs の入力。ここにあるのは実測できない値の仮定で、公開後に Apify の分析画面の実績で置き換える。実行回数は仮定せず、競合の実測値(apify-niche-details-*.json)を使う。events_per_run は実行1回あたりの課金件数、cost_per_run_usd は有料の実行1回にかかる実行コスト(どちらも仮定)。",
+  "shared": {
+    "paid_share": {
+      "low": 0.15,
+      "mid": 0.3,
+      "high": 0.5
+    },
+    "paid_share_basis": "実行のうち有料プランの利用者によるものの割合。公開データなし(仮定)。無料プランの利用者の実行は売上に数えられない(Apify 公式)。",
+    "test_runs_per_month": 30,
+    "test_runs_basis": "Apify は公開中の Actor を毎日1回自動テストする(公式)。利用者1人以下の競合の月間実行回数の中央値が29前後であること(niche-details の runs_when_single_user)と一致するため、月30回を売上にならない実行として引く。",
+    "payout_min_usd": 20
+  },
+  "products": {
+    "domain-check": {
+      "start_usd": 0.005,
+      "event_usd": 0.001,
+      "events_per_run": {
+        "low": 5,
+        "mid": 20,
+        "high": 100
+      },
+      "cost_per_run_usd": 0.0005
+    },
+    "pdf-to-markdown": {
+      "start_usd": 0.005,
+      "event_usd": 0.003,
+      "events_per_run": {
+        "low": 1,
+        "mid": 3,
+        "high": 10
+      },
+      "cost_per_run_usd": 0.002
+    },
+    "site-audit": {
+      "start_usd": 0.005,
+      "event_usd": 0.002,
+      "events_per_run": {
+        "low": 10,
+        "mid": 50,
+        "high": 200
+      },
+      "cost_per_run_usd": 0.002
+    },
+    "ats-jobs": {
+      "start_usd": 0,
+      "event_usd": 0.002,
+      "events_per_run": {
+        "low": 10,
+        "mid": 50,
+        "high": 200
+      },
+      "cost_per_run_usd": 0.002
+    }
+  },
+  "portfolios": {
+    "wave1": [
+      "domain-check",
+      "pdf-to-markdown",
+      "site-audit"
+    ],
+    "wave1_plus_jobs": [
+      "domain-check",
+      "pdf-to-markdown",
+      "site-audit",
+      "ats-jobs"
+    ]
+  }
+}

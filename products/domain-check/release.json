@@ -7,8 +7,11 @@
   "pricing": {
     "model": "pay_per_event",
     "currency": "USD",
-    "events": [{ "name": "domain-checked", "price_usd": 0.001, "primary": true }],
-    "note": "初期案。公開前に所有者のアカウントで実行コストを実測して確定する。"
+    "events": [
+      { "name": "apify-actor-start", "price_usd": 0.005, "primary": false },
+      { "name": "domain-checked", "price_usd": 0.001, "primary": true }
+    ],
+    "note": "初期案。起動料は実行1回ごと。公開前に所有者のアカウントで実行コストを実測して確定する。"
   },
   "ai_disclosure": true,
   "claims": [

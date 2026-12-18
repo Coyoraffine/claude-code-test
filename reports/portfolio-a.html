@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A案の商品ポートフォリオ</title>
-<meta name="claude:search" content="Apify Store で小さな自動化ツールを売る事業(A案)の商品ラインナップを説明する日本語の資料。ストアの公開データから取得した需要と競合の数字、最初に作る3商品、所有者の判断が必要な候補、扱わない分野、支払い条件、続けるか止めるかの基準を、棒グラフと表で示す。商品企画書、ポートフォリオ提案書にあたる。">
+<meta name="claude:search" content="Apify Store で小さな自動化ツールを売る事業(A案)の商品ラインナップを説明する日本語の資料。ストアの公開データから取得した需要と競合の数字、最初に作る3商品、所有者の判断が必要な候補、扱わない分野、1年目の受取額の予測(競合の実測値と仮定からの計算、$20 の最低支払額に届く見込み)、支払い条件、続けるか止めるかの基準を、棒グラフと表で示す。商品企画書、ポートフォリオ提案書、収益予測にあたる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -138,6 +138,9 @@ figcaption { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
 .split { display: flex; gap: 2px; height: 28px; }
 .split > span { flex: var(--v) 0 0; min-width: 4px; border-radius: 4px; position: relative; display: flex; align-items: center; padding-left: 0.5rem; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--on-low); }
 .split > span:nth-child(n+3) { padding: 0; }
+.splitrow { display: flex; flex-direction: column; gap: 0.3rem; }
+.splitrow > b { font-size: 0.86rem; font-weight: 600; }
+.splitrow > b .muted { font-weight: 400; margin-left: 0.4em; }
 .s1 { background: var(--seq-1); } .s2 { background: var(--seq-2); } .s3 { background: var(--seq-3); } .s4 { background: var(--seq-4); } .s5 { background: var(--seq-5); }
 
 /* 商品カード */
@@ -185,6 +188,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
   <h1>Apify Store で何を売るか</h1>
   <p class="lead">ストアの実データを78分野ぶん取得して、商品のラインナップを決めました。最初に作るのは3本です。数を増やす作戦は取りません。</p>
   <p>先にお伝えします。データを見た結果、前回の資料で A案を薦めたときより見通しを下げました。需要の大半は SNS や通販サイトからの収集ツールにあり、それは会社のルールで扱わないと決めた分野だからです。それでも、現金を使わずに小さく試せる案であることは変わりません。</p>
+  <p>金額の予測も加えました。結論だけ先に書くと、3本を公開した1年目の受取額は、いちばん起こりやすい結果が $0 です。計算の中身は<a href="#money">お金の計算と予測</a>にあります。</p>
 </header>
 
 <section id="decide">
@@ -335,7 +339,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
           </div>
           <h4>違いの出し方</h4>
           <p>期限の監視、名前と末尾の組み合わせ入力、わからないものを推測で埋めないこと。</p>
-          <p class="price"><b>$0.001</b><span class="muted">1ドメインあたり(初期案)</span></p>
+          <p class="price"><b>$0.001</b><span class="muted">1ドメインあたり + 実行1回 $0.005(初期案)</span></p>
           <p class="small muted">主なリスク: 登録機関ごとの照会制限。上位4本に利用者が分かれていて独占されていないのは好材料です。</p>
         </div>
       </div>
@@ -362,7 +366,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
           </div>
           <h4>違いの出し方</h4>
           <p>構造を保った出力、ページ番号つきの分割、日本語を含む文書の検査、空の結果を返さず理由を返すこと。</p>
-          <p class="price"><b>$0.003</b><span class="muted">1文書あたり(初期案)</span></p>
+          <p class="price"><b>$0.003</b><span class="muted">1文書あたり + 実行1回 $0.005(初期案)</span></p>
           <p class="small muted">主なリスク: 上位2本に利用者が集中しています。3本の中で差別化がいちばん必要です。</p>
         </div>
       </div>
@@ -390,7 +394,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
           </div>
           <h4>違いの出し方</h4>
           <p>リンクの健全性とページ内の問題を1回で確認、問題ごとの重要度、前回との差分。</p>
-          <p class="price"><b>$0.002</b><span class="muted">1ページあたり(初期案)</span></p>
+          <p class="price"><b>$0.002</b><span class="muted">1ページあたり + 実行1回 $0.005(初期案)</span></p>
           <p class="small muted">主なリスク: 似たツールが検索で80本以上あります。題名と説明で用途を絞らないと埋もれます。</p>
         </div>
       </div>
@@ -457,40 +461,148 @@ footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
 
 <section id="money">
   <div class="col">
-    <h2>お金の計算</h2>
-    <p>ここは規約に書かれた事実と、そこから出る算数だけを書きます。売上の見込みは書きません。利用者1人が何件使うか、有料プランの人が何割かは公開されておらず、推測になるためです。</p>
+    <p class="kicker">予測であり、実績ではありません</p>
+    <h2>お金の計算と予測</h2>
+    <p>「このツールが、同じ分野で同じ期間たった競合のどれか1本と同じだけ使われたら、いくら残るか」を計算しました。競合 1,100本の公開日、利用者数、実行回数、価格は実測です。実測できない値は仮定で置き、低め〜高めの幅を付けています。収入を約束するものではありません。</p>
   </div>
+
+  <div class="facts">
+    <div><span class="big num">$0</span><p>3本を公開した1年目の受取額の中央値。いちばん起こりやすい結果です</p></div>
+    <div><span class="big num">17<small>%</small></span><p>1年目に最低支払額の $20 に届く見込み(仮定の幅で 4〜24%)</p></div>
+    <div><span class="big num">$37</span><p>上位10%の結果になった場合の1年目の合計(仮定の幅で $7〜261)</p></div>
+    <div><span class="big num">86〜89<small>%</small></span><p>公開3〜12か月の競合のうち、毎日の自動実行を除くとほぼ使われていない割合</p></div>
+  </div>
+
+  <figure>
+    <h3>1年目の合計額は、どの範囲に落ちそうか</h3>
+    <p class="sub">商品ごとに「競合の中のどの位置になるか」を無作為に決める計算を20万回行ったときの割合(中心の仮定。手数料と実行コストを引いた後)</p>
+    <div class="splitrow">
+      <b>第1弾の3本</b>
+      <div class="split" role="img" aria-label="1ドル未満が71%、1〜20ドルが11%、20〜100ドルが12%、100〜1,000ドルが6%、1,000ドル以上は0%">
+        <span class="s1" style="--v:714" tabindex="0" data-tip="$1 未満: 71.4%">71%</span>
+        <span class="s2" style="--v:113" tabindex="0" data-tip="$1〜20: 11.3%">11%</span>
+        <span class="s3" style="--v:115" tabindex="0" data-tip="$20〜100: 11.5%"></span>
+        <span class="s4" style="--v:58" tabindex="0" data-tip="$100〜1,000: 5.8%"></span>
+      </div>
+    </div>
+    <div class="splitrow">
+      <b>求人フィードを加えた4本<span class="muted">(加えるかは判断待ち)</span></b>
+      <div class="split" role="img" aria-label="1ドル未満が59%、1〜20ドルが13%、20〜100ドルが15%、100〜1,000ドルが12%、1,000ドル以上が1%">
+        <span class="s1" style="--v:592" tabindex="0" data-tip="$1 未満: 59.2%">59%</span>
+        <span class="s2" style="--v:128" tabindex="0" data-tip="$1〜20: 12.8%">13%</span>
+        <span class="s3" style="--v:145" tabindex="0" data-tip="$20〜100: 14.5%"></span>
+        <span class="s4" style="--v:123" tabindex="0" data-tip="$100〜1,000: 12.3%"></span>
+        <span class="s5" style="--v:12" tabindex="0" data-tip="$1,000 以上: 1.2%"></span>
+      </div>
+    </div>
+    <ul class="legend">
+      <li><i class="s1"></i>$1 未満</li>
+      <li><i class="s2"></i>$1〜20</li>
+      <li><i class="s3"></i>$20〜100</li>
+      <li><i class="s4"></i>$100〜1,000</li>
+      <li><i class="s5"></i>$1,000 以上</li>
+    </ul>
+    <div class="scroll">
+      <table style="min-width:34rem">
+        <thead><tr><th>1年目の合計が</th><th class="r">$1 以上</th><th class="r">$20 以上</th><th class="r">$100 以上</th><th class="r">$1,000 以上</th></tr></thead>
+        <tbody>
+          <tr><th>3本(中心の仮定)</th><td class="r">28.6%</td><td class="r">17.3%</td><td class="r">5.8%</td><td class="r">0%</td></tr>
+          <tr><th>3本(低め〜高め)</th><td class="r">22〜30%</td><td class="r">4〜24%</td><td class="r">0〜17%</td><td class="r">0〜3%</td></tr>
+          <tr><th>4本(中心の仮定)</th><td class="r">40.8%</td><td class="r">28.0%</td><td class="r">13.5%</td><td class="r">1.2%</td></tr>
+          <tr><th>4本(低め〜高め)</th><td class="r">34〜42%</td><td class="r">7〜37%</td><td class="r">1〜28%</td><td class="r">0〜9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>7割の場合で、3本合わせても1年で $1 に届きません。求人フィードを加えると上振れの余地が広がりますが、それでも6割は $1 未満です。</figcaption>
+  </figure>
+
+  <div class="col">
+    <h3>商品ごとの1年目の額</h3>
+    <p>同じ分野で公開から3〜12か月たった競合を、実行回数の順に並べたときの位置ごとの金額です。カッコ内は仮定を低め〜高めに振ったときの幅です。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>商品</th><th class="r">競合</th><th class="r">うち実質<br>使われていない</th><th class="r">真ん中</th><th class="r">上位10%</th><th class="r">上位5%</th><th class="r">分野の最上位と同じ</th></tr></thead>
+      <tbody>
+        <tr><th>domain-check</th><td class="r">56本</td><td class="r">50本</td><td class="r">$0</td><td class="r">$0.05</td><td class="r">$22<br><span class="muted">($4〜155)</span></td><td class="r">$167<br><span class="muted">($32〜1,193)</span></td></tr>
+        <tr><th>pdf-to-markdown</th><td class="r">56本</td><td class="r">49本</td><td class="r">$0</td><td class="r">$0.77</td><td class="r">$20<br><span class="muted">($5〜95)</span></td><td class="r">$112<br><span class="muted">($27〜526)</span></td></tr>
+        <tr><th>site-audit</th><td class="r">92本</td><td class="r">79本</td><td class="r">$0</td><td class="r">$8.63<br><span class="muted">($1〜57)</span></td><td class="r">$28<br><span class="muted">($3〜183)</span></td><td class="r">$157<br><span class="muted">($17〜1,025)</span></td></tr>
+        <tr><th>ats-jobs<br><span class="muted small">求人フィード(判断待ち)</span></th><td class="r">164本</td><td class="r">135本</td><td class="r">$0</td><td class="r">$55<br><span class="muted">($5〜374)</span></td><td class="r">$163<br><span class="muted">($15〜1,104)</span></td><td class="r">$10,684<br><span class="muted">($959〜72,597)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="pair">
     <div>
-      <h3>取り分の決まり方</h3>
+      <h3>実測した値</h3>
       <ul class="plain">
-        <li>取り分 = 利用者が払った額 × 80% − 実行コスト</li>
-        <li>無料プランの利用者の実行は、売上にも費用にも数えません。</li>
-        <li>計算資源の単価は、メモリ 1GB を1時間使って $0.2 です。</li>
+        <li>4分野の競合 1,100本の公開日、月間利用者数、月間実行回数、価格(2026年12月18日)。</li>
+        <li>公開3〜12か月の競合の月間利用者は、4分野とも中央値が1人、上位10%で8〜10人。</li>
+        <li>利用者が1人以下のツールの実行回数は、上位25%の位置が4分野とも月29回。毎日1回の自動実行と一致します。</li>
+        <li>どの分野でも、競合の半数前後が直近3か月の参入です。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>仮定した値(低め / 中心 / 高め)</h3>
+      <ul class="plain">
+        <li>有料プランの利用者による実行の割合: 15% / 30% / 50%。無料プランの実行は売上になりません。</li>
+        <li>実行1回の課金件数: ドメイン 5 / 20 / 100、PDF 1 / 3 / 10、サイト点検と求人 10 / 50 / 200。</li>
+        <li>有料の実行1回のコスト: $0.0005〜0.002(公開前に試験実行で確かめます)。</li>
+        <li>月30回の実行は自動実行とみなして除外。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <h3>先行するツールは、月にいくら残していそうか</h3>
+    <p class="sub">各ツールの実行回数とそのツール自身の価格から、同じ仮定で計算した月の取り分の推定。実際の売上は公開されていません</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>分野</th><th>ツール</th><th class="r">月間利用者</th><th class="r">月間実行</th><th class="r">価格(起動 + 単価)</th><th class="r">推定月額</th></tr></thead>
+        <tbody>
+          <tr><th>ドメイン</th><td>automation-lab/domain-availability-checker</td><td class="r">89人</td><td class="r">443回</td><td class="r">$0.035 + $0.002</td><td class="r">$7<br><span class="muted">($2〜39)</span></td></tr>
+          <tr><th>ドメイン</th><td>santamaria-automations/domain-whois-dns</td><td class="r">31人</td><td class="r">3,089回</td><td class="r">$0.001 + $0.003</td><td class="r">$44<br><span class="muted">($6〜368)</span></td></tr>
+          <tr><th>PDF</th><td>automation-lab/pdf-text-extractor</td><td class="r">175人</td><td class="r">2,257回</td><td class="r">$0.005 + $0.003</td><td class="r">$6<br><span class="muted">($1〜29)</span></td></tr>
+          <tr><th style="white-space:nowrap">サイト点検</th><td>automation-lab/bulk-url-status-checker</td><td class="r">121人</td><td class="r">654回</td><td class="r">$0.005 + $0.00085</td><td class="r">$7<br><span class="muted">($1〜43)</span></td></tr>
+          <tr><th style="white-space:nowrap">サイト点検</th><td>smart-digital/complete-seo-audit-tool</td><td class="r">70人</td><td class="r">308回</td><td class="r">$0.04</td><td class="r">$133<br><span class="muted">($13〜889)</span></td></tr>
+          <tr><th>求人</th><td>factpipe/ats-jobs-feed(公開90日)</td><td class="r">260人</td><td class="r">2,118回</td><td class="r">$0.007</td><td class="r">$174<br><span class="muted">($17〜1,167)</span></td></tr>
+          <tr><th>求人</th><td>jobo.world/ats-jobs-api</td><td class="r">434人</td><td class="r">50,001回</td><td class="r">$0.004</td><td class="r">$2,369<br><span class="muted">($225〜15,942)</span></td></tr>
+          <tr><th>求人</th><td>fantastic-jobs/career-site-job-listing-api</td><td class="r">1,670人</td><td class="r">180,999回</td><td class="r">$0.01 + $0.012</td><td class="r">$26,385<br><span class="muted">($2,769〜174,273)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>第1弾の3分野は、いちばん使われているツールでも月 $7〜130 ほどの規模です。利用者の数より、単価と繰り返し実行のほうが金額に効いています。求人だけ桁が違いますが、幅が60倍あり、桁の目安にしかなりません。</figcaption>
+  </figure>
+
+  <div class="pair">
+    <div>
+      <h3>取り分と受け取りの決まり</h3>
+      <ul class="plain">
+        <li>取り分 = 利用者が払った額 × 80% − 実行コスト。</li>
+        <li>最低支払額は PayPal で $20、それ以外は $100。アカウントの合計で判定され、届かない月は繰り越します。</li>
+        <li>12か月続けて届かなければ失効します。</li>
+        <li>本人確認(身分証、住所、税務情報)が必要です。18歳以上であること。</li>
         <li>値上げは月1回まで。有料の利用者がいる場合は14日前の告知が必要です。</li>
       </ul>
     </div>
     <div>
-      <h3>受け取りの条件</h3>
+      <h3>1本だけで $20 に届くには</h3>
       <ul class="plain">
-        <li>最低支払額は PayPal で $20、それ以外は $100。届かない月は翌月に繰り越します。</li>
-        <li>12か月続けて届かなければ失効します。</li>
-        <li>本人確認(身分証、住所、税務情報)が必要です。18歳以上であること。</li>
-        <li>利用者からの問い合わせには14日以内に対応する義務があります。</li>
+        <li>domain-check: 月285回の実行。同じ期間の競合56本のうち3本がこの水準です。</li>
+        <li>pdf-to-markdown: 月604回。56本のうち3本。</li>
+        <li>site-audit: 月68回。92本のうち8本。</li>
+        <li>ats-jobs: 月72回。164本のうち22本。</li>
       </ul>
+      <p class="small muted">自動実行を除いた回数。中心の仮定で、1年以内に届く場合。</p>
     </div>
   </div>
-  <div class="scroll">
-    <table style="min-width:28rem">
-      <thead><tr><th>単価</th><th class="r">1件あたりの取り分</th><th class="r">$20 に届くのに必要な件数</th><th>該当する商品</th></tr></thead>
-      <tbody>
-        <tr><th class="num">$0.001</th><td class="r">$0.0008</td><td class="r">25,000件</td><td>domain-check</td></tr>
-        <tr><th class="num">$0.002</th><td class="r">$0.0016</td><td class="r">12,500件</td><td>site-audit</td></tr>
-        <tr><th class="num">$0.003</th><td class="r">$0.0024</td><td class="r">8,334件</td><td>pdf-to-markdown</td></tr>
-      </tbody>
-    </table>
+
+  <div class="note">
+    <p><strong>この予測の読み方</strong></p>
+    <p>現金の支出はありませんが、1年目に Claude の利用料を回収できる水準ではありません。1年目は「売上を得る」より「仕組みが動くこと、どの分野なら使われるかを確かめる」段階と見るのが実態に合います。</p>
+    <p>計算は「競合のどれか1本と同じ」という前提です。競合には大量生産されたツールが多く、丁寧に作れば平均より上に行ける可能性はありますが、どれだけ上かを示すデータがないので計算には入れていません。公開を取り下げたツールはデータにないため、実際はこれより厳しい可能性もあります。</p>
+    <p>予測を受けて、価格の初期案に実行1回 $0.005 の起動料を加えました。先行ツールの起動料($0.005〜0.035)の下限に合わせた額です。</p>
   </div>
-  <p class="note">実行コストを引く前の数字です。最初の関門は、有料の利用者による課金でこの件数に届くかどうかです。届くまでの見込みは、公開後に Apify の分析画面の数字で判断します。</p>
 </section>
 
 <section id="rules">
@@ -525,6 +637,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
 <footer class="col small muted">
   <p><strong>数字の出どころ</strong> Apify Store の公開 API から 2026年12月18日に取得しました。78分野の検索結果、人気順の12か所の標本、9出品者の一覧です。取得に使った道具(<code>ops/market-scan.mjs</code>)と結果(<code>company/research/apify-store-snapshot-2026-12-18.json</code>)はリポジトリにあり、同じ手順で取り直せます。</p>
   <p><strong>規約の出どころ</strong> Apify 公式ドキュメント(収益化、従量課金、品質スコア、自動テスト)と Store Publishing Terms(2026年9月15日更新版)の原文です。</p>
+  <p><strong>予測の出どころ</strong> 4分野の競合 1,100本の実測値(<code>company/research/apify-niche-details-2026-12-18.json</code>)と、明示した仮定(<code>company/research/apify-forecast-assumptions.json</code>)から <code>ops/forecast.mjs</code> で計算しました。全文は <code>company/research/apify-forecast.md</code> にあります。予測であり、実績ではありません。</p>
   <p>この資料は AI(Claude)が作成しました。全文は <code>company/research/apify-portfolio.md</code> にあります。</p>
 </footer>
 
