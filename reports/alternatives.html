@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A案以外の事業モデルの比較</title>
+<meta name="claude:search" content="AI社員の事業モデルについて、保留にした A案(Apify Store)以外の候補を調べ直して比較した日本語の資料。JetBrains Marketplace の有料プラグイン、Atlassian Marketplace、Shopify アプリ、受託、WordPress プラグイン、ブラウザ拡張、公開の報奨金などを、各ストアの公開 API から取得した新規登録数と新規参入者の利用状況、仮定つきの金額の目安、所有者の負担で比べ、見送る候補と次に取れる選択を示す。代替案の比較、市場調査、販売先の選定にあたる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* レイアウト: 1カラムの調査資料。本文は 44rem、表とグラフだけ横に広げる。朱色は「あなたが決めること」と注意だけに使う。グラフは1系列なら青1色、順序のある内訳は同じ青の濃淡。 */
+  --paper: #f4f5f8;
+  --surface: #ffffff;
+  --ink: #18212f;
+  --muted: #586474;
+  --line: #d3d8e0;
+  --accent: #2a4d8f;
+  --accent-soft: #e5ebf7;
+  --seal: #c0392d;
+  --seal-soft: #fbeae8;
+  --ok: #2b7654;
+  --warn: #8f5d00;
+  /* グラフ */
+  --series-ours: #257de0;
+  --series-off: #f47230;
+  --track: #eef1f6;
+  --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #257de0; --seq-4: #1b64be; --seq-5: #0e3d7e;
+  --on-low: #0b0b0b;
+  --font-display: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+    --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+    --series-ours: #338ced; --series-off: #e76624; --track: #222a37;
+    --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+    --on-low: #ffffff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+  --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+  --series-ours: #338ced; --series-off: #e76624; --track: #222a37;
+  --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+  --on-low: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; font-feature-settings: "palt"; }
+main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
+section { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.col { max-width: 44rem; display: flex; flex-direction: column; gap: 1rem; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); font-weight: 900; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 900; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+h4 { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+strong { font-weight: 600; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; line-height: 1.7; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+.lead { font-size: 1.06rem; }
+.kicker { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--seal); letter-spacing: 0.08em; }
+ul.plain, ol.plain { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* 冒頭: 決めること */
+.ask { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.ask a { display: flex; gap: 0.9rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--seal); border-radius: 8px; padding: 1rem 1.1rem; color: inherit; text-decoration: none; min-width: 0; }
+.ask a:hover { border-color: var(--seal); }
+.ask .n { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1.1; color: var(--seal); }
+.ask b { font-family: var(--font-display); font-weight: 700; display: block; text-wrap: balance; }
+.ask span.small { color: var(--muted); display: block; }
+
+/* 数字のタイル */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.facts > div { background: var(--surface); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.facts .big { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.facts .big small { font-size: 0.95rem; font-weight: 700; margin-left: 0.15em; }
+.facts p { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 44rem; }
+.note--seal { border-left-color: var(--seal); background: var(--seal-soft); }
+
+/* 表 */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.9rem; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-display); font-weight: 700; background: var(--accent-soft); }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* グラフ共通 */
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.2rem 1.1rem; min-width: 0; }
+figure h3 { font-size: 1rem; }
+figure .sub { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+figcaption { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.82rem; color: var(--muted); list-style: none; margin: 0; padding: 0; }
+.legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 0.75rem; height: 0.75rem; border-radius: 3px; flex: none; }
+
+/* 横棒: 名前 | 棒 + 値 */
+.bars { display: grid; grid-template-columns: max-content 1fr; column-gap: 0.9rem; row-gap: 0.45rem; align-items: center; font-size: 0.86rem; line-height: 1.4; }
+.bars .name { color: var(--ink); }
+.bars .name small { display: block; color: var(--muted); font-size: 0.76rem; }
+.bars .plot { display: flex; align-items: center; gap: 0.5rem; min-width: 0; position: relative; border-left: 1px solid var(--line); padding: 2px 0; }
+.bars .bar { flex: 0 0 auto; width: calc((100% - 5.2rem) * var(--v) / var(--max)); min-width: 2px; height: 16px; border-radius: 0 4px 4px 0; background: var(--series-ours); }
+.bars .bar.off { background: var(--series-off); }
+.bars .val { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.bars.dense { font-size: 0.82rem; row-gap: 0.35rem; }
+.bars.dense .bar { height: 10px; }
+.bars.dense .name { max-width: 15rem; overflow-wrap: anywhere; color: var(--muted); }
+.bars.dense .name b { color: var(--ink); font-weight: 500; }
+@media (max-width: 34rem) {
+  .bars { grid-template-columns: 1fr; row-gap: 0.1rem; }
+  .bars .plot { margin-bottom: 0.45rem; }
+  .bars.dense .name { max-width: none; }
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 2;
+  background: var(--ink); color: var(--surface); font-size: 0.76rem; line-height: 1.5; padding: 0.35rem 0.55rem; border-radius: 6px;
+  width: max-content; max-width: min(18rem, 80vw); white-space: normal; pointer-events: none;
+}
+
+/* 帯: 全体の内訳 */
+.split { display: flex; gap: 2px; height: 28px; }
+.split > span { flex: var(--v) 0 0; min-width: 4px; border-radius: 4px; position: relative; display: flex; align-items: center; padding-left: 0.5rem; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--on-low); }
+.split > span:nth-child(n+3) { padding: 0; }
+.splitrow { display: flex; flex-direction: column; gap: 0.3rem; }
+.splitrow > b { font-size: 0.86rem; font-weight: 600; }
+.splitrow > b .muted { font-weight: 400; margin-left: 0.4em; }
+.s1 { background: var(--seq-1); } .s2 { background: var(--seq-2); } .s3 { background: var(--seq-3); } .s4 { background: var(--seq-4); } .s5 { background: var(--seq-5); }
+
+/* 商品カード */
+.products { display: flex; flex-direction: column; gap: 1.25rem; }
+.product { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.product header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
+.product .no { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--accent); line-height: 1; }
+.product header code { font-size: 0.82rem; }
+.product .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem 1.5rem; }
+.product .grid > div { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.product p, .product li { font-size: 0.93rem; line-height: 1.75; }
+.price { display: inline-flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; font-size: 0.93rem; }
+.price b { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+.pill { display: inline-block; font-size: 0.74rem; font-weight: 600; line-height: 1.4; padding: 0.2em 0.65em; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill--go { border-color: var(--ok); color: var(--ok); }
+.pill--you { border-color: var(--seal); color: var(--seal); }
+.pill--hold { border-style: dashed; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.pair > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.pair h3 { font-size: 0.98rem; }
+.pair ul, .pair p { font-size: 0.93rem; line-height: 1.75; }
+
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.timeline li { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; font-size: 0.92rem; line-height: 1.7; }
+.timeline b { font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 44rem; }
+.steps li { display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.steps li:last-child { border-bottom: 0; }
+.who { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; line-height: 1.15; text-align: center; border: 2px solid var(--line); }
+.who--you { border-color: var(--seal); color: var(--seal); transform: rotate(-6deg); }
+.who--ai { border-color: var(--accent); color: var(--accent); }
+.steps .body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.steps .body p { font-size: 0.93rem; line-height: 1.75; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+
+/* 縦棒: 月ごとの本数(小さな図を並べる) */
+.multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.cols { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; align-items: end; height: 150px; padding-top: 1.5rem; border-bottom: 1px solid var(--line); }
+.cols > span { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 100%; min-width: 0; }
+.cols > span > i { display: block; width: 100%; max-width: 24px; height: calc(100% * var(--v) / var(--max)); border-radius: 4px 4px 0 0; background: var(--series-ours); }
+.cols > span > b { position: absolute; bottom: calc(100% * var(--v) / var(--max) + 3px); left: 50%; transform: translateX(-50%); font-size: 0.76rem; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.multi .cols > span:first-child > b { left: 0; transform: none; }
+.multi .cols > span:last-child > b { left: auto; right: 0; transform: none; }
+.cols > span:nth-last-child(-n+5)[data-tip]::after { left: auto; right: 0; }
+.cols > span[data-tip]::after { bottom: auto; top: 0; }
+.colx { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; font-size: 0.72rem; line-height: 1.3; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+
+/* 幅つきの点: 名前 | 帯と点 | 値 */
+.range { display: grid; grid-template-columns: max-content 1fr max-content; column-gap: 0.9rem; row-gap: 0.55rem; align-items: center; font-size: 0.86rem; line-height: 1.4; }
+.range .name small { display: block; color: var(--muted); font-size: 0.76rem; }
+.range .plot { position: relative; height: 22px; border-left: 1px solid var(--line); background: linear-gradient(var(--track), var(--track)) left center / 100% 2px no-repeat; min-width: 0; }
+.range .band { position: absolute; top: 6px; height: 10px; left: calc(100% * var(--lo) / var(--max)); width: calc(100% * (var(--hi) - var(--lo)) / var(--max)); min-width: 4px; border-radius: 5px; background: var(--seq-1); }
+.range .dot { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; left: calc(100% * var(--mid) / var(--max)); border-radius: 50%; background: var(--series-ours); box-shadow: 0 0 0 2px var(--surface); }
+.range .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.range .axis { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; margin: -0.3rem -0.8em 0; }
+@media (max-width: 34rem) {
+  .range { grid-template-columns: 1fr max-content; }
+  .range .name { grid-column: 1 / -1; margin-top: 0.35rem; }
+  .range > span:empty { display: none; }
+  .range .axis { grid-column: 1; }
+}
+.split > span[data-tip] { cursor: default; }
+.legend i.s1, .legend i.s3, .legend i.s5 { border-radius: 3px; }
+details { display: flex; flex-direction: column; gap: 0.8rem; }
+details > summary { cursor: pointer; font-size: 0.9rem; color: var(--accent); width: max-content; max-width: 100%; }
+details[open] > summary { margin-bottom: 0.8rem; }
+details > p { margin-top: 0.6rem; }
+.product > figure { background: var(--paper); }
+td .pill, li .pill { margin-left: 0.2em; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="col">
+  <p class="eyebrow">事業モデルの再調査 ・ 各ストアの公開データ(2026年12月19〜20日取得)</p>
+  <h1>A案以外の候補を、同じ物差しで比べる</h1>
+  <p class="lead">A案(Apify)を保留にして、ほかの売り方を調べ直しました。数字が取れる4つの売り場は実数を取得し、取れないものは取れないと書いています。</p>
+  <p>結論を先に書きます。<strong>「これなら手堅い」と言える別案は見つかりませんでした。</strong>どの売り場でも2026年の後半に新規の登録が急増していて、新しく入ったものの大半はほとんど使われていません。その中で数字がいちばんましだったのは、開発環境向けの有料プラグイン(JetBrains Marketplace)です。ただし重い但し書きが3つあります。</p>
+  <p>金額に触れる部分は、すべて仮定からの計算です。実績でも約束でもありません。</p>
+</header>
+
+<section id="decide">
+  <div class="col">
+    <p class="kicker">あなたが決めること</p>
+    <h2>次の進め方を、3つから選んでください</h2>
+  </div>
+  <div class="ask">
+    <a href="#d"><span class="n">1</span><span><b>JetBrains の有料プラグインを深掘りする</b><span class="small">A案のときと同じ粒度で、商品案と金額の予測を作ります。氏名・住所・電話番号が購入者に表示される点を、先に確認してください。</span></span></a>
+    <a href="#asset"><span class="n">2</span><span><b>あなたの持ち物から作り直す</b><span class="small">詳しい分野、仕事で使っているソフト、すでにいる読者や顧客を教えてください。そこを起点に候補を組み直します。</span></span></a>
+    <a href="#next"><span class="n">3</span><span><b>収益を目的から外す、または止める</b><span class="small">仕組みが動くことを確かめる実験として小さく動かすか、ここで全体を止めます。</span></span></a>
+  </div>
+</section>
+
+<section id="grades">
+  <div class="col">
+    <h2>数字の読み方</h2>
+    <p>この資料の数字と事実には、出どころの等級を付けています。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>等級</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><th><span class="pill pill--go">実測</span></th><td>各ストアの公式の公開 API から、リポジトリのスクリプトで取得した数字。同じコマンドで取り直せます。</td></tr>
+        <tr><th><span class="pill">一次確認</span></th><td>公式の文書を直接読んで確認した事実。</td></tr>
+        <tr><th><span class="pill pill--hold">要約経由</span></th><td>Web 検索の要約で読んだだけの情報。原文のサイトがこの実行環境の通信許可の外にあり、確認できていません。</td></tr>
+        <tr><th><span class="pill pill--hold">未取得</span></th><td>公開されていない、または取得する手段がなかったもの。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col small muted">売上を公開している売り場は1つもありません。実測できたのは、導入数・利用者数・ダウンロード数までです。</p>
+</section>
+
+<section id="flood">
+  <div class="col">
+    <p class="eyebrow">1 ・ 実測</p>
+    <h2>どの売り場でも、新規の登録が急増している</h2>
+    <p>A案の調査で「競合の半分以上が直近3か月以内の公開」だと分かりました。同じことが、ほかの売り場でも起きています。作ること自体は誰でも AI でできるようになったので、登録の数だけが増えています。</p>
+  </div>
+
+  <div class="facts">
+    <div><span class="big num">4.3<small>倍</small></span><p>WordPress.org のプラグイン。月の新規登録が 871本(1月)から 3,776本(11月)へ。</p></div>
+    <div><span class="big num">7.7<small>倍</small></span><p>JetBrains の有料・一部有料プラグイン。27本から 208本へ。</p></div>
+    <div><span class="big num">14.6<small>倍</small></span><p>Atlassian の有料クラウドアプリ。69本から 1,006本へ。</p></div>
+    <div><span class="big num">約9,700<small>本/月</small></span><p>Firefox の拡張機能の新規登録(10月 9,629本、11月 9,832本)。</p></div>
+  </div>
+
+  <div class="multi">
+    <figure>
+      <h3>WordPress.org プラグイン</h3>
+      <p class="sub">月ごとの新規登録数、2026年1〜11月</p>
+      <div class="cols" style="--max:3776">
+        <span tabindex="0" data-tip="1月: 871本" style="--v:871"><b>871</b><i></i></span>
+        <span tabindex="0" data-tip="2月: 770本" style="--v:770"><i></i></span>
+        <span tabindex="0" data-tip="3月: 978本" style="--v:978"><i></i></span>
+        <span tabindex="0" data-tip="4月: 1,055本" style="--v:1055"><i></i></span>
+        <span tabindex="0" data-tip="5月: 1,657本" style="--v:1657"><i></i></span>
+        <span tabindex="0" data-tip="6月: 2,145本" style="--v:2145"><i></i></span>
+        <span tabindex="0" data-tip="7月: 2,462本" style="--v:2462"><i></i></span>
+        <span tabindex="0" data-tip="8月: 2,419本" style="--v:2419"><i></i></span>
+        <span tabindex="0" data-tip="9月: 3,151本" style="--v:3151"><i></i></span>
+        <span tabindex="0" data-tip="10月: 3,664本" style="--v:3664"><i></i></span>
+        <span tabindex="0" data-tip="11月: 3,776本" style="--v:3776"><b>3,776</b><i></i></span>
+      </div>
+      <div class="colx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11月</span></div>
+      <figcaption>掲載 83,580本のうち 25,946本(31%)が直近365日の登録。</figcaption>
+    </figure>
+    <figure>
+      <h3>JetBrains 有料・一部有料プラグイン</h3>
+      <p class="sub">月ごとの新規登録数、2026年1〜11月</p>
+      <div class="cols" style="--max:208">
+        <span tabindex="0" data-tip="1月: 27本" style="--v:27"><b>27</b><i></i></span>
+        <span tabindex="0" data-tip="2月: 42本" style="--v:42"><i></i></span>
+        <span tabindex="0" data-tip="3月: 45本" style="--v:45"><i></i></span>
+        <span tabindex="0" data-tip="4月: 30本" style="--v:30"><i></i></span>
+        <span tabindex="0" data-tip="5月: 23本" style="--v:23"><i></i></span>
+        <span tabindex="0" data-tip="6月: 30本" style="--v:30"><i></i></span>
+        <span tabindex="0" data-tip="7月: 27本" style="--v:27"><i></i></span>
+        <span tabindex="0" data-tip="8月: 47本" style="--v:47"><i></i></span>
+        <span tabindex="0" data-tip="9月: 74本" style="--v:74"><i></i></span>
+        <span tabindex="0" data-tip="10月: 208本" style="--v:208"><i></i></span>
+        <span tabindex="0" data-tip="11月: 208本" style="--v:208"><b>208</b><i></i></span>
+      </div>
+      <div class="colx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11月</span></div>
+      <figcaption>掲載 1,248本のうち 874本(70%)が直近365日の登録。</figcaption>
+    </figure>
+    <figure>
+      <h3>Atlassian 有料クラウドアプリ</h3>
+      <p class="sub">月ごとの新規登録数、2026年1〜11月</p>
+      <div class="cols" style="--max:1006">
+        <span tabindex="0" data-tip="1月: 69本" style="--v:69"><b>69</b><i></i></span>
+        <span tabindex="0" data-tip="2月: 94本" style="--v:94"><i></i></span>
+        <span tabindex="0" data-tip="3月: 154本" style="--v:154"><i></i></span>
+        <span tabindex="0" data-tip="4月: 166本" style="--v:166"><i></i></span>
+        <span tabindex="0" data-tip="5月: 117本" style="--v:117"><i></i></span>
+        <span tabindex="0" data-tip="6月: 159本" style="--v:159"><i></i></span>
+        <span tabindex="0" data-tip="7月: 177本" style="--v:177"><i></i></span>
+        <span tabindex="0" data-tip="8月: 252本" style="--v:252"><i></i></span>
+        <span tabindex="0" data-tip="9月: 397本" style="--v:397"><i></i></span>
+        <span tabindex="0" data-tip="10月: 608本" style="--v:608"><i></i></span>
+        <span tabindex="0" data-tip="11月: 1,006本" style="--v:1006"><b>1,006</b><i></i></span>
+      </div>
+      <div class="colx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11月</span></div>
+      <figcaption>掲載 6,471本のうち 3,311本(51%)が直近365日の登録。</figcaption>
+    </figure>
+  </div>
+  <p class="col small muted">縦の目盛りは図ごとに別です(本数の桁が違うため)。12月は月の途中なので図に入れていません。</p>
+
+  <details>
+    <summary>月ごとの数字を表で見る</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>2026年</th><th class="r">WordPress.org</th><th class="r">JetBrains</th><th class="r">Atlassian</th><th class="r">Firefox</th></tr></thead>
+        <tbody>
+          <tr><th>1月</th><td class="r">871</td><td class="r">27</td><td class="r">69</td><td class="r">未取得</td></tr>
+          <tr><th>2月</th><td class="r">770</td><td class="r">42</td><td class="r">94</td><td class="r">未取得</td></tr>
+          <tr><th>3月</th><td class="r">978</td><td class="r">45</td><td class="r">154</td><td class="r">未取得</td></tr>
+          <tr><th>4月</th><td class="r">1,055</td><td class="r">30</td><td class="r">166</td><td class="r">未取得</td></tr>
+          <tr><th>5月</th><td class="r">1,657</td><td class="r">23</td><td class="r">117</td><td class="r">未取得</td></tr>
+          <tr><th>6月</th><td class="r">2,145</td><td class="r">30</td><td class="r">159</td><td class="r">未取得</td></tr>
+          <tr><th>7月</th><td class="r">2,462</td><td class="r">27</td><td class="r">177</td><td class="r">未取得</td></tr>
+          <tr><th>8月</th><td class="r">2,419</td><td class="r">47</td><td class="r">252</td><td class="r">未取得</td></tr>
+          <tr><th>9月</th><td class="r">3,151</td><td class="r">74</td><td class="r">397</td><td class="r">3,210(15日以降)</td></tr>
+          <tr><th>10月</th><td class="r">3,664</td><td class="r">208</td><td class="r">608</td><td class="r">9,629</td></tr>
+          <tr><th>11月</th><td class="r">3,776</td><td class="r">208</td><td class="r">1,006</td><td class="r">9,832</td></tr>
+          <tr><th>12月(20日まで)</th><td class="r">2,754</td><td class="r">103</td><td class="r">97</td><td class="r">7,329</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Firefox の検索 API は新しい順に3万件までしか返さないので、さかのぼれたのは9月15日までです。Atlassian の12月が少ない理由は分かっていません。</p>
+  </details>
+</section>
+
+<section id="outcome">
+  <div class="col">
+    <p class="eyebrow">2 ・ 実測</p>
+    <h2>新しく入ったものの「ふつうの結果」は、ほぼゼロ</h2>
+    <p>公開から3〜12か月たったものだけを取り出して、どれだけ使われているかを見ました。使われ始めるまでの時間を考えて、公開直後のものは除いています。</p>
+  </div>
+
+  <div class="facts">
+    <div><span class="big num">69.6<small>%</small></span><p>WordPress.org の新規 14,490本のうち、導入数が10未満のもの。</p></div>
+    <div><span class="big num">35<small>%</small></span><p>Atlassian の新規 1,445本のうち、導入がゼロのもの。中央値は1環境。</p></div>
+    <div><span class="big num">1<small>人/日</small></span><p>Firefox の新規 17,753本(公開31〜90日)の利用者数の中央値。</p></div>
+    <div><span class="big num">269<small>回</small></span><p>JetBrains の有料の新規 193本の、累計ダウンロード数の中央値。85.5% が100回以上。</p></div>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>売り場</th><th>測れる指標</th><th class="r">新規の本数</th><th class="r">中央値</th><th class="r">上位10%</th><th class="r">上位1%</th></tr></thead>
+      <tbody>
+        <tr><th>WordPress.org プラグイン</th><td>有効な導入数</td><td class="r">14,490</td><td class="r">10未満</td><td class="r">40</td><td class="r">400</td></tr>
+        <tr><th>Firefox 拡張機能<br><span class="small muted">公開31〜90日</span></th><td>1日の利用者数</td><td class="r">17,753</td><td class="r">1</td><td class="r">6</td><td class="r">118</td></tr>
+        <tr><th>JetBrains 有料プラグイン</th><td>累計ダウンロード数(30日の試用を含む)</td><td class="r">193</td><td class="r">269</td><td class="r">2,694</td><td class="r">17,391</td></tr>
+        <tr><th>Atlassian 有料クラウドアプリ</th><td>導入中の環境の数(試用を含む)</td><td class="r">1,445</td><td class="r">1</td><td class="r">13</td><td class="r">182</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <p><strong>行どうしを直接は比べられません。</strong>指標が売り場ごとに違います。JetBrains の数字が大きく見えるのは、無料の試用も数える「累計ダウンロード」だからです。</p>
+    <p><strong>上位は個人の新規ではありません。</strong>WordPress の新規上位は大企業の製品でした。Atlassian の新規上位は、最初に掲載された版が 2.1.0 や 5.2.0 で、既存の製品の登録し直しと見られます。</p>
+    <p><strong>新しい層ほど結果が悪くなっています。</strong>JetBrains の有料で公開31〜90日のもの(171本)は中央値 57回。Atlassian の公開31〜90日(1,477本)は中央値 0 です。</p>
+  </div>
+</section>
+
+<section id="money">
+  <div class="col">
+    <p class="eyebrow">3 ・ 仮定つきの計算</p>
+    <h2>金額に直すと、どのくらいの新規が月 $20 に届いているか</h2>
+    <p>売上は公開されていないので、逆から数えました。「月 $20 を得るには、測れる指標でどこまで必要か」を仮定から決め、そこに届いている新規の割合を実測値から数えています。$20 は A案の予測で使った最低支払額と同じ水準です。</p>
+  </div>
+
+  <figure>
+    <h3>月 $20 相当に届いている新規の割合</h3>
+    <p class="sub">公開91〜365日の新規のうちの割合(Firefox は31〜90日)。仮定を変えると帯の幅だけ動きます。</p>
+    <ul class="legend"><li><i class="s1"></i>仮定を低め〜高めに振った幅</li><li><i style="background:var(--series-ours);border-radius:50%"></i>中くらいの仮定</li></ul>
+    <div class="range" style="--max:40">
+      <span class="name">Atlassian<small>有料クラウドアプリ、1,445本</small></span>
+      <span class="plot" tabindex="0" data-tip="Atlassian: 10環境以上 12.4% / 5環境以上 20.0% / 3環境以上 31.8%"><i class="band" style="--lo:12.4;--hi:31.8"></i><i class="dot" style="--mid:20"></i></span>
+      <span class="val">12.4〜31.8%</span>
+
+      <span class="name">JetBrains<small>有料プラグイン、193本</small></span>
+      <span class="plot" tabindex="0" data-tip="JetBrains: 4,200回以上 3.6% / 1,400回以上 17.1% / 700回以上 25.4%"><i class="band" style="--lo:3.6;--hi:25.4"></i><i class="dot" style="--mid:17.1"></i></span>
+      <span class="val">3.6〜25.4%</span>
+
+      <span class="name">Firefox<small>拡張機能、17,753本</small></span>
+      <span class="plot" tabindex="0" data-tip="Firefox: 1日300人以上 0.5% / 100人以上 1.3%"><i class="band" style="--lo:0.5;--hi:1.3"></i></span>
+      <span class="val">0.5〜1.3%</span>
+
+      <span class="name">WordPress.org<small>プラグイン、14,490本</small></span>
+      <span class="plot" tabindex="0" data-tip="WordPress.org: 導入1,200以上 0.4% / 600以上 0.9% / 300以上 1.6%"><i class="band" style="--lo:0.4;--hi:1.6"></i><i class="dot" style="--mid:0.9"></i></span>
+      <span class="val">0.4〜1.6%</span>
+
+      <span class="name">Apify(A案)<small>3分野、56 / 56 / 92本</small></span>
+      <span class="plot" tabindex="0" data-tip="Apify: 3分野とも、月 $20 相当に届く競合は0本"><i class="dot" style="--mid:0"></i></span>
+      <span class="val">0%</span>
+
+      <span></span>
+      <span class="axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></span>
+      <span></span>
+    </div>
+    <figcaption>割合は実測値、しきい値は仮定からの計算です。予測であり、実績でも約束でもありません。Firefox は仮定を2通りしか置いていないので、点がありません。</figcaption>
+  </figure>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>売り場</th><th>置いた仮定</th><th>月 $20 に必要な水準<br><span class="small muted">低め / 中 / 高め</span></th><th class="r">届いている割合</th><th class="r">月 $100 なら</th></tr></thead>
+      <tbody>
+        <tr><th>JetBrains</th><td>年 $20 の個人向け価格。手数料15%<span class="pill">一次確認</span>。有料の利用者は累計ダウンロード 300 / 100 / 50回につき1人(仮定)</td><td>4,200 / 1,400 / 700回</td><td class="r">3.6 / 17.1 / 25.4%</td><td class="r">0 / 2.1 / 5.2%</td></tr>
+        <tr><th>Atlassian</th><td>有料の導入1件あたり月 $30(仮定)。手数料0%<span class="pill pill--hold">要約経由</span>。導入のうち有料は 10 / 20 / 40%(仮定)。月 $20 は有料1件で超えるので、有料が1件つく見込みになる導入数で数えた</td><td>10 / 5 / 3環境</td><td class="r">12.4 / 20.0 / 31.8%</td><td class="r">5.3 / 8.4 / 12.4%</td></tr>
+        <tr><th>WordPress.org</th><td>有料版 年 $49。導入のうち有料は 0.5 / 1 / 2%(仮定)。課金の仕組みは自分で用意する</td><td>導入 1,200 / 600 / 300</td><td class="r">0.4 / 0.9 / 1.6%</td><td class="r">—</td></tr>
+        <tr><th>Firefox</th><td>ストアに課金の仕組みがない。1日 100〜300人が必要と仮定</td><td>1日 300 / 100人</td><td class="r">0.5 / 1.3%</td><td class="r">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note note--seal">
+    <p><strong>図では Atlassian がいちばん上ですが、いちばん根拠が弱いのも Atlassian です。</strong>「1件あたり月 $30」「有料の割合」は置き数字で、裏づけがありません。</p>
+    <p><strong>JetBrains は「ダウンロード何回につき有料1人か」で結果がほぼ決まります。</strong>この割合は公開されていません。ダウンロード数には更新のたびの再ダウンロードが含まれる可能性もあります(未取得)。</p>
+    <p><strong>真ん中の新規を金額に直すと、JetBrains(269回)は月 $1.3〜7.6、Atlassian(1環境)は月 $3〜12。</strong>どの仮定でも、いちばん起こりやすい結果は月に数ドル以下です。</p>
+    <p>これから参入する層は、表の層(急増より前に入った層)より不利になる見込みです。</p>
+  </div>
+</section>
+
+<section id="options">
+  <div class="col">
+    <p class="eyebrow">4 ・ 候補ごとの評価</p>
+    <h2>候補を1つずつ見る</h2>
+    <p>記号は前回の比較(A: Apify、B: 開発者向けデジタル商品、C: 無料の Web ツール)の続きです。</p>
+  </div>
+
+  <div class="products">
+    <article class="product" id="d">
+      <header><span class="no">D</span><h3>JetBrains Marketplace の有料プラグイン</h3><span class="pill pill--go">条件つきで最有力</span></header>
+      <p>IntelliJ IDEA や PyCharm などの開発環境に入れる拡張を売ります。利用者の手元だけで動くものにすれば、サーバーも顧客データの預かりもありません。</p>
+      <div class="grid">
+        <div>
+          <h4>よい点</h4>
+          <ul class="plain">
+            <li>有料の掲載は 703本と少ない <span class="pill pill--go">実測</span></li>
+            <li>新規でも 85.5% が100回以上ダウンロードされている <span class="pill pill--go">実測</span></li>
+            <li>課金、各国の税の処理、ライセンス、30日の試用、月額・年額の販売は JetBrains が行う <span class="pill">一次確認</span></li>
+            <li>手数料は15%、掲載料はない <span class="pill">一次確認</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>但し書き</h4>
+          <ul class="plain">
+            <li><strong>ダウンロード数は売上ではない。</strong>有料に変わる割合は未取得。</li>
+            <li><strong>売り手の氏名・メールアドレス・住所・電話番号が購入者に表示される。</strong>営利で売る個人は「事業者」として登録する決まりです <span class="pill">一次確認</span></li>
+            <li><strong>新規登録が10月から月 208本に増えた。</strong>量産する売り手がすでにいます <span class="pill pill--go">実測</span></li>
+            <li>支払いは残高が $200 を超えた月か、毎年12月31日。月 $20 なら受け取りは年1回 <span class="pill">一次確認</span></li>
+            <li>新規も更新も毎回、人の審査がある(通常3〜4営業日)。名前に他社の商標は使えない <span class="pill">一次確認</span></li>
+            <li>自前の利用許諾(EULA)が必要。文面はあなたの確認が要ります。</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure>
+        <h3>新規 874本は、誰が出しているか</h3>
+        <p class="sub">直近365日に登録された有料・一部有料プラグイン。売り手は 245。</p>
+        <div class="split" role="img" aria-label="新規874本の内訳。10本以上出した売り手16による440本、2〜9本の売り手68による273本、1本だけの売り手161による161本。">
+          <span class="s5" style="--v:440" tabindex="0" data-tip="10本以上出した売り手(16): 440本、50%"></span>
+          <span class="s3" style="--v:273" tabindex="0" data-tip="2〜9本の売り手(68): 273本、31%"></span>
+          <span class="s1" style="--v:161" tabindex="0" data-tip="1本だけの売り手(161): 161本、18%"></span>
+        </div>
+        <ul class="legend">
+          <li><i class="s5"></i>10本以上出した売り手 16 → 440本(50%)</li>
+          <li><i class="s3"></i>2〜9本の売り手 68 → 273本(31%)</li>
+          <li><i class="s1"></i>1本だけの売り手 161 → 161本(18%)</li>
+        </ul>
+        <figcaption>最多は1つの売り手で 61本。新規の上位には、言語や形式ごとに同じ作りのプラグインを並べたシリーズが目立ちます。245の売り手はすべて「事業者」として登録されていました。日本の売り手は 8。</figcaption>
+      </figure>
+
+      <figure>
+        <h3>どの分類がダウンロードされているか</h3>
+        <p class="sub">分類タグごとの累計ダウンロード数の中央値。公開91〜365日の有料・一部有料プラグイン。</p>
+        <div class="bars dense" style="--max:1711">
+          <span class="name"><b>データ分析</b>(14本)</span><span class="plot" tabindex="0" data-tip="Data Science: 14本、中央値 1,711回、上位10% 5,438回"><i class="bar" style="--v:1711"></i><span class="val">1,711</span></span>
+          <span class="name"><b>整形</b>(25本)</span><span class="plot" tabindex="0" data-tip="Formatting: 25本、中央値 1,282回、上位10% 17,391回"><i class="bar" style="--v:1282"></i><span class="val">1,282</span></span>
+          <span class="name"><b>プログラミング言語</b>(38本)</span><span class="plot" tabindex="0" data-tip="Programming Language: 38本、中央値 1,024回、上位10% 16,079回"><i class="bar" style="--v:1024"></i><span class="val">1,024</span></span>
+          <span class="name"><b>補完</b>(28本)</span><span class="plot" tabindex="0" data-tip="Completion: 28本、中央値 788回、上位10% 16,191回"><i class="bar" style="--v:788"></i><span class="val">788</span></span>
+          <span class="name"><b>フレームワーク</b>(24本)</span><span class="plot" tabindex="0" data-tip="Framework: 24本、中央値 788回、上位10% 16,079回"><i class="bar" style="--v:788"></i><span class="val">788</span></span>
+          <span class="name"><b>エディタ</b>(85本)</span><span class="plot" tabindex="0" data-tip="Editor: 85本、中央値 342回、上位10% 4,353回"><i class="bar" style="--v:342"></i><span class="val">342</span></span>
+          <span class="name"><b>配色・テーマ</b>(34本)</span><span class="plot" tabindex="0" data-tip="Theme: 34本、中央値 269回、上位10% 1,454回"><i class="bar" style="--v:269"></i><span class="val">269</span></span>
+          <span class="name"><b>生産性</b>(119本)</span><span class="plot" tabindex="0" data-tip="Productivity: 119本、中央値 257回、上位10% 3,064回"><i class="bar" style="--v:257"></i><span class="val">257</span></span>
+          <span class="name"><b>テスト</b>(14本)</span><span class="plot" tabindex="0" data-tip="Testing: 14本、中央値 187回、上位10% 418回"><i class="bar" style="--v:187"></i><span class="val">187</span></span>
+          <span class="name"><b>クラウド</b>(17本)</span><span class="plot" tabindex="0" data-tip="Cloud: 17本、中央値 180回、上位10% 555回"><i class="bar" style="--v:180"></i><span class="val">180</span></span>
+        </div>
+        <figcaption>10本以上ある35の分類から10を抜粋。1本に複数の分類が付きます。言語や形式そのものを扱うプラグインがよく落とされ、本数の多い「生産性」は中央値が低めです。</figcaption>
+      </figure>
+
+      <p class="small muted">AI社員に任せられるのは、実装、テスト、掲載文の下書き、不具合対応の下書きまでです。アカウント、事業者情報の登録、公開、価格、利用者への返信はあなたの仕事になります。ビルドには JetBrains の配布元への通信が要りますが、この実行環境の許可リストにはまだ入っていません(未検証)。</p>
+    </article>
+
+    <article class="product" id="e">
+      <header><span class="no">E</span><h3>Atlassian Marketplace(Jira・Confluence 向けアプリ)</h3><span class="pill pill--you">金額は大きいが義務が重い</span></header>
+      <div class="grid">
+        <div>
+          <h4>よい点</h4>
+          <ul class="plain">
+            <li>利用人数に応じた月額が一般的で、1件あたりの金額が大きい <span class="pill pill--hold">要約経由</span></li>
+            <li>開発基盤 Forge の売上は累計 $100万まで手数料0% <span class="pill pill--hold">要約経由</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>難点</h4>
+          <ul class="plain">
+            <li>顧客企業の Jira や Confluence のデータに触れる。セキュリティとプライバシーの要件、問い合わせ対応が前提になる</li>
+            <li>新規登録の急増がいちばん激しい(11月に 1,006本) <span class="pill pill--go">実測</span></li>
+            <li>新規の 35% は導入ゼロ <span class="pill pill--go">実測</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">あなたが仕事で Jira や Confluence を使っていて、困りごとを具体的に知っている場合だけ候補になります。</p>
+    </article>
+
+    <article class="product" id="f">
+      <header><span class="no">F</span><h3>Shopify アプリ</h3><span class="pill pill--you">数字が取れない</span></header>
+      <div class="grid">
+        <div>
+          <h4>よい点</h4>
+          <ul class="plain">
+            <li>お金を払う店舗が実在する</li>
+            <li>累計 $100万までの売上は手数料0%、以降15%。課金は Shopify が行う <span class="pill pill--hold">要約経由</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>難点</h4>
+          <ul class="plain">
+            <li>公開 API がなく、新規の結果を実測できなかった <span class="pill pill--hold">未取得</span></li>
+            <li>本人確認がある。半年たって導入ゼロのアプリは削除される。審査のやり直しには待ち時間がつく <span class="pill pill--hold">要約経由</span></li>
+            <li>アプリの 81% はレビューが10件未満という集計がある <span class="pill pill--hold">要約経由</span></li>
+            <li>店舗の注文や顧客のデータを扱うので、E と同じ重さの責任がある</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">あなたがネットショップの運営を知っている場合だけ候補になります。</p>
+    </article>
+
+    <article class="product" id="g">
+      <header><span class="no">G</span><h3>あなたの名義で受ける受託(ココナラ、クラウドワークスなど)</h3><span class="pill pill--you">売上は立つが自律ではない</span></header>
+      <div class="grid">
+        <div>
+          <h4>よい点</h4>
+          <ul class="plain">
+            <li>注文が実在する</li>
+            <li>AI の利用を明示すれば、規約上は可能 <span class="pill pill--hold">要約経由</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>難点</h4>
+          <ul class="plain">
+            <li>依頼者とのやり取りは、毎回あなた本人の行為になる。「AI社員が自律して動く」形にはならない</li>
+            <li>両社とも2026年の決算で仲介事業の伸び悩みを報告。ココナラは理由に AI の普及を挙げている <span class="pill pill--hold">要約経由</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">あなたが手を動かす副業としては成り立ちます。この事業体の目的(無人の定期実行)とは別物です。</p>
+    </article>
+  </div>
+</section>
+
+<section id="pass">
+  <div class="col">
+    <p class="eyebrow">5 ・ 見送る候補</p>
+    <h2>見送りにしたものと、その理由</h2>
+  </div>
+
+  <figure style="max-width:44rem">
+    <h3>報奨金が支払われた Issue の数は、ゼロまで減った</h3>
+    <p class="sub">GitHub で「支払い済み」のラベルが付いて閉じた Issue の数、3か月ごと</p>
+    <div class="cols" style="--max:278">
+      <span tabindex="0" data-tip="2025年3月19日〜6月18日: 251件" style="--v:251"><b>251</b><i></i></span>
+      <span tabindex="0" data-tip="2025年6月19日〜9月18日: 278件" style="--v:278"><b>278</b><i></i></span>
+      <span tabindex="0" data-tip="2025年9月19日〜12月19日: 205件" style="--v:205"><i></i></span>
+      <span tabindex="0" data-tip="2025年12月19日〜2026年3月18日: 94件" style="--v:94"><i></i></span>
+      <span tabindex="0" data-tip="2026年3月19日〜6月18日: 32件" style="--v:32"><i></i></span>
+      <span tabindex="0" data-tip="2026年6月19日〜9月18日: 4件" style="--v:4"><i></i></span>
+      <span tabindex="0" data-tip="2026年9月19日〜12月19日: 0件" style="--v:0"><b>0</b><i></i></span>
+    </div>
+    <div class="colx" aria-hidden="true"><span>25年<br>春</span><span>25年<br>夏</span><span>25年<br>秋</span><span>25〜26年<br>冬</span><span>26年<br>春</span><span>26年<br>夏</span><span>26年<br>秋</span></div>
+    <figcaption>順に 251、278、205、94、32、4、0件。報奨金サービス Algora が付けるラベルの件数で、市場全体の件数ではありません。ラベルの付け方が変わった可能性があります。未解決の報奨金つき Issue は 705件あり、そのうち 604件(86%)にはすでに誰かの PR が付いています。</figcaption>
+  </figure>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>候補</th><th>見送る理由</th><th>等級</th></tr></thead>
+      <tbody>
+        <tr><th>WordPress.org プラグイン<br><span class="small muted">無料版 + 有料版</span></th><td>新規の 69.6% が導入10未満。月 $20 の目安に届くのは 0.4〜1.6%。課金の仕組みは自前で用意する。</td><td><span class="pill pill--go">実測</span></td></tr>
+        <tr><th>ブラウザ拡張</th><td>ストアに課金の仕組みがない。Firefox の新規で1日100人以上は 1.3%。Chrome は取得する手段がなかった。</td><td><span class="pill pill--go">実測</span></td></tr>
+        <tr><th>公開の報奨金・バグ報奨金</th><td>未解決の 86% に提出済みの PR がある。AI による提出の殺到を理由に、制度をやめたり制限したりする例が続いている。提出の量産は会社のルール4(スパムをしない)に触れる。</td><td><span class="pill pill--go">実測</span> <span class="pill pill--hold">要約経由</span></td></tr>
+        <tr><th>B. 開発者向けデジタル商品</th><td>集客の手段がない。売れているのは、読者をすでに持っている人。</td><td>前回の調査</td></tr>
+        <tr><th>C. 無料の Web ツール + 広告</th><td>検索からの流入が前提で、立ち上がりに年単位かかる。広告収入は利用者数に対して小さい。</td><td>前回の調査</td></tr>
+        <tr><th>小さな SaaS を自前で販売</th><td>売上を公開している事業の中央値は月 $136〜145、AI 関連に限ると約 $7 という集計がある。集客と問い合わせ対応が要る。</td><td><span class="pill pill--hold">要約経由</span></td></tr>
+        <tr><th>コンテンツ型<br><span class="small muted">アフィリエイト、YouTube 自動生成、note、Kindle、LINE スタンプ、素材販売</span></th><td>量産は各社の規約と会社のルール4に触れる。収入の実測データがない。主軸には向かないという前回の回答は変わらない。</td><td>前回の調査</td></tr>
+        <tr><th>API の販売<br><span class="small muted">RapidAPI など</span></th><td>手数料25%、支払いは PayPal のみで6〜8週間後。新規の利用は実測できない。</td><td><span class="pill pill--hold">要約経由</span></td></tr>
+        <tr><th>有料のスキル・MCP サーバー</th><td>公式の有料の売り場がない。無料が中心で、有料は €5〜15 程度。</td><td><span class="pill pill--hold">要約経由</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="col">
+    <p class="eyebrow">6 ・ 一覧</p>
+    <h2>並べて比べる</h2>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>候補</th><th>課金の仕組み</th><th>新規の結果</th><th>新規登録の増え方<br><span class="small muted">1月 → 11月</span></th><th>1件あたりの金額</th><th>あなたの負担</th></tr></thead>
+      <tbody>
+        <tr><th>A. Apify(保留)</th><td>あり、手数料20%</td><td>月 $20 相当に届く競合 0%</td><td>競合の半数以上が直近90日の公開</td><td>小(1回 数セント)</td><td>小</td></tr>
+        <tr><th>D. JetBrains</th><td>あり、手数料15%</td><td>85.5% が100回以上、中央値 269回</td><td>7.7倍</td><td>中(年 $20 と仮定。価格の一覧は未取得)</td><td>中(氏名・住所・電話の表示、EULA)</td></tr>
+        <tr><th>E. Atlassian</th><td>あり、手数料0%(要約経由)</td><td>35% がゼロ、中央値 1環境</td><td>14.6倍</td><td>大(月 $30 と仮定)</td><td>大(顧客データ、問い合わせ対応)</td></tr>
+        <tr><th>F. Shopify</th><td>あり、手数料0%(要約経由)</td><td>未取得</td><td>未取得</td><td>大</td><td>大(本人確認、顧客データ、対応)</td></tr>
+        <tr><th>G. 受託</th><td>あり</td><td>未取得</td><td>未取得</td><td>大</td><td>最大(毎回のやり取り)</td></tr>
+        <tr><th>WordPress.org</th><td>なし(自前)</td><td>69.6% が10未満</td><td>4.3倍</td><td>中</td><td>中</td></tr>
+        <tr><th>ブラウザ拡張</th><td>なし(自前)</td><td>中央値 1日1人</td><td>月 約1万本(Firefox)</td><td>小</td><td>中</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="asset">
+  <div class="col">
+    <p class="eyebrow">7 ・ 調べて分かったこと</p>
+    <h2>差がつくのは「AI では作れないもの」のほう</h2>
+    <p>4つの売り場を見て共通していたのは、<strong>登録の数は何倍にも増えたのに、1本あたりの利用は増えていない</strong>ことです。作る力は誰でも手に入るようになったので、作れること自体では差がつきません。</p>
+    <p>新規で上位に入っていたのは、すでに顧客を持つ会社、既存の製品の登録し直し、特定の言語や業務に深く入り込んだものでした。つまり効いているのは次のような持ち物です。</p>
+    <ul class="plain">
+      <li>すでにいる読者・フォロワー・顧客</li>
+      <li>特定の業界や業務についての具体的な知識(何に困っているかを知っている)</li>
+      <li>名前を出して責任を負えること、問い合わせに答えられること</li>
+    </ul>
+    <p>あなたがこのどれかを持っているなら、売り場から選ぶより、そこから選ぶほうが筋がよいと考えます。たとえば仕事で毎日使っている業務ソフトがあるなら、その拡張(E や F の型)が初めて候補になります。</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="col">
+    <p class="kicker">あなたが決めること</p>
+    <h2>次に取れる選択</h2>
+  </div>
+  <ol class="timeline">
+    <li><b>1. D を深掘りする</b><span>A案のときと同じ粒度で、分野ごとの需要の実測、商品候補、仮定つきの金額の予測を作ります。先に、氏名・住所・電話番号が購入者に表示されることを受け入れられるかを決めてください。</span></li>
+    <li><b>2. 持ち物から作り直す</b><span>詳しい分野、仕事で使っているソフト、すでにいる読者や顧客を教えてください。それを起点に候補を組み直します。</span></li>
+    <li><b>3. 収益を目的から外す</b><span>A案か D を「仕組みが動くことを確かめる実験」として小さく動かします。どちらも、いちばん起こりやすい結果は月に数ドル以下です。</span></li>
+    <li><b>4. 全体を止める</b><span>現金の支出はありませんが、Claude の利用料に見合う見込みは、今のところ示せていません。</span></li>
+  </ol>
+</section>
+
+<footer class="col small muted">
+  <p>数字の出どころ: <code>company/research/store-cohorts-2026-12-20.json</code>(4つの売り場、<code>ops/store-scan.mjs</code> で取得)、<code>company/research/github-bounty-counts-2026-12-19.json</code>(GitHub の検索 API)。文章版は <code>company/research/alternatives-2026-12-20.md</code>、A案の予測は <code>company/research/apify-forecast.md</code>。</p>
+  <p>この調査の限界: 売上の実測はどの売り場にもありません。Shopify と Chrome ウェブストアは新規の結果を取得できませんでした。「要約経由」の項目は原文を確認していないので、採用を決める前に確認が必要です。</p>
+  <p>この資料は AI(Claude)が作成しました。金額の予測は収入を約束するものではありません。</p>
+</footer>
+
+</main>
+</body>
+</html>

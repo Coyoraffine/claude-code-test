@@ -1,0 +1,26 @@
+{
+  "source": "GitHub の検索 API(search/issues)の total_count。取得コマンド: gh api -X GET search/issues -f q='<検索式>' -f per_page=1 --jq .total_count",
+  "fetched_at": "2026-12-19T13:22Z",
+  "note": "「💎 Bounty」「💰 Rewarded」は報奨金サービス Algora が Issue に付けるラベル。ラベルの付け方が変わった可能性があり、報奨金市場全体の件数そのものではない。",
+  "open_bounties": {
+    "label:\"💎 Bounty\" type:issue state:open": 705,
+    "… created:>=2026-11-19(直近30日に作成)": 83,
+    "… created:<2026-06-19(6か月以上前に作成)": 586,
+    "… no:assignee(担当者なし)": 693,
+    "… linked:pr(提出済みの PR が付いている)": 604,
+    "… comments:>=20": 96,
+    "… comments:>=50": 36,
+    "… comments:>=100": 15
+  },
+  "by_quarter": [
+    { "period": "2025-03-19..2025-06-18", "bounty_issues_created": 297, "bounty_issues_closed": 343, "rewarded_issues_closed": 251 },
+    { "period": "2025-06-19..2025-09-18", "bounty_issues_created": 348, "bounty_issues_closed": 374, "rewarded_issues_closed": 278 },
+    { "period": "2025-09-19..2025-12-19", "bounty_issues_created": 265, "bounty_issues_closed": null, "rewarded_issues_closed": 205 },
+    { "period": "2025-12-19..2026-03-18", "bounty_issues_created": 57, "bounty_issues_closed": 169, "rewarded_issues_closed": 94 },
+    { "period": "2026-03-19..2026-06-18", "bounty_issues_created": 489, "bounty_issues_closed": 69, "rewarded_issues_closed": 32 },
+    { "period": "2026-06-19..2026-09-18", "bounty_issues_created": 1, "bounty_issues_closed": 17, "rewarded_issues_closed": 4 },
+    { "period": "2026-09-19..2026-12-19", "bounty_issues_created": 135, "bounty_issues_closed": 17, "rewarded_issues_closed": 0 }
+  ],
+  "rewarded_issues_all_time": 2889,
+  "generic_label": { "label:bounty type:issue state:open": 5509, "label:bounty type:issue closed:>=2026-09-19": 1368 }
+}
