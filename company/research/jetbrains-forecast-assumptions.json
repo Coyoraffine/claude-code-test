@@ -1,0 +1,59 @@
+{
+ "note": "ops/jetbrains-analyze.mjs の予測の入力。ここにあるのは実測できない値の仮定で、公開後に JetBrains の販売レポートの実績で置き換える。ダウンロード数は仮定せず、有料プラグインの実測値(jetbrains-paid-details-*.json)を使う。",
+ "shared": {
+  "commission": 0.15,
+  "commission_basis": "JetBrains Marketplace の公式文書(Revenue sharing)。手数料15%、掲載料なし。",
+  "peer_age_days": [
+   91,
+   365
+  ],
+  "peer_group": "uncontested",
+  "peer_basis": "公開91〜365日の有料プラグインのうち、ファイル形式に対応すると申告していて、同じ形式に無料の対応がないもの。候補はどれもこの型(未対応の形式を最初に取る)なので、同じ型だけを比較対象にする。本数が少ないので、ファイル形式を申告しているもの全体(file_type)と有料すべて(all)の値も結果に併記する。",
+  "downloads_basis": "ダウンロード数は、累計から更新による再ダウンロード(版ごとに更新してくる環境の数 × 版の数)を引いた回数を使う。版を多く出すほど累計が膨らむため。",
+  "downloads_per_payer": {
+   "low": 300,
+   "mid": 100,
+   "high": 50
+  },
+  "downloads_per_payer_basis": "有料の利用者1人あたりのダウンロード数。販売数は公開されていないので仮定。実測との突き合わせ: (1) 版が出るたびに更新してくる環境の数は、累計1,000回以上の有料プラグイン23本で累計の0.73%(下位25%)/1.53%(中央値)/2.75%(上位25%)。(2) 使われていないプラグインでも版ごとに14〜20回は付くので、実際の利用者はそれより少ない。(3) 有料の利用者は、試用中の人を含むこの数の一部。以上から low(300回に1人)は控えめ、mid(100回に1人)は上寄り、high(50回に1人)は実測の裏づけがない楽観の値として扱う。",
+  "milestones_usd": [
+   20,
+   100,
+   200,
+   1000
+  ],
+  "payout_threshold_usd": 200,
+  "payout_basis": "公式文書(How plugin developers are paid)。残高が $200 を超えた月の翌月末まで、または毎年12月31日時点の残高を支払う。"
+ },
+ "products": {
+  "ada-support": {
+   "price_annual_usd": 29,
+   "price_basis": "有料プラグインの個人向け年額は中央値 $20、上位25% $39(実測)。業務で使われる言語なので中央値より上に置く。"
+  },
+  "xbase-support": {
+   "price_annual_usd": 29,
+   "price_basis": "同上。"
+  },
+  "gnuplot-support": {
+   "price_annual_usd": 15,
+   "price_basis": "小さな道具なので中央値より下に置く(下位25%は $12)。"
+  },
+  "stats-scripts": {
+   "price_annual_usd": 29,
+   "price_basis": "統計ソフトのスクリプト(所有者の判断が必要な候補)。業務利用を想定。"
+  }
+ },
+ "portfolios": {
+  "wave1": [
+   "ada-support",
+   "xbase-support",
+   "gnuplot-support"
+  ],
+  "wave1_plus_stats": [
+   "ada-support",
+   "xbase-support",
+   "gnuplot-support",
+   "stats-scripts"
+  ]
+ }
+}

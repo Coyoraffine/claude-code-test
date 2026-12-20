@@ -1,0 +1,2738 @@
+{
+ "source": "JetBrains Marketplace の公開 API(認証なし)",
+ "fetched_at": "2026-12-20T06:40:56.272Z",
+ "catalog": {
+  "rows": 10000,
+  "note": "検索 API が返す上限の1万本(ダウンロード数の多い順)",
+  "min_downloads": 461,
+  "by_model": {
+   "FREEMIUM": 170,
+   "FREE": 9523,
+   "PAID": 307
+  },
+  "free_by_jetbrains": 853,
+  "free_by_last_update": {
+   "within_6_months": 2343,
+   "2_to_4_years": 1502,
+   "6_to_12_months": 860,
+   "over_4_years": 3692,
+   "1_to_2_years": 1126
+  },
+  "free_100k_downloads_by_last_update": {
+   "within_6_months": 525,
+   "2_to_4_years": 82,
+   "6_to_12_months": 55,
+   "over_4_years": 165,
+   "1_to_2_years": 55
+  }
+ },
+ "prices_usd": {
+  "paid": {
+   "n": 703,
+   "personal_annual": {
+    "n": 573,
+    "p10": 8,
+    "p25": 12,
+    "p50": 20,
+    "p75": 39,
+    "p90": 50,
+    "p95": 80,
+    "max": 350
+   },
+   "personal_monthly": {
+    "n": 456,
+    "p10": 1,
+    "p25": 1.9,
+    "p50": 2.9,
+    "p75": 4,
+    "p90": 5.9,
+    "p95": 9,
+    "max": 22.5
+   },
+   "commercial_annual": {
+    "n": 573,
+    "p10": 10,
+    "p25": 20,
+    "p50": 49,
+    "p75": 79,
+    "p90": 100,
+    "p95": 179,
+    "max": 750
+   },
+   "no_public_price": 101
+  },
+  "freemium": {
+   "n": 544,
+   "personal_annual": {
+    "n": 480,
+    "p10": 10,
+    "p25": 15,
+    "p50": 29,
+    "p75": 49,
+    "p90": 50,
+    "p95": 79,
+    "max": 490
+   },
+   "personal_monthly": {
+    "n": 415,
+    "p10": 1,
+    "p25": 1.9,
+    "p50": 2.9,
+    "p75": 4.9,
+    "p90": 7.9,
+    "p95": 9.9,
+    "max": 49
+   },
+   "commercial_annual": {
+    "n": 480,
+    "p10": 15,
+    "p25": 30,
+    "p50": 59,
+    "p75": 99,
+    "p90": 119,
+    "p95": 179,
+    "max": 3000
+   },
+   "no_public_price": 25
+  }
+ },
+ "cohorts_paid": {
+  "0-30": {
+   "n": 76,
+   "updated_in_120_days": 76,
+   "total": {
+    "n": 76,
+    "p10": 10,
+    "p25": 19,
+    "p50": 28,
+    "p75": 36,
+    "p90": 60,
+    "p95": 100,
+    "max": 207
+   },
+   "releases": {
+    "n": 76,
+    "p10": 1,
+    "p25": 1,
+    "p50": 1,
+    "p75": 1,
+    "p90": 2,
+    "p95": 3,
+    "max": 5
+   },
+   "active": {
+    "n": 76,
+    "p10": 10,
+    "p25": 19,
+    "p50": 27,
+    "p75": 32,
+    "p90": 45,
+    "p95": 59,
+    "max": 85
+   },
+   "recent_or_zero": {
+    "n": 76,
+    "p10": 10,
+    "p25": 19,
+    "p50": 27,
+    "p75": 32,
+    "p90": 45,
+    "p95": 59,
+    "max": 85
+   },
+   "total_per_recent_p50": 1,
+   "active_at_least": {
+    "14": 64,
+    "30": 25,
+    "50": 6,
+    "100": 0,
+    "200": 0,
+    "500": 0,
+    "1000": 0
+   }
+  },
+  "31-90": {
+   "n": 171,
+   "updated_in_120_days": 171,
+   "total": {
+    "n": 171,
+    "p10": 18,
+    "p25": 21,
+    "p50": 61,
+    "p75": 107,
+    "p90": 206,
+    "p95": 477,
+    "max": 19134
+   },
+   "releases": {
+    "n": 171,
+    "p10": 1,
+    "p25": 1,
+    "p50": 2,
+    "p75": 3,
+    "p90": 5,
+    "p95": 6,
+    "max": 17
+   },
+   "active": {
+    "n": 171,
+    "p10": 18,
+    "p25": 21,
+    "p50": 37,
+    "p75": 56,
+    "p90": 92,
+    "p95": 156,
+    "max": 18400
+   },
+   "recent_or_zero": {
+    "n": 171,
+    "p10": 18,
+    "p25": 21,
+    "p50": 37,
+    "p75": 56,
+    "p90": 92,
+    "p95": 156,
+    "max": 18400
+   },
+   "total_per_recent_p50": 1,
+   "active_at_least": {
+    "14": 171,
+    "30": 114,
+    "50": 51,
+    "100": 16,
+    "200": 7,
+    "500": 4,
+    "1000": 1
+   }
+  },
+  "91-180": {
+   "n": 66,
+   "updated_in_120_days": 50,
+   "total": {
+    "n": 66,
+    "p10": 53,
+    "p25": 99,
+    "p50": 193,
+    "p75": 316,
+    "p90": 798,
+    "p95": 1459,
+    "max": 4801
+   },
+   "releases": {
+    "n": 66,
+    "p10": 1,
+    "p25": 2,
+    "p50": 4,
+    "p75": 8,
+    "p90": 11,
+    "p95": 16,
+    "max": 34
+   },
+   "active": {
+    "n": 66,
+    "p10": 36,
+    "p25": 44,
+    "p50": 59,
+    "p75": 96,
+    "p90": 240,
+    "p95": 443,
+    "max": 1667
+   },
+   "recent_or_zero": {
+    "n": 66,
+    "p10": 0,
+    "p25": 11,
+    "p50": 45,
+    "p75": 64,
+    "p90": 121,
+    "p95": 240,
+    "max": 443
+   },
+   "total_per_recent_p50": 4,
+   "active_at_least": {
+    "14": 65,
+    "30": 62,
+    "50": 46,
+    "100": 15,
+    "200": 7,
+    "500": 3,
+    "1000": 3
+   }
+  },
+  "181-365": {
+   "n": 127,
+   "updated_in_120_days": 68,
+   "total": {
+    "n": 127,
+    "p10": 103,
+    "p25": 155,
+    "p50": 397,
+    "p75": 932,
+    "p90": 3200,
+    "p95": 3995,
+    "max": 18781
+   },
+   "releases": {
+    "n": 127,
+    "p10": 1,
+    "p25": 1,
+    "p50": 4,
+    "p75": 7,
+    "p90": 17,
+    "p95": 28,
+    "max": 61
+   },
+   "active": {
+    "n": 127,
+    "p10": 38,
+    "p25": 78,
+    "p50": 124,
+    "p75": 331,
+    "p90": 665,
+    "p95": 864,
+    "max": 1935
+   },
+   "recent_or_zero": {
+    "n": 127,
+    "p10": 0,
+    "p25": 0,
+    "p50": 31,
+    "p75": 134,
+    "p90": 381,
+    "p95": 639,
+    "max": 1935
+   },
+   "total_per_recent_p50": 6,
+   "active_at_least": {
+    "14": 127,
+    "30": 123,
+    "50": 109,
+    "100": 77,
+    "200": 46,
+    "500": 23,
+    "1000": 5
+   }
+  },
+  "91-365": {
+   "n": 193,
+   "updated_in_120_days": 118,
+   "total": {
+    "n": 193,
+    "p10": 86,
+    "p25": 131,
+    "p50": 269,
+    "p75": 718,
+    "p90": 2698,
+    "p95": 3548,
+    "max": 18781
+   },
+   "releases": {
+    "n": 193,
+    "p10": 1,
+    "p25": 1,
+    "p50": 4,
+    "p75": 8,
+    "p90": 15,
+    "p95": 18,
+    "max": 61
+   },
+   "active": {
+    "n": 193,
+    "p10": 37,
+    "p25": 56,
+    "p50": 96,
+    "p75": 216,
+    "p90": 616,
+    "p95": 864,
+    "max": 1935
+   },
+   "recent_or_zero": {
+    "n": 193,
+    "p10": 0,
+    "p25": 0,
+    "p50": 39,
+    "p75": 100,
+    "p90": 257,
+    "p95": 469,
+    "max": 1935
+   },
+   "total_per_recent_p50": 5,
+   "active_at_least": {
+    "14": 192,
+    "30": 185,
+    "50": 155,
+    "100": 92,
+    "200": 53,
+    "500": 26,
+    "1000": 8
+   }
+  },
+  "366-730": {
+   "n": 83,
+   "updated_in_120_days": 34,
+   "total": {
+    "n": 83,
+    "p10": 181,
+    "p25": 319,
+    "p50": 694,
+    "p75": 3561,
+    "p90": 14252,
+    "p95": 20862,
+    "max": 168899
+   },
+   "releases": {
+    "n": 83,
+    "p10": 1,
+    "p25": 3,
+    "p50": 5,
+    "p75": 10,
+    "p90": 20,
+    "p95": 31,
+    "max": 70
+   },
+   "active": {
+    "n": 83,
+    "p10": 48,
+    "p25": 98,
+    "p50": 202,
+    "p75": 471,
+    "p90": 1073,
+    "p95": 2609,
+    "max": 9678
+   },
+   "recent_or_zero": {
+    "n": 83,
+    "p10": 0,
+    "p25": 0,
+    "p50": 0,
+    "p75": 107,
+    "p90": 745,
+    "p95": 985,
+    "max": 9316
+   },
+   "total_per_recent_p50": 11,
+   "active_at_least": {
+    "14": 83,
+    "30": 82,
+    "50": 74,
+    "100": 62,
+    "200": 42,
+    "500": 19,
+    "1000": 9
+   }
+  },
+  "731+": {
+   "n": 180,
+   "updated_in_120_days": 82,
+   "total": {
+    "n": 180,
+    "p10": 1474,
+    "p25": 3312,
+    "p50": 9080,
+    "p75": 38452,
+    "p90": 203105,
+    "p95": 342359,
+    "max": 1557001
+   },
+   "releases": {
+    "n": 180,
+    "p10": 2,
+    "p25": 6,
+    "p50": 14,
+    "p75": 26,
+    "p90": 54,
+    "p95": 68,
+    "max": 98
+   },
+   "active": {
+    "n": 180,
+    "p10": 99,
+    "p25": 172,
+    "p50": 458,
+    "p75": 1815,
+    "p90": 5362,
+    "p95": 8447,
+    "max": 33271
+   },
+   "recent_or_zero": {
+    "n": 180,
+    "p10": 0,
+    "p25": 0,
+    "p50": 0,
+    "p75": 274,
+    "p90": 1049,
+    "p95": 2414,
+    "max": 9829
+   },
+   "total_per_recent_p50": 76,
+   "active_at_least": {
+    "14": 180,
+    "30": 178,
+    "50": 171,
+    "100": 161,
+    "200": 129,
+    "500": 85,
+    "1000": 60
+   }
+  }
+ },
+ "floor_first_30_days": {
+  "note": "公開30日以内の有料プラグインの累計ダウンロード数。内容に関係なく付く回数の目安。",
+  "n": 76,
+  "p10": 10,
+  "p25": 19,
+  "p50": 28,
+  "p75": 36,
+  "p90": 60,
+  "p95": 100,
+  "max": 207
+ },
+ "floor_per_release": {
+  "note": "有料プラグインの版ごとのダウンロード数(公開から30日を過ぎた版)。下の端は、使われていないプラグインでも版を出すたびに付く回数の目安。",
+  "releases": 5708,
+  "p05": 14,
+  "p10": 20,
+  "p25": 47,
+  "p50": 190
+ },
+ "retention_91_365": {
+  "fitted": 66,
+  "updating_base": {
+   "n": 66,
+   "p10": 10,
+   "p25": 15,
+   "p50": 21,
+   "p75": 33,
+   "p90": 87,
+   "p95": 132,
+   "max": 412
+  },
+  "with_min_total": {
+   "min_total": 1000,
+   "n": 23,
+   "updating_base": {
+    "n": 23,
+    "p10": 5,
+    "p25": 26,
+    "p50": 48,
+    "p75": 111,
+    "p90": 169,
+    "p95": 220,
+    "max": 412
+   },
+   "percent_of_total": {
+    "n": 23,
+    "p10": 0.34,
+    "p25": 0.73,
+    "p50": 1.53,
+    "p75": 2.75,
+    "p90": 2.84,
+    "p95": 5.94,
+    "max": 7.87
+   },
+   "new_per_day": {
+    "n": 23,
+    "p10": 3.8,
+    "p25": 4.8,
+    "p50": 8.2,
+    "p75": 20.3,
+    "p90": 38.2,
+    "p95": 42.3,
+    "max": 48.1
+   }
+  }
+ },
+ "retention_366_730": {
+  "fitted": 15,
+  "updating_base": {
+   "n": 15,
+   "p10": 15,
+   "p25": 24,
+   "p50": 45,
+   "p75": 599,
+   "p90": 875,
+   "p95": 1057,
+   "max": 1057
+  },
+  "with_min_total": {
+   "min_total": 1000,
+   "n": 13,
+   "updating_base": {
+    "n": 13,
+    "p10": 24,
+    "p25": 33,
+    "p50": 347,
+    "p75": 599,
+    "p90": 875,
+    "p95": 1057,
+    "max": 1057
+   },
+   "percent_of_total": {
+    "n": 13,
+    "p10": 0.51,
+    "p25": 0.88,
+    "p50": 1.48,
+    "p75": 3.32,
+    "p90": 4.75,
+    "p95": 6.14,
+    "max": 6.14
+   },
+   "new_per_day": {
+    "n": 13,
+    "p10": 0,
+    "p25": 0.7,
+    "p50": 2.5,
+    "p75": 19.6,
+    "p90": 21.9,
+    "p95": 102.1,
+    "max": 102.1
+   }
+  }
+ },
+ "file_type_91_365": {
+  "file_type": {
+   "n": 34,
+   "total": {
+    "n": 34,
+    "p10": 309,
+    "p25": 452,
+    "p50": 1669,
+    "p75": 3200,
+    "p90": 4801,
+    "p95": 16105,
+    "max": 17401
+   },
+   "active": {
+    "n": 34,
+    "p10": 70,
+    "p25": 144,
+    "p50": 331,
+    "p75": 606,
+    "p90": 1090,
+    "p95": 1397,
+    "max": 1667
+   }
+  },
+  "file_type_uncontested": {
+   "n": 9,
+   "total": {
+    "n": 9,
+    "p10": 290,
+    "p25": 452,
+    "p50": 1851,
+    "p75": 2891,
+    "p90": 3995,
+    "p95": 3995,
+    "max": 3995
+   },
+   "active": {
+    "n": 9,
+    "p10": 134,
+    "p25": 151,
+    "p50": 216,
+    "p75": 381,
+    "p90": 452,
+    "p95": 452,
+    "max": 452
+   }
+  },
+  "file_type_contested": {
+   "n": 25,
+   "total": {
+    "n": 25,
+    "p10": 309,
+    "p25": 590,
+    "p50": 1410,
+    "p75": 3371,
+    "p90": 11278,
+    "p95": 16105,
+    "max": 17401
+   },
+   "active": {
+    "n": 25,
+    "p10": 60,
+    "p25": 139,
+    "p50": 402,
+    "p75": 665,
+    "p90": 1147,
+    "p95": 1397,
+    "max": 1667
+   }
+  },
+  "no_file_type": {
+   "n": 159,
+   "total": {
+    "n": 159,
+    "p10": 81,
+    "p25": 113,
+    "p50": 231,
+    "p75": 506,
+    "p90": 1055,
+    "p95": 2698,
+    "max": 18781
+   },
+   "active": {
+    "n": 159,
+    "p10": 36,
+    "p25": 50,
+    "p50": 87,
+    "p75": 147,
+    "p90": 469,
+    "p95": 676,
+    "max": 1935
+   }
+  }
+ },
+ "ceiling_per_month_91_365": {
+  "note": "公開91〜365日の有料プラグインについて、active の全員が年額の個人向け価格を払っていたとした場合の月あたりの取り分(手数料15%を引いた後)。実際はこれより少ない。",
+  "n": 120,
+  "p10": 48.45,
+  "p25": 90.67,
+  "p50": 208.25,
+  "p75": 506.74,
+  "p90": 1581,
+  "p95": 2998.8,
+  "max": 3981.05,
+  "at_least": {
+   "20": 115,
+   "100": 89,
+   "500": 30,
+   "1000": 18
+  }
+ },
+ "top_paid_91_365_by_active": [
+  {
+   "name": "shadcn Helper",
+   "created": "2026-01-30",
+   "total": 18781,
+   "releases": 16,
+   "recent": 1935,
+   "latest": 169,
+   "active": 1935,
+   "updating_base": 412,
+   "new_per_day": 38.2,
+   "personal_annual": 29,
+   "personal_monthly": 2.9,
+   "tags": [
+    "Build",
+    "Code Editing",
+    "Code Quality",
+    "Code Tools"
+   ]
+  },
+  {
+   "name": "Thrift Hero",
+   "created": "2026-06-24",
+   "total": 1669,
+   "releases": 1,
+   "recent": null,
+   "latest": 1667,
+   "active": 1667,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 30,
+   "personal_monthly": 3,
+   "tags": [
+    "Programming Language"
+   ]
+  },
+  {
+   "name": "Traditional Chinese Language Pack for IDEs",
+   "created": "2026-07-13",
+   "total": 1459,
+   "releases": 1,
+   "recent": null,
+   "latest": 1459,
+   "active": 1459,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Localization"
+   ]
+  },
+  {
+   "name": "Jinja2 Enhanced Support",
+   "created": "2026-01-18",
+   "total": 11278,
+   "releases": 17,
+   "recent": 1397,
+   "latest": 1397,
+   "active": 1397,
+   "updating_base": 0,
+   "new_per_day": 26.2,
+   "personal_annual": 30,
+   "personal_monthly": 3,
+   "tags": [
+    "Code Editing",
+    "Completion",
+    "Editor",
+    "Formatting",
+    "Inspection",
+    "Programming Language",
+    "Static Analysis"
+   ]
+  },
+  {
+   "name": "Mermaid Studio",
+   "created": "2026-01-23",
+   "total": 17401,
+   "releases": 30,
+   "recent": 1147,
+   "latest": 327,
+   "active": 1147,
+   "updating_base": 111,
+   "new_per_day": 42.3,
+   "personal_annual": 49,
+   "personal_monthly": 4.9,
+   "tags": [
+    "Code Editing",
+    "Completion",
+    "Formatting",
+    "Graphics",
+    "Programming Language",
+    "Viewer"
+   ]
+  },
+  {
+   "name": "Tom cat Progress",
+   "created": "2025-12-22",
+   "total": 1428,
+   "releases": 3,
+   "recent": null,
+   "latest": 1134,
+   "active": 1134,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Caddyfile Pro",
+   "created": "2026-07-09",
+   "total": 1091,
+   "releases": 1,
+   "recent": null,
+   "latest": 1090,
+   "active": 1090,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 16,
+   "personal_monthly": null,
+   "tags": [
+    "Administration Tools",
+    "Code Editing",
+    "Formatting",
+    "Tools Integration",
+    "Web"
+   ]
+  },
+  {
+   "name": "Flexible Swift",
+   "created": "2026-03-31",
+   "total": 16105,
+   "releases": 36,
+   "recent": 1006,
+   "latest": 1006,
+   "active": 1006,
+   "updating_base": 117,
+   "new_per_day": 48.1,
+   "personal_annual": 49,
+   "personal_monthly": 4.9,
+   "tags": [
+    "Build",
+    "Code Editing",
+    "Code Quality",
+    "Code Tools",
+    "Completion",
+    "Debugging",
+    "Editor",
+    "Formatting",
+    "Framework",
+    "Inspection",
+    "Navigation",
+    "Productivity",
+    "Programming Language",
+    "Tools Integration"
+   ]
+  },
+  {
+   "name": "Vue.js Pro",
+   "created": "2026-06-06",
+   "total": 3475,
+   "releases": 4,
+   "recent": 883,
+   "latest": 739,
+   "active": 883,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 40,
+   "personal_monthly": 4,
+   "tags": [
+    "Framework",
+    "Productivity",
+    "Programming Language",
+    "Web"
+   ]
+  },
+  {
+   "name": "Gemini Context Packer",
+   "created": "2026-02-14",
+   "total": 864,
+   "releases": 1,
+   "recent": null,
+   "latest": 864,
+   "active": 864,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 49,
+   "personal_monthly": 4.9,
+   "tags": [
+    "Administration Tools",
+    "Android Studio",
+    "Code Quality",
+    "Code Tools",
+    "Miscellaneous",
+    "Plugin Development",
+    "Security"
+   ]
+  },
+  {
+   "name": "Svelte Hero",
+   "created": "2026-05-02",
+   "total": 2729,
+   "releases": 2,
+   "recent": 853,
+   "latest": 853,
+   "active": 853,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 50,
+   "personal_monthly": 5,
+   "tags": [
+    "Programming Language",
+    "Web"
+   ]
+  },
+  {
+   "name": "Mario Progressbar",
+   "created": "2026-01-08",
+   "total": 743,
+   "releases": 1,
+   "recent": null,
+   "latest": 743,
+   "active": 743,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Pikachu Progressbar",
+   "created": "2026-01-05",
+   "total": 743,
+   "releases": 1,
+   "recent": null,
+   "latest": 743,
+   "active": 743,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Messi Progressbar",
+   "created": "2026-01-02",
+   "total": 676,
+   "releases": 1,
+   "recent": null,
+   "latest": 676,
+   "active": 676,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Luffy Progressbar",
+   "created": "2025-12-29",
+   "total": 734,
+   "releases": 2,
+   "recent": null,
+   "latest": 666,
+   "active": 666,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Matrix Hero - MATLAB IDE",
+   "created": "2026-02-01",
+   "total": 1410,
+   "releases": 7,
+   "recent": null,
+   "latest": 665,
+   "active": 665,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 40,
+   "personal_monthly": 4,
+   "tags": [
+    "Programming Language"
+   ]
+  },
+  {
+   "name": "Mickey Progressbar",
+   "created": "2026-01-02",
+   "total": 657,
+   "releases": 1,
+   "recent": null,
+   "latest": 657,
+   "active": 657,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Obfuscation Pro",
+   "created": "2026-05-08",
+   "total": 2847,
+   "releases": 5,
+   "recent": 639,
+   "latest": 639,
+   "active": 639,
+   "updating_base": 169,
+   "new_per_day": 8.8,
+   "personal_annual": 40,
+   "personal_monthly": 4,
+   "tags": [
+    "Code Tools",
+    "Obfuscation",
+    "Security",
+    "Tools Integration"
+   ]
+  },
+  {
+   "name": "Sonic Progressbar",
+   "created": "2026-01-11",
+   "total": 623,
+   "releases": 1,
+   "recent": null,
+   "latest": 623,
+   "active": 623,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Iron Man Progress",
+   "created": "2026-01-21",
+   "total": 616,
+   "releases": 1,
+   "recent": null,
+   "latest": 616,
+   "active": 616,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Lucide Icons",
+   "created": "2026-02-20",
+   "total": 753,
+   "releases": 3,
+   "recent": null,
+   "latest": 613,
+   "active": 613,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Editor",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "Docker Manager",
+   "created": "2026-05-04",
+   "total": 3548,
+   "releases": 9,
+   "recent": 606,
+   "latest": 483,
+   "active": 606,
+   "updating_base": 41,
+   "new_per_day": 13.8,
+   "personal_annual": 20,
+   "personal_monthly": 2,
+   "tags": [
+    "Build",
+    "Tools Integration"
+   ]
+  },
+  {
+   "name": "Kaito Kid Progressbar",
+   "created": "2026-01-13",
+   "total": 595,
+   "releases": 1,
+   "recent": null,
+   "latest": 595,
+   "active": 595,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  },
+  {
+   "name": "EJS Hero",
+   "created": "2026-02-08",
+   "total": 614,
+   "releases": 2,
+   "recent": null,
+   "latest": 558,
+   "active": 558,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": 40,
+   "personal_monthly": 4,
+   "tags": [
+    "Programming Language",
+    "Web"
+   ]
+  },
+  {
+   "name": "Captain America Progress",
+   "created": "2026-01-21",
+   "total": 554,
+   "releases": 1,
+   "recent": null,
+   "latest": 554,
+   "active": 554,
+   "updating_base": null,
+   "new_per_day": null,
+   "personal_annual": null,
+   "personal_monthly": null,
+   "tags": [
+    "Fun Stuff",
+    "User Interface"
+   ]
+  }
+ ],
+ "niches": [
+  {
+   "key": "ai-assist",
+   "free": 294,
+   "free_by_jetbrains": 41,
+   "free_updated_in_365_days": 229,
+   "free_downloads_sum": 195035437,
+   "top_free": {
+    "name": "GitHub Copilot - Your AI Pair Programmer",
+    "downloads": 58942470,
+    "updated": "2026-12-18",
+    "rating": 2.3,
+    "by_jetbrains": false
+   },
+   "paid": 22,
+   "freemium": 24,
+   "new_in_365_days": 32,
+   "new_sellers": 18,
+   "best_active": 335116,
+   "median_active_of_new": 61
+  },
+  {
+   "key": "themes",
+   "free": 480,
+   "free_by_jetbrains": 24,
+   "free_updated_in_365_days": 148,
+   "free_downloads_sum": 63209776,
+   "top_free": {
+    "name": "One Dark Theme",
+    "downloads": 11877124,
+    "updated": "2026-06-29",
+    "rating": 4.8,
+    "by_jetbrains": false
+   },
+   "paid": 51,
+   "freemium": 7,
+   "new_in_365_days": 37,
+   "new_sellers": 9,
+   "best_active": 101478,
+   "median_active_of_new": 85
+  },
+  {
+   "key": "docker",
+   "free": 11,
+   "free_by_jetbrains": 5,
+   "free_updated_in_365_days": 6,
+   "free_downloads_sum": 35582334,
+   "top_free": {
+    "name": "Docker",
+    "downloads": 34860254,
+    "updated": "2026-12-17",
+    "rating": 3.6,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 6,
+   "new_in_365_days": 7,
+   "new_sellers": 4,
+   "best_active": 606,
+   "median_active_of_new": 65
+  },
+  {
+   "key": "dotenv",
+   "free": 2,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 35087968,
+   "top_free": {
+    "name": ".env files",
+    "downloads": 35082175,
+    "updated": "2026-12-17",
+    "rating": 4.8,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 79,
+   "median_active_of_new": 79
+  },
+  {
+   "key": "svelte-vue-astro",
+   "free": 17,
+   "free_by_jetbrains": 5,
+   "free_updated_in_365_days": 7,
+   "free_downloads_sum": 27182136,
+   "top_free": {
+    "name": "Vue.js",
+    "downloads": 24050362,
+    "updated": "2026-12-17",
+    "rating": 3,
+    "by_jetbrains": true
+   },
+   "paid": 7,
+   "freemium": 2,
+   "new_in_365_days": 9,
+   "new_sellers": 6,
+   "best_active": 883,
+   "median_active_of_new": 83
+  },
+  {
+   "key": "markdown",
+   "free": 35,
+   "free_by_jetbrains": 4,
+   "free_updated_in_365_days": 17,
+   "free_downloads_sum": 22714789,
+   "top_free": {
+    "name": "Markdown",
+    "downloads": 16612499,
+    "updated": "2026-12-10",
+    "rating": 2.6,
+    "by_jetbrains": true
+   },
+   "paid": 3,
+   "freemium": 3,
+   "new_in_365_days": 6,
+   "new_sellers": 6,
+   "best_active": 410,
+   "median_active_of_new": 95
+  },
+  {
+   "key": "toml",
+   "free": 2,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 21558446,
+   "top_free": {
+    "name": "Toml",
+    "downloads": 21526201,
+    "updated": "2026-12-10",
+    "rating": 3.3,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "kubernetes-helm",
+   "free": 11,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 20804147,
+   "top_free": {
+    "name": "Kubernetes",
+    "downloads": 20453865,
+    "updated": "2026-12-17",
+    "rating": 3.8,
+    "by_jetbrains": true
+   },
+   "paid": 3,
+   "freemium": 2,
+   "new_in_365_days": 4,
+   "new_sellers": 4,
+   "best_active": 498,
+   "median_active_of_new": 64
+  },
+  {
+   "key": "ignore-files",
+   "free": 3,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 20129219,
+   "top_free": {
+    "name": ".ignore",
+    "downloads": 20001255,
+    "updated": "2026-01-19",
+    "rating": 3.8,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "http-client",
+   "free": 12,
+   "free_by_jetbrains": 3,
+   "free_updated_in_365_days": 9,
+   "free_downloads_sum": 17523202,
+   "top_free": {
+    "name": "HTTP Client",
+    "downloads": 17305101,
+    "updated": "2026-12-17",
+    "rating": 3.9,
+    "by_jetbrains": true
+   },
+   "paid": 3,
+   "freemium": 1,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 1980,
+   "median_active_of_new": 38
+  },
+  {
+   "key": "yaml",
+   "free": 18,
+   "free_by_jetbrains": 3,
+   "free_updated_in_365_days": 6,
+   "free_downloads_sum": 16209255,
+   "top_free": {
+    "name": "YAML",
+    "downloads": 15157683,
+    "updated": "2026-11-19",
+    "rating": 3,
+    "by_jetbrains": true
+   },
+   "paid": 2,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 3329,
+   "median_active_of_new": 86
+  },
+  {
+   "key": "csv-tsv",
+   "free": 5,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 15952631,
+   "top_free": {
+    "name": "CSV Editor",
+    "downloads": 14076407,
+    "updated": "2026-12-14",
+    "rating": 4.5,
+    "by_jetbrains": false
+   },
+   "paid": 5,
+   "freemium": 3,
+   "new_in_365_days": 7,
+   "new_sellers": 4,
+   "best_active": 9678,
+   "median_active_of_new": 19
+  },
+  {
+   "key": "maven",
+   "free": 71,
+   "free_by_jetbrains": 3,
+   "free_updated_in_365_days": 16,
+   "free_downloads_sum": 15835248,
+   "top_free": {
+    "name": "Maven",
+    "downloads": 7586042,
+    "updated": "2026-12-17",
+    "rating": 2.8,
+    "by_jetbrains": true
+   },
+   "paid": 2,
+   "freemium": 5,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 2159,
+   "median_active_of_new": 42
+  },
+  {
+   "key": "ssh-remote",
+   "free": 13,
+   "free_by_jetbrains": 4,
+   "free_updated_in_365_days": 8,
+   "free_downloads_sum": 14900499,
+   "top_free": {
+    "name": "SSH Remote Run",
+    "downloads": 8668114,
+    "updated": "2026-10-30",
+    "rating": 4,
+    "by_jetbrains": true
+   },
+   "paid": 4,
+   "freemium": 6,
+   "new_in_365_days": 9,
+   "new_sellers": 5,
+   "best_active": 391,
+   "median_active_of_new": 52
+  },
+  {
+   "key": "openapi",
+   "free": 26,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 7,
+   "free_downloads_sum": 13846183,
+   "top_free": {
+    "name": "OpenAPI Specifications",
+    "downloads": 12017695,
+    "updated": "2026-12-10",
+    "rating": 2.9,
+    "by_jetbrains": true
+   },
+   "paid": 3,
+   "freemium": 3,
+   "new_in_365_days": 4,
+   "new_sellers": 4,
+   "best_active": 502,
+   "median_active_of_new": 44
+  },
+  {
+   "key": "log-viewer",
+   "free": 5,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 13599457,
+   "top_free": {
+    "name": "Ideolog",
+    "downloads": 13108104,
+    "updated": "2026-10-30",
+    "rating": 2,
+    "by_jetbrains": true
+   },
+   "paid": 5,
+   "freemium": 10,
+   "new_in_365_days": 12,
+   "new_sellers": 11,
+   "best_active": 21001,
+   "median_active_of_new": 54
+  },
+  {
+   "key": "icons",
+   "free": 34,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 11,
+   "free_downloads_sum": 11899085,
+   "top_free": {
+    "name": "Atom Material Icons",
+    "downloads": 10345515,
+    "updated": "2026-12-03",
+    "rating": 3.6,
+    "by_jetbrains": false
+   },
+   "paid": 6,
+   "freemium": 2,
+   "new_in_365_days": 3,
+   "new_sellers": 3,
+   "best_active": 27513,
+   "median_active_of_new": 246
+  },
+  {
+   "key": "i18n",
+   "free": 51,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 16,
+   "free_downloads_sum": 11819614,
+   "top_free": {
+    "name": "Translation",
+    "downloads": 11040623,
+    "updated": "2026-11-29",
+    "rating": 4.9,
+    "by_jetbrains": false
+   },
+   "paid": 3,
+   "freemium": 7,
+   "new_in_365_days": 7,
+   "new_sellers": 6,
+   "best_active": 269,
+   "median_active_of_new": 42
+  },
+  {
+   "key": "protobuf",
+   "free": 17,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 4,
+   "free_downloads_sum": 10709395,
+   "top_free": {
+    "name": "Protocol Buffers",
+    "downloads": 9696945,
+    "updated": "2026-12-10",
+    "rating": 4.1,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 10,
+   "median_active_of_new": 10
+  },
+  {
+   "key": "makefile",
+   "free": 1,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 7411173,
+   "top_free": {
+    "name": "Makefile Language",
+    "downloads": 7411173,
+    "updated": "2026-10-30",
+    "rating": 4.2,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "db-tools",
+   "free": 32,
+   "free_by_jetbrains": 3,
+   "free_updated_in_365_days": 18,
+   "free_downloads_sum": 7283862,
+   "top_free": {
+    "name": "Database Navigator",
+    "downloads": 5082438,
+    "updated": "2026-11-13",
+    "rating": 4,
+    "by_jetbrains": false
+   },
+   "paid": 16,
+   "freemium": 9,
+   "new_in_365_days": 17,
+   "new_sellers": 12,
+   "best_active": 13481,
+   "median_active_of_new": 73
+  },
+  {
+   "key": "graphql",
+   "free": 8,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 4,
+   "free_downloads_sum": 6830393,
+   "top_free": {
+    "name": "GraphQL",
+    "downloads": 6407686,
+    "updated": "2026-11-19",
+    "rating": 4.1,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 72,
+   "median_active_of_new": 72
+  },
+  {
+   "key": "terraform-hcl",
+   "free": 7,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 6,
+   "free_downloads_sum": 6414699,
+   "top_free": {
+    "name": "Terraform and HCL",
+    "downloads": 6355326,
+    "updated": "2026-12-03",
+    "rating": 3.1,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 2,
+   "new_in_365_days": 3,
+   "new_sellers": 3,
+   "best_active": 148,
+   "median_active_of_new": 30
+  },
+  {
+   "key": "batch-cmd",
+   "free": 9,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 5,
+   "free_downloads_sum": 5960092,
+   "top_free": {
+    "name": "CMD Support",
+    "downloads": 2258657,
+    "updated": "2015-03-05",
+    "rating": 2.6,
+    "by_jetbrains": false
+   },
+   "paid": 2,
+   "freemium": 2,
+   "new_in_365_days": 4,
+   "new_sellers": 4,
+   "best_active": 18400,
+   "median_active_of_new": 3284
+  },
+  {
+   "key": "shell-bash",
+   "free": 2,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 5760155,
+   "top_free": {
+    "name": "Shell Script",
+    "downloads": 5746810,
+    "updated": "2026-12-03",
+    "rating": 3.3,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 6062,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "time-tracking",
+   "free": 11,
+   "free_by_jetbrains": 3,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 5677552,
+   "top_free": {
+    "name": "Time Tracking",
+    "downloads": 3171120,
+    "updated": "2026-10-30",
+    "rating": 3.3,
+    "by_jetbrains": true
+   },
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 179,
+   "median_active_of_new": 17
+  },
+  {
+   "key": "plantuml",
+   "free": 6,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 5596110,
+   "top_free": {
+    "name": "plantuml4idea",
+    "downloads": 5128719,
+    "updated": "2026-09-23",
+    "rating": 4.6,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 61,
+   "median_active_of_new": 61
+  },
+  {
+   "key": "handlebars-mustache",
+   "free": 3,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 5419732,
+   "top_free": {
+    "name": "Handlebars/Mustache",
+    "downloads": 5411262,
+    "updated": "2026-10-30",
+    "rating": 4.2,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "bazel-starlark",
+   "free": 10,
+   "free_by_jetbrains": 4,
+   "free_updated_in_365_days": 7,
+   "free_downloads_sum": 4969224,
+   "top_free": {
+    "name": "Bazel for IntelliJ (legacy)",
+    "downloads": 2469496,
+    "updated": "2026-06-09",
+    "rating": 3.4,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "json-tools",
+   "free": 87,
+   "free_by_jetbrains": 5,
+   "free_updated_in_365_days": 20,
+   "free_downloads_sum": 4438893,
+   "top_free": {
+    "name": "JSON To Kotlin Class (JsonToKotlinClass)",
+    "downloads": 1195688,
+    "updated": "2025-04-19",
+    "rating": 4.8,
+    "by_jetbrains": false
+   },
+   "paid": 13,
+   "freemium": 7,
+   "new_in_365_days": 12,
+   "new_sellers": 7,
+   "best_active": 39617,
+   "median_active_of_new": 31
+  },
+  {
+   "key": "julia-r",
+   "free": 2,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 4325260,
+   "top_free": {
+    "name": "R Language",
+    "downloads": 4247046,
+    "updated": "2026-12-17",
+    "rating": 3.1,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 202,
+   "median_active_of_new": 73
+  },
+  {
+   "key": "xml-xpath",
+   "free": 25,
+   "free_by_jetbrains": 4,
+   "free_updated_in_365_days": 6,
+   "free_downloads_sum": 3995052,
+   "top_free": {
+    "name": "XPathView + XSLT",
+    "downloads": 3445687,
+    "updated": "2026-10-30",
+    "rating": 4.6,
+    "by_jetbrains": true
+   },
+   "paid": 3,
+   "freemium": 1,
+   "new_in_365_days": 3,
+   "new_sellers": 3,
+   "best_active": 3329,
+   "median_active_of_new": 24
+  },
+  {
+   "key": "twig",
+   "free": 4,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 3961570,
+   "top_free": {
+    "name": "Twig",
+    "downloads": 3954534,
+    "updated": "2026-10-30",
+    "rating": 4.1,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "pug-ejs",
+   "free": 2,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 3768925,
+   "top_free": {
+    "name": "Pug (ex-Jade)",
+    "downloads": 2358391,
+    "updated": "2026-10-30",
+    "rating": 3.5,
+    "by_jetbrains": true
+   },
+   "paid": 2,
+   "freemium": 1,
+   "new_in_365_days": 3,
+   "new_sellers": 3,
+   "best_active": 558,
+   "median_active_of_new": 52
+  },
+  {
+   "key": "asciidoc",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 3707298,
+   "top_free": {
+    "name": "AsciiDoc",
+    "downloads": 3699074,
+    "updated": "2026-12-02",
+    "rating": 4.7,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 212,
+   "median_active_of_new": 212
+  },
+  {
+   "key": "git-tools",
+   "free": 100,
+   "free_by_jetbrains": 4,
+   "free_updated_in_365_days": 34,
+   "free_downloads_sum": 3449054,
+   "top_free": {
+    "name": "Git Flow Integration",
+    "downloads": 682644,
+    "updated": "2021-08-18",
+    "rating": 4.4,
+    "by_jetbrains": false
+   },
+   "paid": 7,
+   "freemium": 9,
+   "new_in_365_days": 14,
+   "new_sellers": 12,
+   "best_active": 4041,
+   "median_active_of_new": 46
+  },
+  {
+   "key": "nginx",
+   "free": 6,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 5,
+   "free_downloads_sum": 3210368,
+   "top_free": {
+    "name": "Nginx Configuration",
+    "downloads": 2883348,
+    "updated": "2026-12-02",
+    "rating": 4.5,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 3689,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "tailwind-css",
+   "free": 24,
+   "free_by_jetbrains": 6,
+   "free_updated_in_365_days": 9,
+   "free_downloads_sum": 3119389,
+   "top_free": {
+    "name": "CSS for JetBrains Client",
+    "downloads": 1413671,
+    "updated": "2025-08-13",
+    "rating": null,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 4,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 2400,
+   "median_active_of_new": 316
+  },
+  {
+   "key": "robot-framework",
+   "free": 11,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 4,
+   "free_downloads_sum": 2291268,
+   "top_free": {
+    "name": "IntelliBot",
+    "downloads": 567929,
+    "updated": "2016-05-31",
+    "rating": 4.2,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 2,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 728,
+   "median_active_of_new": 104
+  },
+  {
+   "key": "apache-conf",
+   "free": 1,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 2091249,
+   "top_free": {
+    "name": "Apache config (.htaccess)",
+    "downloads": 2091249,
+    "updated": "2026-10-30",
+    "rating": 4.6,
+    "by_jetbrains": true
+   },
+   "paid": 0,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 40,
+   "median_active_of_new": 40
+  },
+  {
+   "key": "json-to-class",
+   "free": 30,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 2050158,
+   "top_free": {
+    "name": "JSON To Kotlin Class (JsonToKotlinClass)",
+    "downloads": 1195688,
+    "updated": "2025-04-19",
+    "rating": 4.8,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "mermaid",
+   "free": 6,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 4,
+   "free_downloads_sum": 1849402,
+   "top_free": {
+    "name": "Mermaid",
+    "downloads": 1726960,
+    "updated": "2026-12-10",
+    "rating": 2.9,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 6,
+   "new_in_365_days": 7,
+   "new_sellers": 6,
+   "best_active": 3352,
+   "median_active_of_new": 239
+  },
+  {
+   "key": "powershell",
+   "free": 1,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 1584141,
+   "top_free": {
+    "name": "PowerShell",
+    "downloads": 1584141,
+    "updated": "2026-12-02",
+    "rating": 3.9,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 28,
+   "median_active_of_new": 28
+  },
+  {
+   "key": "cron",
+   "free": 5,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 1410048,
+   "top_free": {
+    "name": "Cron Expressions",
+    "downloads": 1275548,
+    "updated": "2026-10-30",
+    "rating": 4.6,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 1,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 38,
+   "median_active_of_new": 38
+  },
+  {
+   "key": "elixir-erlang",
+   "free": 4,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 1267198,
+   "top_free": {
+    "name": "Erlang",
+    "downloads": 756788,
+    "updated": "2026-12-16",
+    "rating": 4.7,
+    "by_jetbrains": false
+   },
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 151,
+   "median_active_of_new": 151
+  },
+  {
+   "key": "parquet-avro",
+   "free": 11,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 5,
+   "free_downloads_sum": 1192917,
+   "top_free": {
+    "name": "Avro Schema Support",
+    "downloads": 772260,
+    "updated": "2026-11-05",
+    "rating": 4.5,
+    "by_jetbrains": false
+   },
+   "paid": 2,
+   "freemium": 4,
+   "new_in_365_days": 6,
+   "new_sellers": 6,
+   "best_active": 352,
+   "median_active_of_new": 147
+  },
+  {
+   "key": "ansible",
+   "free": 9,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 4,
+   "free_downloads_sum": 1173148,
+   "top_free": {
+    "name": "YAML/Ansible support",
+    "downloads": 724096,
+    "updated": "2020-10-21",
+    "rating": 3.2,
+    "by_jetbrains": false
+   },
+   "paid": 5,
+   "freemium": 6,
+   "new_in_365_days": 10,
+   "new_sellers": 10,
+   "best_active": 2305,
+   "median_active_of_new": 48
+  },
+  {
+   "key": "diagram",
+   "free": 24,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 9,
+   "free_downloads_sum": 1138118,
+   "top_free": {
+    "name": "Diagrams.net Integration",
+    "downloads": 512762,
+    "updated": "2026-08-21",
+    "rating": 4.1,
+    "by_jetbrains": false
+   },
+   "paid": 9,
+   "freemium": 5,
+   "new_in_365_days": 7,
+   "new_sellers": 7,
+   "best_active": 21094,
+   "median_active_of_new": 43
+  },
+  {
+   "key": "cmake",
+   "free": 5,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 944927,
+   "top_free": {
+    "name": "CMake",
+    "downloads": 664443,
+    "updated": "2026-12-17",
+    "rating": null,
+    "by_jetbrains": true
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 254,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "regex",
+   "free": 11,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 778503,
+   "top_free": {
+    "name": "Regexp Tester",
+    "downloads": 523550,
+    "updated": "2025-12-20",
+    "rating": 4.3,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 122,
+   "median_active_of_new": 36
+  },
+  {
+   "key": "commit-message",
+   "free": 27,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 9,
+   "free_downloads_sum": 756345,
+   "top_free": {
+    "name": "Conventional Commit",
+    "downloads": 338156,
+    "updated": "2026-08-01",
+    "rating": 4.7,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 98,
+   "median_active_of_new": 98
+  },
+  {
+   "key": "just-taskfile",
+   "free": 3,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 623772,
+   "top_free": {
+    "name": "Just",
+    "downloads": 588375,
+    "updated": "2026-12-18",
+    "rating": 4.6,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "thrift",
+   "free": 5,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 586916,
+   "top_free": {
+    "name": "Thrift Support",
+    "downloads": 361236,
+    "updated": "2022-05-26",
+    "rating": 4.2,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 1667,
+   "median_active_of_new": 1667
+  },
+  {
+   "key": "hex-binary",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 505996,
+   "top_free": {
+    "name": "BinEd - Binary/Hex Editor",
+    "downloads": 505340,
+    "updated": "2026-10-28",
+    "rating": 4.3,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 1,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 4860,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "sqlite",
+   "free": 3,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 500196,
+   "top_free": {
+    "name": "SimpleSqliteBrowser",
+    "downloads": 495595,
+    "updated": "2026-04-16",
+    "rating": 3,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 5,
+   "new_in_365_days": 5,
+   "new_sellers": 5,
+   "best_active": 1928,
+   "median_active_of_new": 90
+  },
+  {
+   "key": "todo-notes",
+   "free": 41,
+   "free_by_jetbrains": 3,
+   "free_updated_in_365_days": 15,
+   "free_downloads_sum": 485937,
+   "top_free": {
+    "name": "Quick Notes",
+    "downloads": 123037,
+    "updated": "2023-01-19",
+    "rating": null,
+    "by_jetbrains": true
+   },
+   "paid": 6,
+   "freemium": 2,
+   "new_in_365_days": 6,
+   "new_sellers": 6,
+   "best_active": 672,
+   "median_active_of_new": 55
+  },
+  {
+   "key": "solidity",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 470090,
+   "top_free": {
+    "name": "Solidity",
+    "downloads": 459484,
+    "updated": "2026-11-15",
+    "rating": 4.3,
+    "by_jetbrains": false
+   },
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 266,
+   "median_active_of_new": 55
+  },
+  {
+   "key": "assembly",
+   "free": 14,
+   "free_by_jetbrains": 2,
+   "free_updated_in_365_days": 5,
+   "free_downloads_sum": 424255,
+   "top_free": {
+    "name": "WebAssembly",
+    "downloads": 156929,
+    "updated": "2026-10-30",
+    "rating": 4.6,
+    "by_jetbrains": true
+   },
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 38,
+   "median_active_of_new": 38
+  },
+  {
+   "key": "test-gen",
+   "free": 11,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 386125,
+   "top_free": {
+    "name": "Diffblue Cover - AI Agent for unit testing",
+    "downloads": 213626,
+    "updated": "2026-08-17",
+    "rating": 4.2,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "liquid",
+   "free": 2,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 347963,
+   "top_free": {
+    "name": "Liquid",
+    "downloads": 335621,
+    "updated": "2026-10-30",
+    "rating": 2.6,
+    "by_jetbrains": true
+   },
+   "paid": 3,
+   "freemium": 1,
+   "new_in_365_days": 3,
+   "new_sellers": 3,
+   "best_active": 317,
+   "median_active_of_new": 61
+  },
+  {
+   "key": "code-screenshot",
+   "free": 12,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 5,
+   "free_downloads_sum": 251417,
+   "top_free": {
+    "name": "Carbon",
+    "downloads": 125128,
+    "updated": "2020-01-01",
+    "rating": 4.8,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 99,
+   "median_active_of_new": 99
+  },
+  {
+   "key": "sql-format",
+   "free": 4,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 208499,
+   "top_free": {
+    "name": "SQL Optimizer, SQL Formatter, SQL Minifier, PostgreSQL and MySQL",
+    "downloads": 122890,
+    "updated": "2025-02-03",
+    "rating": 4.6,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "nim",
+   "free": 2,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 173331,
+   "top_free": {
+    "name": "Nim",
+    "downloads": 172769,
+    "updated": "2025-04-24",
+    "rating": 4.3,
+    "by_jetbrains": true
+   },
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 73,
+   "median_active_of_new": 73
+  },
+  {
+   "key": "fortran-cobol",
+   "free": 3,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 116526,
+   "top_free": {
+    "name": "Fortran",
+    "downloads": 103447,
+    "updated": "2026-11-27",
+    "rating": 4.5,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 2,
+   "new_in_365_days": 3,
+   "new_sellers": 3,
+   "best_active": 162,
+   "median_active_of_new": 139
+  },
+  {
+   "key": "lua",
+   "free": 4,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 42225,
+   "top_free": {
+    "name": "OpenResty Lua Support",
+    "downloads": 30679,
+    "updated": "2017-09-15",
+    "rating": null,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 462,
+   "median_active_of_new": 462
+  },
+  {
+   "key": "awk-sed",
+   "free": 1,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 40891,
+   "top_free": {
+    "name": "AWK Support",
+    "downloads": 40891,
+    "updated": "2026-10-01",
+    "rating": 4.6,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "jinja",
+   "free": 3,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 3,
+   "free_downloads_sum": 40545,
+   "top_free": {
+    "name": "Quick Jinja",
+    "downloads": 38699,
+    "updated": "2026-12-10",
+    "rating": 4.5,
+    "by_jetbrains": false
+   },
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 1397,
+   "median_active_of_new": 1397
+  },
+  {
+   "key": "ini-properties",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 35672,
+   "top_free": {
+    "name": "Convert YAML and Properties File",
+    "downloads": 33768,
+    "updated": "2026-11-06",
+    "rating": 4.4,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "haskell-ocaml",
+   "free": 5,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 33859,
+   "top_free": {
+    "name": "Haskell LSP",
+    "downloads": 20934,
+    "updated": "2026-08-23",
+    "rating": 4.6,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 154,
+   "median_active_of_new": 154
+  },
+  {
+   "key": "shadcn-ui",
+   "free": 1,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 27698,
+   "top_free": {
+    "name": "shadcn/ui Components Manager",
+    "downloads": 27698,
+    "updated": "2025-12-30",
+    "rating": 4.4,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 1935,
+   "median_active_of_new": 1935
+  },
+  {
+   "key": "gleam-odin",
+   "free": 3,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 2,
+   "free_downloads_sum": 21405,
+   "top_free": {
+    "name": "Odin Support",
+    "downloads": 15612,
+    "updated": "2026-11-18",
+    "rating": 4.1,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 51,
+   "median_active_of_new": 51
+  },
+  {
+   "key": "zig",
+   "free": 3,
+   "free_by_jetbrains": 1,
+   "free_updated_in_365_days": 0,
+   "free_downloads_sum": 21222,
+   "top_free": {
+    "name": "Zig Support",
+    "downloads": 10938,
+    "updated": "2023-08-10",
+    "rating": 4.6,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 74,
+   "median_active_of_new": 74
+  },
+  {
+   "key": "latex",
+   "free": 3,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 17346,
+   "top_free": {
+    "name": "Latex Symbol",
+    "downloads": 12413,
+    "updated": "2022-03-08",
+    "rating": 4.4,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 443,
+   "median_active_of_new": 443
+  },
+  {
+   "key": "verilog-vhdl",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 0,
+   "free_downloads_sum": 13657,
+   "top_free": {
+    "name": "Verilog support",
+    "downloads": 12606,
+    "updated": "2018-11-29",
+    "rating": 3.6,
+    "by_jetbrains": false
+   },
+   "paid": 4,
+   "freemium": 1,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 758,
+   "median_active_of_new": 88
+  },
+  {
+   "key": "typst",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 9636,
+   "top_free": {
+    "name": "typst-renderer",
+    "downloads": 7453,
+    "updated": "2026-12-14",
+    "rating": 3.8,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "gradle-catalog",
+   "free": 2,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 1,
+   "free_downloads_sum": 4467,
+   "top_free": {
+    "name": "Gradle Version Catalogs IntelliJ Plugin",
+    "downloads": 3963,
+    "updated": "2026-11-08",
+    "rating": null,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "string-tools",
+   "free": 1,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 0,
+   "free_downloads_sum": 4288,
+   "top_free": {
+    "name": "CamelCase PascalCase Converter",
+    "downloads": 4288,
+    "updated": "2018-07-26",
+    "rating": null,
+    "by_jetbrains": false
+   },
+   "paid": 0,
+   "freemium": 0,
+   "new_in_365_days": 0,
+   "new_sellers": 0,
+   "best_active": 0,
+   "median_active_of_new": 0
+  },
+  {
+   "key": "nix",
+   "free": 1,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 0,
+   "free_downloads_sum": 776,
+   "top_free": {
+    "name": "Nix LSP",
+    "downloads": 776,
+    "updated": "2024-10-24",
+    "rating": null,
+    "by_jetbrains": false
+   },
+   "paid": 1,
+   "freemium": 0,
+   "new_in_365_days": 1,
+   "new_sellers": 1,
+   "best_active": 402,
+   "median_active_of_new": 402
+  },
+  {
+   "key": "nunjucks",
+   "free": 0,
+   "free_by_jetbrains": 0,
+   "free_updated_in_365_days": 0,
+   "free_downloads_sum": 0,
+   "top_free": null,
+   "paid": 2,
+   "freemium": 0,
+   "new_in_365_days": 2,
+   "new_sellers": 2,
+   "best_active": 407,
+   "median_active_of_new": 407
+  }
+ ]
+}

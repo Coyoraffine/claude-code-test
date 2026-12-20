@@ -75,7 +75,7 @@ export function forecastProduct(stats, a, shared) {
 }
 
 /** 種を固定した乱数(結果を再現できるようにする)。 */
-function mulberry32(seed) {
+export function mulberry32(seed) {
   let t = seed >>> 0;
   return () => {
     t = (t + 0x6d2b79f5) >>> 0;

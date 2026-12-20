@@ -103,7 +103,7 @@ export function tagStats(rows, now, minN = 10) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function getJson(url) {
+export async function getJson(url) {
   for (let attempt = 1; ; attempt += 1) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(90_000), headers: { accept: 'application/json' } });
@@ -117,7 +117,7 @@ async function getJson(url) {
   }
 }
 
-async function mapPool(items, size, fn) {
+export async function mapPool(items, size, fn) {
   const out = new Array(items.length);
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => {

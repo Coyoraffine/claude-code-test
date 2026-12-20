@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D案の商品案と金額の予測</title>
+<meta name="claude:search" content="AI社員の事業モデルの候補 D案(JetBrains Marketplace の有料プラグイン)を深掘りした日本語の資料。公開 API から取得した有料プラグインの価格、新規のダウンロード数、更新してくる環境の数の推定、ファイル形式の推奨の仕組み、未対応の言語の洗い出しをもとに、Ada・xBase(Harbour)・Gnuplot の言語サポート3本を商品案として示し、仮定つきで1年目の取り分を予測する。所有者が決めること(氏名・住所・電話番号の表示、Stata / SAS の扱い、実行環境)、打ち切りの基準、義務も載せる。商品ポートフォリオ、収益予測、市場調査にあたる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* レイアウト: 1カラムの調査資料。本文は 44rem、表とグラフだけ横に広げる。朱色は「あなたが決めること」と注意だけに使う。グラフは1系列なら青1色、順序のある内訳は同じ青の濃淡。 */
+  --paper: #f4f5f8;
+  --surface: #ffffff;
+  --ink: #18212f;
+  --muted: #586474;
+  --line: #d3d8e0;
+  --accent: #2a4d8f;
+  --accent-soft: #e5ebf7;
+  --seal: #c0392d;
+  --seal-soft: #fbeae8;
+  --ok: #2b7654;
+  --warn: #8f5d00;
+  /* グラフ */
+  --series-ours: #257de0;
+  --series-off: #f47230;
+  --track: #eef1f6;
+  --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #257de0; --seq-4: #1b64be; --seq-5: #0e3d7e;
+  --on-low: #0b0b0b;
+  --font-display: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+    --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+    --series-ours: #338ced; --series-off: #e76624; --track: #222a37;
+    --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+    --on-low: #ffffff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10141b; --surface: #181e28; --ink: #e7eaf0; --muted: #9ca7b6; --line: #2c3441;
+  --accent: #93b4ef; --accent-soft: #1b2942; --seal: #f17f73; --seal-soft: #3a1f1d; --ok: #74d1a3; --warn: #e2b462;
+  --series-ours: #338ced; --series-off: #e76624; --track: #222a37;
+  --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+  --on-low: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; font-feature-settings: "palt"; }
+main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
+section { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.col { max-width: 44rem; display: flex; flex-direction: column; gap: 1rem; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); font-weight: 900; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 900; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+h4 { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+strong { font-weight: 600; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; line-height: 1.7; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+.lead { font-size: 1.06rem; }
+.kicker { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--seal); letter-spacing: 0.08em; }
+ul.plain, ol.plain { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* 冒頭: 決めること */
+.ask { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.ask a { display: flex; gap: 0.9rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--seal); border-radius: 8px; padding: 1rem 1.1rem; color: inherit; text-decoration: none; min-width: 0; }
+.ask a:hover { border-color: var(--seal); }
+.ask .n { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1.1; color: var(--seal); }
+.ask b { font-family: var(--font-display); font-weight: 700; display: block; text-wrap: balance; }
+.ask span.small { color: var(--muted); display: block; }
+
+/* 数字のタイル */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.facts > div { background: var(--surface); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.facts .big { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.facts .big small { font-size: 0.95rem; font-weight: 700; margin-left: 0.15em; }
+.facts p { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 44rem; }
+.note--seal { border-left-color: var(--seal); background: var(--seal-soft); }
+
+/* 表 */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.9rem; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-display); font-weight: 700; background: var(--accent-soft); }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* グラフ共通 */
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.2rem 1.1rem; min-width: 0; }
+figure h3 { font-size: 1rem; }
+figure .sub { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+figcaption { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.82rem; color: var(--muted); list-style: none; margin: 0; padding: 0; }
+.legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 0.75rem; height: 0.75rem; border-radius: 3px; flex: none; }
+
+/* 横棒: 名前 | 棒 + 値 */
+.bars { display: grid; grid-template-columns: max-content 1fr; column-gap: 0.9rem; row-gap: 0.45rem; align-items: center; font-size: 0.86rem; line-height: 1.4; }
+.bars .name { color: var(--ink); }
+.bars .name small { display: block; color: var(--muted); font-size: 0.76rem; }
+.bars .plot { display: flex; align-items: center; gap: 0.5rem; min-width: 0; position: relative; border-left: 1px solid var(--line); padding: 2px 0; }
+.bars .bar { flex: 0 0 auto; width: calc((100% - 5.2rem) * var(--v) / var(--max)); min-width: 2px; height: 16px; border-radius: 0 4px 4px 0; background: var(--series-ours); }
+.bars .bar.off { background: var(--series-off); }
+.bars .val { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.bars.dense { font-size: 0.82rem; row-gap: 0.35rem; }
+.bars.dense .bar { height: 10px; }
+.bars.dense .name { max-width: 15rem; overflow-wrap: anywhere; color: var(--muted); }
+.bars.dense .name b { color: var(--ink); font-weight: 500; }
+@media (max-width: 34rem) {
+  .bars { grid-template-columns: 1fr; row-gap: 0.1rem; }
+  .bars .plot { margin-bottom: 0.45rem; }
+  .bars.dense .name { max-width: none; }
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 2;
+  background: var(--ink); color: var(--surface); font-size: 0.76rem; line-height: 1.5; padding: 0.35rem 0.55rem; border-radius: 6px;
+  width: max-content; max-width: min(18rem, 80vw); white-space: normal; pointer-events: none;
+}
+
+/* 帯: 全体の内訳 */
+.split { display: flex; gap: 2px; height: 28px; }
+.split > span { flex: var(--v) 0 0; min-width: 4px; border-radius: 4px; position: relative; display: flex; align-items: center; padding-left: 0.5rem; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--on-low); }
+.split > span:nth-child(n+3) { padding: 0; }
+.splitrow { display: flex; flex-direction: column; gap: 0.3rem; }
+.splitrow > b { font-size: 0.86rem; font-weight: 600; }
+.splitrow > b .muted { font-weight: 400; margin-left: 0.4em; }
+.s1 { background: var(--seq-1); } .s2 { background: var(--seq-2); } .s3 { background: var(--seq-3); } .s4 { background: var(--seq-4); } .s5 { background: var(--seq-5); }
+
+/* 商品カード */
+.products { display: flex; flex-direction: column; gap: 1.25rem; }
+.product { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.product header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
+.product .no { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--accent); line-height: 1; }
+.product header code { font-size: 0.82rem; }
+.product .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem 1.5rem; }
+.product .grid > div { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.product p, .product li { font-size: 0.93rem; line-height: 1.75; }
+.price { display: inline-flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; font-size: 0.93rem; }
+.price b { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+.pill { display: inline-block; font-size: 0.74rem; font-weight: 600; line-height: 1.4; padding: 0.2em 0.65em; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill--go { border-color: var(--ok); color: var(--ok); }
+.pill--you { border-color: var(--seal); color: var(--seal); }
+.pill--hold { border-style: dashed; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.pair > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.pair h3 { font-size: 0.98rem; }
+.pair ul, .pair p { font-size: 0.93rem; line-height: 1.75; }
+
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.timeline li { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; font-size: 0.92rem; line-height: 1.7; }
+.timeline b { font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 44rem; }
+.steps li { display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.steps li:last-child { border-bottom: 0; }
+.who { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; line-height: 1.15; text-align: center; border: 2px solid var(--line); }
+.who--you { border-color: var(--seal); color: var(--seal); transform: rotate(-6deg); }
+.who--ai { border-color: var(--accent); color: var(--accent); }
+.steps .body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.steps .body p { font-size: 0.93rem; line-height: 1.75; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+
+/* 縦棒: 月ごとの本数(小さな図を並べる) */
+.multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.cols { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; align-items: end; height: 150px; padding-top: 1.5rem; border-bottom: 1px solid var(--line); }
+.cols > span { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 100%; min-width: 0; }
+.cols > span > i { display: block; width: 100%; max-width: 24px; height: calc(100% * var(--v) / var(--max)); border-radius: 4px 4px 0 0; background: var(--series-ours); }
+.cols > span > b { position: absolute; bottom: calc(100% * var(--v) / var(--max) + 3px); left: 50%; transform: translateX(-50%); font-size: 0.76rem; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.multi .cols > span:first-child > b { left: 0; transform: none; }
+.multi .cols > span:last-child > b { left: auto; right: 0; transform: none; }
+.cols > span:nth-last-child(-n+5)[data-tip]::after { left: auto; right: 0; }
+.cols > span[data-tip]::after { bottom: auto; top: 0; }
+.colx { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; font-size: 0.72rem; line-height: 1.3; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+
+/* 幅つきの点: 名前 | 帯と点 | 値 */
+.range { display: grid; grid-template-columns: max-content 1fr max-content; column-gap: 0.9rem; row-gap: 0.55rem; align-items: center; font-size: 0.86rem; line-height: 1.4; }
+.range .name small { display: block; color: var(--muted); font-size: 0.76rem; }
+.range .plot { position: relative; height: 22px; border-left: 1px solid var(--line); background: linear-gradient(var(--track), var(--track)) left center / 100% 2px no-repeat; min-width: 0; }
+.range .band { position: absolute; top: 6px; height: 10px; left: calc(100% * var(--lo) / var(--max)); width: calc(100% * (var(--hi) - var(--lo)) / var(--max)); min-width: 4px; border-radius: 5px; background: var(--seq-1); }
+.range .dot { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; left: calc(100% * var(--mid) / var(--max)); border-radius: 50%; background: var(--series-ours); box-shadow: 0 0 0 2px var(--surface); }
+.range .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.range .axis { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; margin: -0.3rem -0.8em 0; }
+@media (max-width: 34rem) {
+  .range { grid-template-columns: 1fr max-content; }
+  .range .name { grid-column: 1 / -1; margin-top: 0.35rem; }
+  .range > span:empty { display: none; }
+  .range .axis { grid-column: 1; }
+}
+.split > span[data-tip] { cursor: default; }
+.legend i.s1, .legend i.s3, .legend i.s5 { border-radius: 3px; }
+details { display: flex; flex-direction: column; gap: 0.8rem; }
+details > summary { cursor: pointer; font-size: 0.9rem; color: var(--accent); width: max-content; max-width: 100%; }
+details[open] > summary { margin-bottom: 0.8rem; }
+details > p { margin-top: 0.6rem; }
+.product > figure { background: var(--paper); }
+td .pill, li .pill { margin-left: 0.2em; }
+.formula { font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.7; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 1rem; overflow-wrap: anywhere; }
+.product header .price { margin-left: auto; }
+.pair h3 .pill { margin-left: 0.3em; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="col">
+  <p class="eyebrow">D案の深掘り ・ JetBrains Marketplace と GitHub の公開データ(2026年12月20日取得)</p>
+  <h1>JetBrains の有料プラグイン:商品案3本と、金額の予測</h1>
+  <p class="lead">前回の比較で「条件つきで最有力」とした D案を、A案のときと同じ粒度で調べました。売り場の実測、まだ誰も対応していない分野の洗い出し、商品案、1年目の金額の予測です。</p>
+  <p>結論を先に書きます。<strong>商品案は3本作れます。ただし1年目の取り分の予測は、3本あわせて $256〜$768 です。</strong>A案(中央値 $0)よりは良い数字ですが、年に数百ドルの規模で、「何もしなくても収益が出る」と言える金額ではありません。</p>
+  <p>金額に触れる部分は、すべて仮定からの計算です。実績でも約束でもありません。</p>
+</header>
+
+<section id="decide">
+  <div class="col">
+    <p class="kicker">あなたが決めること</p>
+    <h2>進めるかどうかと、進める場合の3つの条件</h2>
+  </div>
+  <div class="ask">
+    <a href="#forecast"><span class="n">1</span><span><b>D案で進めるか</b><span class="small">1年目の予測は3本で $256〜$768。小さいと見るなら、ここで止められます。</span></span></a>
+    <a href="#duty"><span class="n">2</span><span><b>氏名・住所・電話番号の表示を受け入れるか</b><span class="small">売り手の情報は購入者に表示されます。受け入れない場合、D案は成り立ちません。</span></span></a>
+    <a href="#hold"><span class="n">3</span><span><b>Stata / SAS のスクリプトを扱うか</b><span class="small">未対応の中では大きい分野ですが、どちらも他社の製品名です。</span></span></a>
+    <a href="#duty"><span class="n">4</span><span><b>実行環境に JetBrains の配布元を加えるか</b><span class="small">プラグインのビルドに必要です。1と2が「はい」の場合だけ。</span></span></a>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="facts">
+    <div><span class="big">3<small>本</small></span><p>商品案。Ada、xBase、Gnuplot のファイルに対応する言語サポート。3つとも、対応するプラグインが今ない <span class="pill pill--go">実測</span></p></div>
+    <div><span class="big">$256〜768</span><p>3本あわせた1年目の取り分の予測(計算上の中央)。控えめな仮定〜上寄りの仮定 <span class="pill pill--hold">仮定つき</span></p></div>
+    <div><span class="big">0〜25<small>%</small></span><p>同じ仮定で、1年目が $1,000 以上になる計算上の割合 <span class="pill pill--hold">仮定つき</span></p></div>
+    <div><span class="big">数週間</span><p>空いている分野が他の売り手に埋められるまでの期間。今月も小さな分野に新規が出ている <span class="pill pill--go">実測</span></p></div>
+  </div>
+  <div class="col">
+    <table style="min-width:0">
+      <tbody>
+        <tr><th><span class="pill pill--go">実測</span></th><td>公開 API から取得して集計した値。</td></tr>
+        <tr><th><span class="pill">一次確認</span></th><td>公式の文書を直接読んで確認した事実。</td></tr>
+        <tr><th><span class="pill pill--hold">要約経由・仮定・未検証</span></th><td>原文を読めていない、測れないので置いた、確かめていない、のいずれか。その都度書きます。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="market">
+  <div class="col">
+    <p class="eyebrow">1 ・ 実測</p>
+    <h2>公開されているダウンロード数は、利用者の数ではない</h2>
+    <p>有料プラグインは 703本。個人向けの年額は中央値 $20(下位25% $12、上位25% $39)、法人向けは中央値 $49 です。手数料は15%で、掲載料はありません <span class="pill">一次確認</span>。</p>
+    <p>新しい有料プラグインのダウンロード数は、公開からの日数とともに増えます。ただしこの数字には、更新のたびの取り直し、30日の試用、中身に関係なく付く回数が含まれています。</p>
+  </div>
+
+  <figure>
+    <h3>新しい有料プラグインの累計ダウンロード数(中央値)</h3>
+    <p class="sub">公開からの日数で分けた、有料プラグインの中央値。単位は回。</p>
+    <div class="bars" style="--max:694">
+      <span class="name">0〜30日<small>76本</small></span><span class="plot" tabindex="0" data-tip="0〜30日: 76本。下位25% 19回、中央値 28回、上位25% 36回、上位10% 60回"><i class="bar" style="--v:28"></i><span class="val">28</span></span>
+      <span class="name">31〜90日<small>171本</small></span><span class="plot" tabindex="0" data-tip="31〜90日: 171本。下位25% 21回、中央値 61回、上位25% 107回、上位10% 206回"><i class="bar" style="--v:61"></i><span class="val">61</span></span>
+      <span class="name">91〜365日<small>193本</small></span><span class="plot" tabindex="0" data-tip="91〜365日: 193本。下位25% 131回、中央値 269回、上位25% 718回、上位10% 2,698回"><i class="bar" style="--v:269"></i><span class="val">269</span></span>
+      <span class="name">366〜730日<small>83本</small></span><span class="plot" tabindex="0" data-tip="366〜730日: 83本。下位25% 319回、中央値 694回、上位25% 3,561回、上位10% 14,252回"><i class="bar" style="--v:694"></i><span class="val">694</span></span>
+    </div>
+    <details>
+      <summary>表で見る</summary>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>公開からの日数</th><th class="r">本数</th><th class="r">下位25%</th><th class="r">中央値</th><th class="r">上位25%</th><th class="r">上位10%</th></tr></thead>
+          <tbody>
+            <tr><th>0〜30日</th><td class="r">76</td><td class="r">19</td><td class="r">28</td><td class="r">36</td><td class="r">60</td></tr>
+            <tr><th>31〜90日</th><td class="r">171</td><td class="r">21</td><td class="r">61</td><td class="r">107</td><td class="r">206</td></tr>
+            <tr><th>91〜365日</th><td class="r">193</td><td class="r">131</td><td class="r">269</td><td class="r">718</td><td class="r">2,698</td></tr>
+            <tr><th>366〜730日</th><td class="r">83</td><td class="r">319</td><td class="r">694</td><td class="r">3,561</td><td class="r">14,252</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <div class="col">
+    <h3>使い続けている環境の数を、版ごとの数字から推定した</h3>
+    <p>版を出すと、そのプラグインを使い続けている環境が更新を取りに来ます。版ごとのダウンロード数から、この「更新してくる環境の数」を推定しました。公開91〜365日の有料プラグインのうち、推定できたのは 66本です。</p>
+  </div>
+  <div class="facts">
+    <div><span class="big">14〜20<small>回</small></span><p>使われていないプラグインでも、版を1つ出すと付く回数(版 5,708個の下位5〜10%) <span class="pill pill--go">実測</span></p></div>
+    <div><span class="big">21</span><p>更新してくる環境の数の中央値(66本)。左の「何もしなくても付く回数」とほぼ同じ <span class="pill pill--go">実測からの推定</span></p></div>
+    <div><span class="big">1.53<small>%</small></span><p>累計1,000回以上の 23本で、累計に対する「更新してくる環境」の割合(中央値)。下位25% は 0.73%、上位25% は 2.75%</p></div>
+    <div><span class="big">412</span><p>いちばん多いプラグインの値。累計 18,781回、年 $29、公開から約1年</p></div>
+  </div>
+  <div class="note">
+    <p><strong>読み取れること:</strong> ふつうの新規プラグインには、使い続けている利用者がほとんどいません。よく使われているものでも、累計ダウンロードの1〜3%ほどです。有料の利用者は、さらにその一部です。</p>
+  </div>
+</section>
+
+<section id="filetype">
+  <div class="col">
+    <p class="eyebrow">2 ・ 実測と一次確認</p>
+    <h2>ファイル形式に対応するプラグインは、宣伝なしでダウンロードされる</h2>
+    <p>JetBrains の IDE は、対応するプラグインがないファイルを開いた利用者に、その形式に対応するプラグインの導入を勧めます <span class="pill">一次確認</span>。推奨に載るには JetBrains の審査があり、IDE に標準で入っている形式とぶつかるものは勧められません。有料プラグインも対象です <span class="pill pill--hold">要約経由</span>。</p>
+    <p>公開91〜365日の有料プラグイン 193本を、この仕組みに乗っているかどうかで分けると、差がはっきり出ました。</p>
+  </div>
+  <figure>
+    <h3>ファイル形式に対応するかどうかで分けた、累計ダウンロード数(中央値)</h3>
+    <p class="sub">公開91〜365日の有料プラグイン。単位は回。</p>
+    <div class="bars" style="--max:1851">
+      <span class="name">ファイル形式に対応する<small>34本</small></span><span class="plot" tabindex="0" data-tip="ファイル形式に対応: 34本。累計の中央値 1,669回、更新分を引くと 1,410回"><i class="bar" style="--v:1669"></i><span class="val">1,669</span></span>
+      <span class="name">うち、無料の対応がない形式<small>9本</small></span><span class="plot" tabindex="0" data-tip="無料の対応がない形式: 9本。累計の中央値 1,851回、更新分を引くと 1,026回"><i class="bar" style="--v:1851"></i><span class="val">1,851</span></span>
+      <span class="name">ファイル形式に対応しない<small>159本</small></span><span class="plot" tabindex="0" data-tip="ファイル形式に対応しない: 159本。累計の中央値 231回"><i class="bar" style="--v:231"></i><span class="val">231</span></span>
+    </div>
+    <figcaption>更新による取り直しを引いた回数では、上から 1,410回、1,026回。有料すべて(193本)では 208回です。予測には、この「引いた回数」を使います。</figcaption>
+  </figure>
+</section>
+
+<section id="speed">
+  <div class="col">
+    <p class="eyebrow">3 ・ 実測</p>
+    <h2>取れるのは最初の1本だけで、空きは数週間で埋まる</h2>
+    <p>Windows のバッチファイル(.bat / .cmd)の例です。無料の対応は2つありましたが、最終更新は2015年と2021年でした。2026年10月に有料の新規が出ると、11月に3本が続きました。</p>
+  </div>
+  <figure>
+    <h3>バッチファイルの分野に、2か月で4本が参入した</h3>
+    <p class="sub">参入した順。直近120日でいちばん多かった版のダウンロード数。単位は回。</p>
+    <div class="bars" style="--max:18400">
+      <span class="name">1番目<small>10月5日、有料(年 $10)</small></span><span class="plot" tabindex="0" data-tip="1番目: 10月5日公開、有料(年 $10)。18,400回"><i class="bar" style="--v:18400"></i><span class="val">18,400</span></span>
+      <span class="name">2番目<small>11月19日、一部有料</small></span><span class="plot" tabindex="0" data-tip="2番目: 11月19日公開、一部有料。3,284回"><i class="bar" style="--v:3284"></i><span class="val">3,284</span></span>
+      <span class="name">3番目<small>11月22日、有料</small></span><span class="plot" tabindex="0" data-tip="3番目: 11月22日公開、有料。21回"><i class="bar" style="--v:21"></i><span class="val">21</span></span>
+      <span class="name">4番目<small>11月26日、一部有料</small></span><span class="plot" tabindex="0" data-tip="4番目: 11月26日公開、一部有料。1,679回"><i class="bar" style="--v:1679"></i><span class="val">1,679</span></span>
+    </div>
+    <figcaption>無料で試せる2番目と4番目にはいくらか付きましたが、あとから来た有料の3番目は 21回でした。</figcaption>
+  </figure>
+  <div class="col">
+    <p>小さな分野でも同じことが起きています。今月と先月だけで、楽譜の記法(LilyPond、20回)、構文解析の定義ファイル(Bison / Flex、82回)、字幕ファイル(21回)、Crystal(2本)、Bruno(2本)に新規が出ました。有料・一部有料の新規登録は、1〜9月が月 23〜74本、10月と11月は月 208本です。</p>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="col">
+    <p class="eyebrow">4 ・ 実測</p>
+    <h2>未対応で残っているのは、利用者の少ない言語が中心</h2>
+    <p>GitHub が言語の判定に使っている一覧(851言語、拡張子 1,367個)を、IDE の推奨の仕組みに1つずつ問い合わせました。</p>
+  </div>
+  <figure>
+    <h3>851言語の対応状況</h3>
+    <p class="sub">その言語の拡張子に対応すると申告しているプラグインの有無。単位は言語の数。</p>
+    <div class="bars" style="--max:348">
+      <span class="name">対応するプラグインがない</span><span class="plot" tabindex="0" data-tip="対応するプラグインがない: 348言語"><i class="bar" style="--v:348"></i><span class="val">348</span></span>
+      <span class="name">無料の対応がある<small>1年以内に更新</small></span><span class="plot" tabindex="0" data-tip="無料の対応があり、1年以内に更新されている: 285言語"><i class="bar" style="--v:285"></i><span class="val">285</span></span>
+      <span class="name">無料の対応がある<small>1年以上更新なし</small></span><span class="plot" tabindex="0" data-tip="無料の対応はあるが、1年以上更新がない: 134言語"><i class="bar" style="--v:134"></i><span class="val">134</span></span>
+      <span class="name">IDE に標準で入っている</span><span class="plot" tabindex="0" data-tip="IDE に標準で入っている: 67言語"><i class="bar" style="--v:67"></i><span class="val">67</span></span>
+      <span class="name">有料の対応だけがある</span><span class="plot" tabindex="0" data-tip="有料の対応だけがある: 17言語"><i class="bar" style="--v:17"></i><span class="val">17</span></span>
+    </div>
+  </figure>
+  <div class="col">
+    <p>「対応するプラグインがない」348言語を、GitHub のリポジトリ数(その言語が主のもの)の多い順に見ました。数が多いものほど、対応がない理由があります。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>言語</th><th class="r">リポジトリ数</th><th>判定</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><th>Vim script</th><td class="r">164,094</td><td><span class="pill">見送り</span></td><td>書く人は Vim の利用者。JetBrains の IDE で開く場面が少ない(推測)</td></tr>
+        <tr><th>Visual Basic .NET</th><td class="r">114,675</td><td><span class="pill">対象外</span></td><td>Rider が標準で対応している(未検証)</td></tr>
+        <tr><th>Processing</th><td class="r">103,584</td><td><span class="pill">見送り</span></td><td>拡張子が Arduino の古いスケッチと共通で、数が膨らんでいる。実行環境との連携が要り、1本として重い</td></tr>
+        <tr><th>Emacs Lisp</th><td class="r">78,216</td><td><span class="pill">見送り</span></td><td>書く人は Emacs の利用者</td></tr>
+        <tr><th>XSLT</th><td class="r">33,503</td><td><span class="pill">対象外</span></td><td>IDE に標準で入っている</td></tr>
+        <tr><th>Stata</th><td class="r">19,962</td><td><span class="pill pill--you">あなたの判断</span></td><td>他社の製品名。5章</td></tr>
+        <tr><th>Papyrus</th><td class="r">14,269</td><td><span class="pill">扱わない</span></td><td>ゲームの改造用の言語。他社の著作物・商標に寄りかかる</td></tr>
+        <tr><th>SAS</th><td class="r">14,258</td><td><span class="pill pill--you">あなたの判断</span></td><td>他社の製品名。5章</td></tr>
+        <tr><th>Portugol</th><td class="r">12,920</td><td><span class="pill">見送り</span></td><td>学習用の言語。お金を払う層ではない(推測)</td></tr>
+        <tr><th>PostScript</th><td class="r">11,660</td><td><span class="pill">見送り</span></td><td>手で書く人が少ない(推測)</td></tr>
+        <tr><th>Ada</th><td class="r">10,792</td><td><span class="pill pill--go">採用</span></td><td>商品案 1</td></tr>
+        <tr><th>Clarity</th><td class="r">9,738</td><td><span class="pill">扱わない</span></td><td>暗号資産の契約用の言語</td></tr>
+        <tr><th>Scilab</th><td class="r">7,977</td><td><span class="pill pill--hold">次点</span></td><td>数値計算。利用者は専用の画面を使うことが多い(推測)</td></tr>
+        <tr><th>SQF</th><td class="r">7,340</td><td><span class="pill">扱わない</span></td><td>ゲームの改造用の言語</td></tr>
+        <tr><th>Lex</th><td class="r">5,827</td><td><span class="pill">見送り</span></td><td>11月に他の売り手が出した</td></tr>
+        <tr><th>AutoIt</th><td class="r">5,775</td><td><span class="pill pill--hold">次点</span></td><td>Windows の自動操作。専用のエディタがある</td></tr>
+        <tr><th>Raku</th><td class="r">4,778</td><td><span class="pill pill--hold">次点</span></td><td>文法が大きく、1本として重い</td></tr>
+        <tr><th>xBase</th><td class="r">4,695</td><td><span class="pill pill--go">採用</span></td><td>商品案 2</td></tr>
+        <tr><th>Gnuplot</th><td class="r">3,770</td><td><span class="pill pill--go">採用</span></td><td>商品案 3</td></tr>
+        <tr><th>LilyPond</th><td class="r">3,372</td><td><span class="pill">見送り</span></td><td>12月に他の売り手が出した</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <h3>比較対象:無料の対応がない形式を先に取った、有料プラグイン9本</h3>
+    <p>同じやり方で先に出した売り手の結果です。公開から91〜365日の9本で、予測ではこの9本を比較対象にします。候補3本のリポジトリ数(3,770〜10,792)は、この表の範囲(3,039〜16,485)に入っています。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>プラグイン</th><th class="r">公開からの日数</th><th class="r">累計</th><th class="r">更新分を引いた回数</th><th class="r">個人向け年額</th><th class="r">その言語のリポジトリ数</th></tr></thead>
+      <tbody>
+        <tr><th>Nunjucks Hero</th><td class="r">355</td><td class="r">2,891</td><td class="r">2,891</td><td class="r">$50</td><td class="r">16,485</td></tr>
+        <tr><th>Flexible Elixir</th><td class="r">320</td><td class="r">3,995</td><td class="r">2,015</td><td class="r">$19</td><td class="r">—</td></tr>
+        <tr><th>Procfile</th><td class="r">182</td><td class="r">1,853</td><td class="r">1,853</td><td class="r">$10</td><td class="r">4,125</td></tr>
+        <tr><th>Flexible Haskell</th><td class="r">284</td><td class="r">3,200</td><td class="r">1,605</td><td class="r">$49</td><td class="r">—</td></tr>
+        <tr><th>Nunjucks</th><td class="r">228</td><td class="r">1,026</td><td class="r">1,026</td><td class="r">非公開</td><td class="r">16,485</td></tr>
+        <tr><th>Flexible ABAP</th><td class="r">291</td><td class="r">1,851</td><td class="r">952</td><td class="r">$90</td><td class="r">15,353</td></tr>
+        <tr><th>Yara Hero</th><td class="r">343</td><td class="r">452</td><td class="r">452</td><td class="r">$60</td><td class="r">3,039</td></tr>
+        <tr><th>Flexible For Schematics</th><td class="r">102</td><td class="r">404</td><td class="r">308</td><td class="r">$29</td><td class="r">4,218</td></tr>
+        <tr><th>Kusto Hero</th><td class="r">196</td><td class="r">290</td><td class="r">290</td><td class="r">$40</td><td class="r">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted col">「—」は、対応している拡張子がその言語の一部だけで、リポジトリ数と対応させられないもの。</p>
+</section>
+
+<section id="products">
+  <div class="col">
+    <p class="eyebrow">5 ・ 商品案</p>
+    <h2>第1弾の3本</h2>
+    <p>選んだ基準は6つです。IDE の推奨に乗ること。その拡張子に対応するプラグインがないこと。利用者の手元だけで動くこと。文法は公開されている仕様書を読んで自分で書き、他者のコードや文法ファイルを写さないこと。商品名に他社の商標を使わないこと。医療・投資・法律の助言に当たらないこと。</p>
+    <p>3本とも有料で、30日の試用がつきます(Marketplace の標準の仕組み)。最初の版の機能は共通で、色分け、かっこの対応、コメントの切り替え、折りたたみ、構造の一覧、ファイル内の定義への移動、キーワードの補完です。</p>
+  </div>
+
+  <div class="products">
+    <article class="product">
+      <header><span class="no">1</span><h3>Ada 言語サポート</h3><code>.adb</code><code>.ads</code><code>.ada</code><span class="price"><b>年 $29</b><span class="muted">個人向けの案</span></span></header>
+      <div class="grid">
+        <div>
+          <h4>需要の手がかり</h4>
+          <ul class="plain">
+            <li>3つの拡張子とも、対応するプラグインがない <span class="pill pill--go">実測</span></li>
+            <li>GitHub のリポジトリ 10,792 <span class="pill pill--go">実測</span></li>
+            <li>名前検索では無料のプラグインが1本。最終更新は2019年2月、累計 3,822回 <span class="pill pill--go">実測</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>弱い点</h4>
+          <ul class="plain">
+            <li>利用者の多くは専用の開発環境や別のエディタを使っていると思われる(未取得)</li>
+            <li>言語サーバーが公開されているので、無料で同等以上のものを誰かが出す可能性がある</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">価格の根拠: 実測の中央値 $20 と上位25% $39 の間。業務で使われる言語なので中央値より上に置きました。仕様は公開されている規格書から。</p>
+    </article>
+
+    <article class="product">
+      <header><span class="no">2</span><h3>xBase 言語サポート(Harbour など)</h3><code>.prg</code><code>.ch</code><code>.prw</code><span class="price"><b>年 $29</b><span class="muted">個人向けの案</span></span></header>
+      <div class="grid">
+        <div>
+          <h4>需要の手がかり</h4>
+          <ul class="plain">
+            <li>3つの拡張子とも、対応するプラグインがない <span class="pill pill--go">実測</span></li>
+            <li>GitHub のリポジトリ 4,695 <span class="pill pill--go">実測</span></li>
+            <li>名前検索(harbour、xbase、clipper)で、言語に対応するものは0本 <span class="pill pill--go">実測</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>弱い点</h4>
+          <ul class="plain">
+            <li>利用者が少なく、新しく増える言語でもない</li>
+            <li>方言が多いので、最初は Harbour の文法に絞る</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">価格の根拠: 古い業務システムの保守で使われる言語なので、Ada と同じ水準に置きました。仕様は公開されている言語の文書から。</p>
+    </article>
+
+    <article class="product">
+      <header><span class="no">3</span><h3>Gnuplot スクリプトサポート</h3><code>.gnuplot</code><code>.gnu</code><code>.plt</code><code>.plot</code><span class="price"><b>年 $15</b><span class="muted">個人向けの案</span></span></header>
+      <div class="grid">
+        <div>
+          <h4>需要の手がかり</h4>
+          <ul class="plain">
+            <li>4つの拡張子に、対応するプラグインがない <span class="pill pill--go">実測</span></li>
+            <li>GitHub のリポジトリ 3,770 <span class="pill pill--go">実測</span></li>
+            <li>名前検索で0本 <span class="pill pill--go">実測</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>弱い点</h4>
+          <ul class="plain">
+            <li>よく使われる拡張子のうち <code>.gp</code> と <code>.p</code> は、別の言語のプラグインが取っている。この2つでは推奨に載らない <span class="pill pill--go">実測</span></li>
+            <li>補助の道具なので、リポジトリ数は実際の利用より小さく出ている可能性がある(未取得)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">価格の根拠: 小さな道具なので、中央値 $20 より下(下位25% は $12)に置きました。仕様は公開されている利用者向けの文書から。</p>
+    </article>
+  </div>
+
+  <div class="note">
+    <p><strong>3本に共通の弱い点:</strong> IDE には、別のエディタ用の文法ファイルを読み込んで色分けだけを行う標準の機能があります(未検証)。色分けだけなら無料でできるので、売り物になるのは「入れるだけで使える」ことと、構造の一覧や定義への移動などの上乗せ分です。</p>
+  </div>
+</section>
+
+<section id="hold">
+  <div class="col">
+    <p class="eyebrow">6 ・ 判断が要る候補と、扱わないもの</p>
+    <h2>Stata と SAS は、あなたの判断が要る</h2>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>Stata(.do)と SAS(.sas)のスクリプト <span class="pill pill--you">あなたの判断</span></h3>
+      <ul class="plain">
+        <li>未対応の中ではリポジトリ数が多い(19,962 と 14,258) <span class="pill pill--go">実測</span></li>
+        <li>名前検索で出るのは、データファイルの閲覧用の有料プラグイン1本だけ(12月公開、54回) <span class="pill pill--go">実測</span></li>
+        <li><strong>どちらも他社の登録商標(製品名)</strong>。Marketplace は商品名に他社の商標を使うことを認めていない <span class="pill">一次確認</span></li>
+        <li>一般名にすると探してもらいにくい。説明文にどこまで書くかは、あなたの判断になる</li>
+        <li>利用者の多くは、製品に付いているエディタを使っていると思われる(未取得)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>扱わないもの</h3>
+      <ul class="plain">
+        <li><strong>ゲームの改造用の言語</strong>: 他社の著作物・商標に寄りかかる</li>
+        <li><strong>AI を呼び出す補助機能</strong>: 外部の API の料金がかかり、利用者のコードを外に送ることになる</li>
+        <li><strong>配色テーマ</strong>: 他者の配色の写しになりやすく、新規の登録が特に多い</li>
+        <li><strong>無料の対応が弱い人気分野の「上位版」</strong>: 量産する売り手がすでに入っている。2番手以降は取れない</li>
+        <li><strong>暗号資産の契約用の言語</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="forecast">
+  <div class="col">
+    <p class="eyebrow">7 ・ 仮定つきの計算</p>
+    <h2>1年目の取り分は、3本あわせて $256〜$768</h2>
+    <p>計算の式は1つです。</p>
+    <p class="formula">1年目の取り分 = ダウンロード数 ÷ 有料の利用者1人あたりのダウンロード数 × 年額 × (1 − 手数料15%)</p>
+    <p><strong>ダウンロード数は実測</strong>です。4章の比較対象9本の、更新分を引いた回数を使います(下位25% 452 / 中央値 1,026 / 上位25% 1,853 / 最大 2,891)。</p>
+    <p><strong>有料の利用者の割合は仮定</strong>です。販売数は公開されていないので、3通りを置きました。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>仮定</th><th>意味</th><th>実測との関係</th></tr></thead>
+      <tbody>
+        <tr><th>控えめ<br><span class="small muted">300回に1人</span></th><td>ダウンロードの 0.33% が有料</td><td>更新してくる環境(累計の約1.5%)の2割ほどが有料、に当たる</td></tr>
+        <tr><th>上寄り<br><span class="small muted">100回に1人</span></th><td>1% が有料</td><td>更新してくる環境の3分の2が有料、に当たる。更新してくる環境には試用中の人と、使われていなくても付く回数が含まれるので、上限に近い</td></tr>
+        <tr><th>楽観<br><span class="small muted">50回に1人</span></th><td>2% が有料</td><td>更新してくる環境の中央値を上回る。実測の裏づけがない</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <h3>3本あわせた1年目の取り分(予測)</h3>
+    <p class="sub">3本それぞれが、比較対象9本のどれかと同じだけダウンロードされるとして、20万通りの組み合わせを計算。単位は米ドル。</p>
+    <ul class="legend"><li><i class="s1"></i>下位10%〜上位10%の幅</li><li><i style="background:var(--series-ours);border-radius:50%"></i>中央</li></ul>
+    <div class="range" style="--max:2500">
+      <span class="name">控えめ<small>300回に1人が有料</small></span>
+      <span class="plot" tabindex="0" data-tip="控えめ: 下位10% $128 / 中央 $256 / 上位10% $403。$1,000 以上は 0%"><i class="band" style="--lo:128;--hi:403"></i><i class="dot" style="--mid:256"></i></span>
+      <span class="val">$256</span>
+      <span class="name">上寄り<small>100回に1人が有料</small></span>
+      <span class="plot" tabindex="0" data-tip="上寄り: 下位10% $383 / 中央 $768 / 上位10% $1,209。$1,000 以上は 25%"><i class="band" style="--lo:383;--hi:1209"></i><i class="dot" style="--mid:768"></i></span>
+      <span class="val">$768</span>
+      <span class="name">楽観<small>50回に1人が有料</small></span>
+      <span class="plot" tabindex="0" data-tip="楽観: 下位10% $766 / 中央 $1,537 / 上位10% $2,417。$1,000 以上は 82%"><i class="band" style="--lo:766;--hi:2417"></i><i class="dot" style="--mid:1537"></i></span>
+      <span class="val">$1,537</span>
+      <span></span>
+      <span class="axis" aria-hidden="true"><span>$0</span><span>$500</span><span>$1,000</span><span>$1,500</span><span>$2,000</span><span>$2,500</span></span>
+      <span></span>
+    </div>
+    <figcaption>実測と突き合わせると、妥当なのは「控えめ」と「上寄り」の間です。「楽観」は参考として載せています。</figcaption>
+  </figure>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>3本あわせて</th><th class="r">下位10%</th><th class="r">中央</th><th class="r">上位10%</th><th class="r">$200 以上</th><th class="r">$1,000 以上</th></tr></thead>
+      <tbody>
+        <tr><th>控えめ</th><td class="r">$128</td><td class="r">$256</td><td class="r">$403</td><td class="r">70%</td><td class="r">0%</td></tr>
+        <tr><th>上寄り</th><td class="r">$383</td><td class="r">$768</td><td class="r">$1,209</td><td class="r">99%</td><td class="r">25%</td></tr>
+        <tr><th>楽観</th><td class="r">$766</td><td class="r">$1,537</td><td class="r">$2,417</td><td class="r">100%</td><td class="r">82%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <h3>1本あたり</h3>
+    <p>比較対象9本のうち、下から25%・中央・上から25%・最大のものと同じだけダウンロードされた場合の、1年目の取り分です。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>価格と仮定</th><th class="r">下位25%の場合<br><span class="small muted">452回</span></th><th class="r">中央値の場合<br><span class="small muted">1,026回</span></th><th class="r">上位25%の場合<br><span class="small muted">1,853回</span></th><th class="r">最大の場合<br><span class="small muted">2,891回</span></th></tr></thead>
+      <tbody>
+        <tr><th>年 $29(Ada、xBase)・控えめ</th><td class="r">$37</td><td class="r">$84</td><td class="r">$152</td><td class="r">$238</td></tr>
+        <tr><th>年 $29・上寄り</th><td class="r">$111</td><td class="r">$253</td><td class="r">$457</td><td class="r">$713</td></tr>
+        <tr><th>年 $29・楽観</th><td class="r">$223</td><td class="r">$506</td><td class="r">$914</td><td class="r">$1,425</td></tr>
+        <tr><th>年 $15(Gnuplot)・控えめ</th><td class="r">$19</td><td class="r">$44</td><td class="r">$79</td><td class="r">$123</td></tr>
+        <tr><th>年 $15・上寄り</th><td class="r">$58</td><td class="r">$131</td><td class="r">$236</td><td class="r">$369</td></tr>
+        <tr><th>年 $15・楽観</th><td class="r">$115</td><td class="r">$262</td><td class="r">$473</td><td class="r">$737</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted col">Stata / SAS を4本目(年 $29)として加えた場合、4本あわせた中央は 控えめ $360 / 上寄り $1,079 / 楽観 $2,158 です。</p>
+
+  <div class="note note--seal">
+    <p><strong>この予測を読むときの注意</strong></p>
+    <ul class="plain">
+      <li><strong>「%」は確率ではありません。</strong>比較対象の9本と同じ分布になると仮定したときの、計算上の割合です。9本しかないので粗い数字です。</li>
+      <li><strong>比較対象は、先に良い空きを取った側です。</strong>いま残っている空きは、それより小さい可能性が高いです。有料の新規すべて(193本)の中央値は 208回で、この場合の1本あたりは年 $29 で 控えめ $17 / 上寄り $51 になります。</li>
+      <li><strong>推奨に載らなければ、この予測は成り立ちません。</strong>推奨には JetBrains の審査があります。</li>
+      <li>入金は、残高が $200 を超えた月の翌月末まで、または毎年12月31日時点の残高です <span class="pill">一次確認</span>。控えめの仮定では、最初の入金は年末の1回になります。</li>
+      <li>2年目以降の更新、月額、法人向けの価格は入れていません。この案に外部の費用はありませんが、Claude の利用料は別にかかっています。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="col">
+    <p class="eyebrow">8 ・ 提案</p>
+    <h2>進め方と、打ち切りの基準</h2>
+    <p>撤退の基準を決めるのはあなたです(<code>company/CHARTER.md</code>)。以下は提案です。</p>
+  </div>
+  <ol class="timeline">
+    <li><b>作る</b><span>Ada → xBase → Gnuplot の順に、1本ずつ下書きとして作ります。公開は、あなたが承認の PR をマージしたときだけ起きます。</span></li>
+    <li><b>測る</b><span>公開した版は、販売レポートの実数(ダウンロード、試用、購入)で仮定を置き換えます。</span></li>
+    <li><b>公開から60日</b><span>そのプラグインのダウンロードが 100回に届かなければ、追加の開発を止めます(公開31〜90日の有料プラグインの上位25% が 107回)。</span></li>
+    <li><b>1本目の公開から120日</b><span>3本あわせた購入が0件なら、D案の撤退をあなたに提案します。</span></li>
+  </ol>
+</section>
+
+<section id="duty">
+  <div class="col">
+    <p class="eyebrow">9 ・ 役割と義務</p>
+    <h2>あなたがやることと、負う義務</h2>
+  </div>
+  <ol class="steps">
+    <li><span class="who who--you">あなた</span><div class="body"><b>売り手の情報が購入者に表示される</b><p>営利で売る個人は「事業者」として登録し、氏名・メールアドレス・住所・電話番号が購入者に表示されます <span class="pill">一次確認</span>。公開 API の応答にも住所と電話番号の項目があります。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>アカウント、受け取り方法、公開、価格、利用者への返信</b><p>外に向けた行為は、すべてあなたの行為です。AI社員は実行しません。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>利用許諾(EULA)の確認</b><p>自前の文面が必要です <span class="pill">一次確認</span>。下書きは AI社員が作れますが、法律文書なので、文面はあなたが確認します。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>実行環境の許可リスト</b><p>ビルドには JetBrains の配布元への通信が要ります。この実行環境の許可リストにはまだ入っていません(未検証)。追加の提案は AI社員が出し、あなたが承認します。</p></div></li>
+    <li><span class="who who--ai">AI社員</span><div class="body"><b>実装、テスト、掲載文と利用許諾の下書き、不具合対応の下書き、数字の集計</b><p>新規も更新も人の審査があります(通常3〜4営業日)<span class="pill">一次確認</span>。商品名に他社の商標、「Plugin」「IntelliJ」「JetBrains」は使えません <span class="pill">一次確認</span>。</p></div></li>
+  </ol>
+</section>
+
+<footer class="col small muted">
+  <p>数字の出どころ: <code>company/research/jetbrains-scan-2026-12-20.json</code>(売り場の集計)、<code>jetbrains-gaps-2026-12-20.json</code>(未対応の形式)、<code>jetbrains-forecast-assumptions.json</code> と <code>jetbrains-forecast-2026-12-20.json</code>(予測の入力と結果)。取得と計算は <code>ops/jetbrains-scan.mjs</code>、<code>ops/jetbrains-gaps.mjs</code>、<code>ops/jetbrains-analyze.mjs</code>。文章版は <code>company/research/jetbrains-portfolio.md</code>。</p>
+  <p>この調査の限界: 販売数、有料に変わる割合、試用の開始数は公開されていません。予測の幅のほとんどは、この仮定から来ています。候補の言語の利用者が JetBrains の IDE をどのくらい使っているかは未取得です。取得は2026年12月20日の1回で、新規登録が急増している時期なので、数週間で状況が変わります。リポジトリには、売り手の名前・住所・連絡先を保存していません。</p>
+  <p>この資料は AI(Claude)が作成しました。金額の予測は収入を約束するものではありません。</p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1800 @@
+{
+ "source": "JetBrains Marketplace の公開 API(拡張子に対応するプラグインの照会)、GitHub Linguist の言語一覧、GitHub の検索 API(言語別のリポジトリ数)",
+ "fetched_at": "2026-12-20T06:48:33.489Z",
+ "languages": 851,
+ "patterns_queried": 1367,
+ "failed_queries": 0,
+ "by_status": {
+  "free_current": 285,
+  "none": 348,
+  "paid_only": 17,
+  "bundled": 67,
+  "free_stale": 134
+ },
+ "repos_counted": 536,
+ "none_top": [
+  {
+   "lang": "Vim script",
+   "type": "programming",
+   "patterns": [
+    "*.vim",
+    "*.vba",
+    "*.vimrc",
+    "*.vmb"
+   ],
+   "github_repos": 164094,
+   "plugins": []
+  },
+  {
+   "lang": "Visual Basic .NET",
+   "type": "programming",
+   "patterns": [
+    "*.vb",
+    "*.vbhtml"
+   ],
+   "github_repos": 114675,
+   "plugins": []
+  },
+  {
+   "lang": "Processing",
+   "type": "programming",
+   "patterns": [
+    "*.pde"
+   ],
+   "github_repos": 103584,
+   "plugins": []
+  },
+  {
+   "lang": "Emacs Lisp",
+   "type": "programming",
+   "patterns": [
+    "*.el",
+    "*.eld",
+    "*.emacs",
+    "*.emacs.desktop"
+   ],
+   "github_repos": 78216,
+   "plugins": []
+  },
+  {
+   "lang": "XSLT",
+   "type": "programming",
+   "patterns": [
+    "*.xslt",
+    "*.xsl"
+   ],
+   "github_repos": 33503,
+   "plugins": []
+  },
+  {
+   "lang": "Stata",
+   "type": "programming",
+   "patterns": [
+    "*.do",
+    "*.ado",
+    "*.doh",
+    "*.ihlp"
+   ],
+   "github_repos": 19962,
+   "plugins": []
+  },
+  {
+   "lang": "Papyrus",
+   "type": "programming",
+   "patterns": [
+    "*.psc"
+   ],
+   "github_repos": 14269,
+   "plugins": []
+  },
+  {
+   "lang": "SAS",
+   "type": "programming",
+   "patterns": [
+    "*.sas"
+   ],
+   "github_repos": 14258,
+   "plugins": []
+  },
+  {
+   "lang": "Portugol",
+   "type": "programming",
+   "patterns": [
+    "*.por"
+   ],
+   "github_repos": 12920,
+   "plugins": []
+  },
+  {
+   "lang": "DIGITAL Command Language",
+   "type": "programming",
+   "patterns": [
+    "*.com"
+   ],
+   "github_repos": 12029,
+   "plugins": []
+  },
+  {
+   "lang": "PostScript",
+   "type": "markup",
+   "patterns": [
+    "*.ps",
+    "*.eps",
+    "*.epsi",
+    "*.pfa"
+   ],
+   "github_repos": 11660,
+   "plugins": []
+  },
+  {
+   "lang": "Ada",
+   "type": "programming",
+   "patterns": [
+    "*.adb",
+    "*.ada",
+    "*.ads"
+   ],
+   "github_repos": 10792,
+   "plugins": []
+  },
+  {
+   "lang": "Clarity",
+   "type": "programming",
+   "patterns": [
+    "*.clar"
+   ],
+   "github_repos": 9738,
+   "plugins": []
+  },
+  {
+   "lang": "Max",
+   "type": "programming",
+   "patterns": [
+    "*.maxpat",
+    "*.maxhelp",
+    "*.maxproj",
+    "*.mxt"
+   ],
+   "github_repos": 9725,
+   "plugins": []
+  },
+  {
+   "lang": "Wollok",
+   "type": "programming",
+   "patterns": [
+    "*.wlk"
+   ],
+   "github_repos": 9540,
+   "plugins": []
+  },
+  {
+   "lang": "LabVIEW",
+   "type": "programming",
+   "patterns": [
+    "*.lvproj",
+    "*.lvclass",
+    "*.lvlib"
+   ],
+   "github_repos": 8674,
+   "plugins": []
+  },
+  {
+   "lang": "Eagle",
+   "type": "data",
+   "patterns": [
+    "*.sch",
+    "*.brd"
+   ],
+   "github_repos": 8452,
+   "plugins": []
+  },
+  {
+   "lang": "Scilab",
+   "type": "programming",
+   "patterns": [
+    "*.sci",
+    "*.sce",
+    "*.tst"
+   ],
+   "github_repos": 7977,
+   "plugins": []
+  },
+  {
+   "lang": "SQF",
+   "type": "programming",
+   "patterns": [
+    "*.sqf",
+    "*.hqf"
+   ],
+   "github_repos": 7340,
+   "plugins": []
+  },
+  {
+   "lang": "NetLogo",
+   "type": "programming",
+   "patterns": [
+    "*.nlogo"
+   ],
+   "github_repos": 6017,
+   "plugins": []
+  },
+  {
+   "lang": "Lex",
+   "type": "programming",
+   "patterns": [
+    "*.l",
+    "*.lex",
+    "Lexer.x",
+    "lexer.x"
+   ],
+   "github_repos": 5827,
+   "plugins": []
+  },
+  {
+   "lang": "AutoIt",
+   "type": "programming",
+   "patterns": [
+    "*.au3"
+   ],
+   "github_repos": 5775,
+   "plugins": []
+  },
+  {
+   "lang": "Io",
+   "type": "programming",
+   "patterns": [
+    "*.io"
+   ],
+   "github_repos": 5192,
+   "plugins": []
+  },
+  {
+   "lang": "Raku",
+   "type": "programming",
+   "patterns": [
+    "*.6pl",
+    "*.6pm",
+    "*.nqp",
+    "*.p6"
+   ],
+   "github_repos": 4778,
+   "plugins": []
+  },
+  {
+   "lang": "xBase",
+   "type": "programming",
+   "patterns": [
+    "*.prg",
+    "*.ch",
+    "*.prw"
+   ],
+   "github_repos": 4695,
+   "plugins": []
+  },
+  {
+   "lang": "LilyPond",
+   "type": "programming",
+   "patterns": [
+    "*.ly",
+    "*.ily"
+   ],
+   "github_repos": 3372,
+   "plugins": []
+  },
+  {
+   "lang": "DM",
+   "type": "programming",
+   "patterns": [
+    "*.dm"
+   ],
+   "github_repos": 3371,
+   "plugins": []
+  },
+  {
+   "lang": "ImageJ Macro",
+   "type": "programming",
+   "patterns": [
+    "*.ijm"
+   ],
+   "github_repos": 2829,
+   "plugins": []
+  },
+  {
+   "lang": "BASIC",
+   "type": "programming",
+   "patterns": [
+    "*.bas"
+   ],
+   "github_repos": 2478,
+   "plugins": []
+  },
+  {
+   "lang": "LiveScript",
+   "type": "programming",
+   "patterns": [
+    "*.ls",
+    "*._ls",
+    "Slakefile"
+   ],
+   "github_repos": 2255,
+   "plugins": []
+  },
+  {
+   "lang": "UnrealScript",
+   "type": "programming",
+   "patterns": [
+    "*.uc"
+   ],
+   "github_repos": 2200,
+   "plugins": []
+  },
+  {
+   "lang": "ABAP CDS",
+   "type": "programming",
+   "patterns": [
+    "*.asddls"
+   ],
+   "github_repos": 2170,
+   "plugins": []
+  },
+  {
+   "lang": "Web Ontology Language",
+   "type": "data",
+   "patterns": [
+    "*.owl"
+   ],
+   "github_repos": 1761,
+   "plugins": []
+  },
+  {
+   "lang": "BibTeX Style",
+   "type": "programming",
+   "patterns": [
+    "*.bst"
+   ],
+   "github_repos": 1746,
+   "plugins": []
+  },
+  {
+   "lang": "PDDL",
+   "type": "programming",
+   "patterns": [
+    "*.pddl"
+   ],
+   "github_repos": 1710,
+   "plugins": []
+  },
+  {
+   "lang": "Zeek",
+   "type": "programming",
+   "patterns": [
+    "*.zeek",
+    "*.bro"
+   ],
+   "github_repos": 1623,
+   "plugins": []
+  },
+  {
+   "lang": "Isabelle",
+   "type": "programming",
+   "patterns": [
+    "*.thy"
+   ],
+   "github_repos": 1570,
+   "plugins": []
+  },
+  {
+   "lang": "Pure Data",
+   "type": "data",
+   "patterns": [
+    "*.pd"
+   ],
+   "github_repos": 1502,
+   "plugins": []
+  },
+  {
+   "lang": "GAMS",
+   "type": "programming",
+   "patterns": [
+    "*.gms"
+   ],
+   "github_repos": 1471,
+   "plugins": []
+  },
+  {
+   "lang": "FreeBASIC",
+   "type": "programming",
+   "patterns": [
+    "*.bi",
+    "*.bas"
+   ],
+   "github_repos": 1434,
+   "plugins": []
+  },
+  {
+   "lang": "SMT",
+   "type": "programming",
+   "patterns": [
+    "*.smt2",
+    "*.smt",
+    "*.z3"
+   ],
+   "github_repos": 1401,
+   "plugins": []
+  },
+  {
+   "lang": "Eiffel",
+   "type": "programming",
+   "patterns": [
+    "*.e"
+   ],
+   "github_repos": 1173,
+   "plugins": []
+  },
+  {
+   "lang": "Bru",
+   "type": "markup",
+   "patterns": [
+    "*.bru"
+   ],
+   "github_repos": 1141,
+   "plugins": []
+  },
+  {
+   "lang": "4D",
+   "type": "programming",
+   "patterns": [
+    "*.4dm"
+   ],
+   "github_repos": 1093,
+   "plugins": []
+  },
+  {
+   "lang": "ArkTS",
+   "type": "programming",
+   "patterns": [
+    "*.ets"
+   ],
+   "github_repos": 964,
+   "plugins": []
+  },
+  {
+   "lang": "QuickBASIC",
+   "type": "programming",
+   "patterns": [
+    "*.bas",
+    "*.bi"
+   ],
+   "github_repos": 938,
+   "plugins": []
+  },
+  {
+   "lang": "RPGLE",
+   "type": "programming",
+   "patterns": [
+    "*.rpgle",
+    "*.sqlrpgle"
+   ],
+   "github_repos": 927,
+   "plugins": []
+  },
+  {
+   "lang": "GDB",
+   "type": "programming",
+   "patterns": [
+    "*.gdb",
+    "*.gdbinit"
+   ],
+   "github_repos": 924,
+   "plugins": []
+  },
+  {
+   "lang": "Xojo",
+   "type": "programming",
+   "patterns": [
+    "*.xojo_code",
+    "*.xojo_menu",
+    "*.xojo_report",
+    "*.xojo_script"
+   ],
+   "github_repos": 923,
+   "plugins": []
+  },
+  {
+   "lang": "MoonScript",
+   "type": "programming",
+   "patterns": [
+    "*.moon"
+   ],
+   "github_repos": 891,
+   "plugins": []
+  },
+  {
+   "lang": "NCL",
+   "type": "programming",
+   "patterns": [
+    "*.ncl"
+   ],
+   "github_repos": 891,
+   "plugins": []
+  },
+  {
+   "lang": "ChucK",
+   "type": "programming",
+   "patterns": [
+    "*.ck"
+   ],
+   "github_repos": 841,
+   "plugins": []
+  },
+  {
+   "lang": "Dafny",
+   "type": "programming",
+   "patterns": [
+    "*.dfy"
+   ],
+   "github_repos": 833,
+   "plugins": []
+  },
+  {
+   "lang": "GAML",
+   "type": "programming",
+   "patterns": [
+    "*.gaml"
+   ],
+   "github_repos": 802,
+   "plugins": []
+  },
+  {
+   "lang": "Jai",
+   "type": "programming",
+   "patterns": [
+    "*.jai"
+   ],
+   "github_repos": 781,
+   "plugins": []
+  },
+  {
+   "lang": "Slash",
+   "type": "programming",
+   "patterns": [
+    "*.sl"
+   ],
+   "github_repos": 758,
+   "plugins": []
+  },
+  {
+   "lang": "HolyC",
+   "type": "programming",
+   "patterns": [
+    "*.hc"
+   ],
+   "github_repos": 753,
+   "plugins": []
+  },
+  {
+   "lang": "Pkl",
+   "type": "programming",
+   "patterns": [
+    "*.pkl"
+   ],
+   "github_repos": 691,
+   "plugins": []
+  },
+  {
+   "lang": "Janet",
+   "type": "programming",
+   "patterns": [
+    "*.janet"
+   ],
+   "github_repos": 684,
+   "plugins": []
+  },
+  {
+   "lang": "Macaulay2",
+   "type": "programming",
+   "patterns": [
+    "*.m2"
+   ],
+   "github_repos": 646,
+   "plugins": []
+  }
+ ],
+ "paid_only": [
+  {
+   "lang": "Nunjucks",
+   "type": "markup",
+   "patterns": [
+    "*.njk"
+   ],
+   "github_repos": 16485,
+   "plugins": [
+    {
+     "name": "Nunjucks Hero",
+     "model": "PAID",
+     "updated": "2026-10-04",
+     "downloads": 2891,
+     "created": "2025-12-30"
+    },
+    {
+     "name": "Nunjucks",
+     "model": "PAID",
+     "updated": "2026-12-14",
+     "downloads": 1026,
+     "created": "2026-05-06"
+    }
+   ]
+  },
+  {
+   "lang": "ABAP",
+   "type": "programming",
+   "patterns": [
+    "*.abap"
+   ],
+   "github_repos": 15353,
+   "plugins": [
+    {
+     "name": "Flexible ABAP",
+     "model": "PAID",
+     "updated": "2026-12-16",
+     "downloads": 1851,
+     "created": "2026-03-04"
+    }
+   ]
+  },
+  {
+   "lang": "LookML",
+   "type": "programming",
+   "patterns": [
+    "*.lkml",
+    "*.lookml"
+   ],
+   "github_repos": 7718,
+   "plugins": [
+    {
+     "name": "LookML Support",
+     "model": "FREEMIUM",
+     "updated": "2026-08-11",
+     "downloads": 3071,
+     "created": "2025-11-10"
+    }
+   ]
+  },
+  {
+   "lang": "KiCad Layout",
+   "type": "data",
+   "patterns": [
+    "*.kicad_pcb",
+    "*.kicad_mod",
+    "*.kicad_wks",
+    "fp-lib-table"
+   ],
+   "github_repos": 4218,
+   "plugins": [
+    {
+     "name": "Flexible For Schematics",
+     "model": "PAID",
+     "updated": "2026-11-04",
+     "downloads": 404,
+     "created": "2026-09-09"
+    }
+   ]
+  },
+  {
+   "lang": "Procfile",
+   "type": "programming",
+   "patterns": [
+    "Procfile"
+   ],
+   "github_repos": 4125,
+   "plugins": [
+    {
+     "name": "Procfile",
+     "model": "PAID",
+     "updated": "2026-10-03",
+     "downloads": 1853,
+     "created": "2026-06-21"
+    }
+   ]
+  },
+  {
+   "lang": "kvlang",
+   "type": "markup",
+   "patterns": [
+    "*.kv"
+   ],
+   "github_repos": 4088,
+   "plugins": [
+    {
+     "name": "KV Language",
+     "model": "PAID",
+     "updated": "2026-12-07",
+     "downloads": 410,
+     "created": "2026-10-14"
+    },
+    {
+     "name": "Kvasar: KV Language Tools",
+     "model": "FREEMIUM",
+     "updated": "2026-11-25",
+     "downloads": 454,
+     "created": "2026-10-24"
+    }
+   ]
+  },
+  {
+   "lang": "YARA",
+   "type": "programming",
+   "patterns": [
+    "*.yar",
+    "*.yara"
+   ],
+   "github_repos": 3039,
+   "plugins": [
+    {
+     "name": "Yara Hero",
+     "model": "PAID",
+     "updated": "2026-01-11",
+     "downloads": 452,
+     "created": "2026-01-11"
+    }
+   ]
+  },
+  {
+   "lang": "API Blueprint",
+   "type": "markup",
+   "patterns": [
+    "*.apib"
+   ],
+   "github_repos": 2890,
+   "plugins": [
+    {
+     "name": "API Blueprint (Lifetime)",
+     "model": "PAID",
+     "updated": "2026-09-06",
+     "downloads": 1233,
+     "created": "2025-08-14"
+    }
+   ]
+  },
+  {
+   "lang": "Bluespec",
+   "type": "programming",
+   "patterns": [
+    "*.bsv"
+   ],
+   "github_repos": 725,
+   "plugins": [
+    {
+     "name": "Flexible Haskell",
+     "model": "PAID",
+     "updated": "2026-12-03",
+     "downloads": 3200,
+     "created": "2026-03-11"
+    }
+   ]
+  },
+  {
+   "lang": "Velocity Template Language",
+   "type": "markup",
+   "patterns": [
+    "*.vtl"
+   ],
+   "github_repos": 404,
+   "plugins": [
+    {
+     "name": "VTL Templates",
+     "model": "PAID",
+     "updated": "2026-12-07",
+     "downloads": 206,
+     "created": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "lang": "NetLinx",
+   "type": "programming",
+   "patterns": [
+    "*.axs",
+    "*.axi"
+   ],
+   "github_repos": 165,
+   "plugins": [
+    {
+     "name": "NetLinx Tools",
+     "model": "PAID",
+     "updated": "2025-08-25",
+     "downloads": 234,
+     "created": "2025-08-22"
+    }
+   ]
+  },
+  {
+   "lang": "KiCad Schematic",
+   "type": "data",
+   "patterns": [
+    "*.kicad_sch",
+    "*.kicad_sym",
+    "*.sch"
+   ],
+   "github_repos": 37,
+   "plugins": [
+    {
+     "name": "Flexible For Schematics",
+     "model": "PAID",
+     "updated": "2026-11-04",
+     "downloads": 404,
+     "created": "2026-09-09"
+    }
+   ]
+  },
+  {
+   "lang": "CIL",
+   "type": "data",
+   "patterns": [
+    "*.cil"
+   ],
+   "github_repos": 12,
+   "plugins": [
+    {
+     "name": "Security Policies",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 181,
+     "created": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "lang": "Windows Registry Entries",
+   "type": "data",
+   "patterns": [
+    "*.reg"
+   ],
+   "github_repos": 9,
+   "plugins": [
+    {
+     "name": "Registry Files",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 115,
+     "created": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "lang": "Kusto",
+   "type": "data",
+   "patterns": [
+    "*.csl",
+    "*.kql"
+   ],
+   "github_repos": 8,
+   "plugins": [
+    {
+     "name": "Kusto Hero",
+     "model": "PAID",
+     "updated": "2026-06-07",
+     "downloads": 290,
+     "created": "2026-06-07"
+    },
+    {
+     "name": "Elasticsearch",
+     "model": "PAID",
+     "updated": "2026-11-06",
+     "downloads": 157858,
+     "created": "2020-06-16"
+    }
+   ]
+  },
+  {
+   "lang": "ASN.1",
+   "type": "data",
+   "patterns": [
+    "*.asn",
+    "*.asn1"
+   ],
+   "github_repos": 5,
+   "plugins": [
+    {
+     "name": "ASN.1 Modules",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 96,
+     "created": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "lang": "SELinux Policy",
+   "type": "data",
+   "patterns": [
+    "*.te",
+    "file_contexts",
+    "genfs_contexts"
+   ],
+   "github_repos": 2,
+   "plugins": [
+    {
+     "name": "Security Policies",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 181,
+     "created": "2026-10-26"
+    }
+   ]
+  }
+ ],
+ "free_stale_top": [
+  {
+   "lang": "C#",
+   "type": "programming",
+   "patterns": [
+    "*.cs",
+    "*.cake",
+    "*.cs.pp",
+    "*.csx"
+   ],
+   "github_repos": 8013510,
+   "plugins": [
+    {
+     "name": "Cake for Rider",
+     "model": "FREE",
+     "updated": "2024-05-08",
+     "downloads": 12506
+    }
+   ]
+  },
+  {
+   "lang": "GDScript",
+   "type": "programming",
+   "patterns": [
+    "*.gd"
+   ],
+   "github_repos": 273692,
+   "plugins": [
+    {
+     "name": "GDScript",
+     "model": "FREE",
+     "updated": "2023-07-25",
+     "downloads": 111974
+    },
+    {
+     "name": "GdScript",
+     "model": "FREE",
+     "updated": "2025-01-01",
+     "downloads": 96239
+    }
+   ]
+  },
+  {
+   "lang": "Svelte",
+   "type": "markup",
+   "patterns": [
+    "*.svelte"
+   ],
+   "github_repos": 173529,
+   "plugins": [
+    {
+     "name": "Svelte",
+     "model": "FREE",
+     "updated": "2017-09-24",
+     "downloads": 20540
+    },
+    {
+     "name": "Svelte Hero",
+     "model": "PAID",
+     "updated": "2026-10-04",
+     "downloads": 2729,
+     "created": "2026-05-02"
+    }
+   ]
+  },
+  {
+   "lang": "Julia",
+   "type": "programming",
+   "patterns": [
+    "*.jl"
+   ],
+   "github_repos": 97594,
+   "plugins": [
+    {
+     "name": "Julia",
+     "model": "FREE",
+     "updated": "2021-02-23",
+     "downloads": 78214
+    },
+    {
+     "name": "Flexible Julia",
+     "model": "PAID",
+     "updated": "2026-12-17",
+     "downloads": 10390,
+     "created": "2025-12-17"
+    }
+   ]
+  },
+  {
+   "lang": "OCaml",
+   "type": "programming",
+   "patterns": [
+    "*.ml",
+    "*.eliom",
+    "*.eliomi",
+    "*.ml4"
+   ],
+   "github_repos": 44695,
+   "plugins": [
+    {
+     "name": "ReasonML",
+     "model": "FREE",
+     "updated": "2025-09-01",
+     "downloads": 113913
+    },
+    {
+     "name": "F# Support",
+     "model": "FREE",
+     "updated": "2020-12-15",
+     "downloads": 21820
+    },
+    {
+     "name": "OCaml",
+     "model": "FREE",
+     "updated": "2023-11-24",
+     "downloads": 5363
+    }
+   ]
+  },
+  {
+   "lang": "Common Lisp",
+   "type": "programming",
+   "patterns": [
+    "*.lisp",
+    "*.asd",
+    "*.cl",
+    "*.l"
+   ],
+   "github_repos": 33796,
+   "plugins": [
+    {
+     "name": "Slt",
+     "model": "FREE",
+     "updated": "2025-06-25",
+     "downloads": 6688
+    },
+    {
+     "name": "Expert.ai Studio Core",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "GPU Dev Accelerator Ultimate",
+     "model": "PAID",
+     "updated": "2026-11-11",
+     "downloads": 2482,
+     "created": "2025-11-16"
+    }
+   ]
+  },
+  {
+   "lang": "mcfunction",
+   "type": "programming",
+   "patterns": [
+    "*.mcfunction"
+   ],
+   "github_repos": 12446,
+   "plugins": [
+    {
+     "name": "Minecraft Command DevKit",
+     "model": "FREE",
+     "updated": "2025-04-03",
+     "downloads": 14224
+    },
+    {
+     "name": "Datapack Functions",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 768,
+     "created": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "lang": "G-code",
+   "type": "programming",
+   "patterns": [
+    "*.g",
+    "*.cnc",
+    "*.gco",
+    "*.gcode"
+   ],
+   "github_repos": 11281,
+   "plugins": [
+    {
+     "name": "Glagol DSL",
+     "model": "FREE",
+     "updated": "2018-01-21",
+     "downloads": 6012
+    },
+    {
+     "name": "NC Viewer",
+     "model": "FREE",
+     "updated": "2025-11-14",
+     "downloads": 1881
+    }
+   ]
+  },
+  {
+   "lang": "Crystal",
+   "type": "programming",
+   "patterns": [
+    "*.cr"
+   ],
+   "github_repos": 10976,
+   "plugins": [
+    {
+     "name": "Crystal language plugin",
+     "model": "FREE",
+     "updated": "2018-05-05",
+     "downloads": 1377
+    },
+    {
+     "name": "Crystal language support updated for v2018.2 onwards",
+     "model": "FREE",
+     "updated": "2018-10-16",
+     "downloads": 6467
+    },
+    {
+     "name": "Expert.ai Studio Core",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "Crystal",
+     "model": "FREE",
+     "updated": "2023-10-23",
+     "downloads": 7264
+    },
+    {
+     "name": "Crystal Language",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "LLVM",
+   "type": "programming",
+   "patterns": [
+    "*.ll"
+   ],
+   "github_repos": 10396,
+   "plugins": [
+    {
+     "name": "LLVM",
+     "model": "FREE",
+     "updated": "2016-12-03",
+     "downloads": 4965
+    },
+    {
+     "name": "Compiler IR Files",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 188,
+     "created": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "lang": "Logos",
+   "type": "programming",
+   "patterns": [
+    "*.xm",
+    "*.x",
+    "*.xi"
+   ],
+   "github_repos": 10097,
+   "plugins": [
+    {
+     "name": "Haskeletor",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "NSIS",
+   "type": "programming",
+   "patterns": [
+    "*.nsi",
+    "*.nsh"
+   ],
+   "github_repos": 6980,
+   "plugins": [
+    {
+     "name": "NSIS plugin",
+     "model": "FREE",
+     "updated": "2015-03-29",
+     "downloads": 26555
+    },
+    {
+     "name": "NSIS Language Support",
+     "model": "FREE",
+     "updated": "2015-08-01",
+     "downloads": 6321
+    },
+    {
+     "name": "Installer Scripts",
+     "model": "PAID",
+     "updated": "2026-11-24",
+     "downloads": 317,
+     "created": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "lang": "PureScript",
+   "type": "programming",
+   "patterns": [
+    "*.purs"
+   ],
+   "github_repos": 6841,
+   "plugins": [
+    {
+     "name": "Purescript Plugin",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "Purescript",
+     "model": "FREE",
+     "updated": "2025-06-18",
+     "downloads": 19130
+    }
+   ]
+  },
+  {
+   "lang": "RAML",
+   "type": "markup",
+   "patterns": [
+    "*.raml"
+   ],
+   "github_repos": 6495,
+   "plugins": [
+    {
+     "name": "RAML Plugin For IntelliJ",
+     "model": "FREE",
+     "updated": "2017-08-16",
+     "downloads": 81210
+    },
+    {
+     "name": "Mulesoft: DataWeave RAML RestSdk",
+     "model": "FREE",
+     "updated": "2025-03-18",
+     "downloads": 36276
+    }
+   ]
+  },
+  {
+   "lang": "Ballerina",
+   "type": "programming",
+   "patterns": [
+    "*.bal"
+   ],
+   "github_repos": 5627,
+   "plugins": [
+    {
+     "name": "Ballerina",
+     "model": "FREE",
+     "updated": "2020-08-30",
+     "downloads": 17009
+    }
+   ]
+  },
+  {
+   "lang": "Cairo",
+   "type": "programming",
+   "patterns": [
+    "*.cairo"
+   ],
+   "github_repos": 5376,
+   "plugins": [
+    {
+     "name": "Cairo Analyzer",
+     "model": "FREE",
+     "updated": "2024-06-07",
+     "downloads": 925
+    }
+   ]
+  },
+  {
+   "lang": "GAP",
+   "type": "programming",
+   "patterns": [
+    "*.g",
+    "*.gap",
+    "*.gd",
+    "*.gi"
+   ],
+   "github_repos": 5313,
+   "plugins": [
+    {
+     "name": "Glagol DSL",
+     "model": "FREE",
+     "updated": "2018-01-21",
+     "downloads": 6012
+    },
+    {
+     "name": "GDScript",
+     "model": "FREE",
+     "updated": "2023-07-25",
+     "downloads": 111974
+    },
+    {
+     "name": "GdScript",
+     "model": "FREE",
+     "updated": "2025-01-01",
+     "downloads": 96239
+    }
+   ]
+  },
+  {
+   "lang": "MoonBit",
+   "type": "programming",
+   "patterns": [
+    "*.mbt",
+    "moon.mod",
+    "moon.pkg"
+   ],
+   "github_repos": 4642,
+   "plugins": [
+    {
+     "name": "Moonbit Language",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "AppleScript",
+   "type": "programming",
+   "patterns": [
+    "*.applescript",
+    "*.scpt"
+   ],
+   "github_repos": 4569,
+   "plugins": [
+    {
+     "name": "AppleScript Support",
+     "model": "FREE",
+     "updated": "2021-10-05",
+     "downloads": 82630
+    },
+    {
+     "name": "AppleScript Toolkit",
+     "model": "PAID",
+     "updated": "2026-08-15",
+     "downloads": 334,
+     "created": "2026-06-06"
+    }
+   ]
+  },
+  {
+   "lang": "Motoko",
+   "type": "programming",
+   "patterns": [
+    "*.mo"
+   ],
+   "github_repos": 4361,
+   "plugins": [
+    {
+     "name": "Modelica",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "Modelica Hero",
+     "model": "PAID",
+     "updated": "2026-05-18",
+     "downloads": 309,
+     "created": "2026-05-18"
+    },
+    {
+     "name": "Flexible Sim",
+     "model": "FREEMIUM",
+     "updated": "2026-11-12",
+     "downloads": 691,
+     "created": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "lang": "Gnuplot",
+   "type": "programming",
+   "patterns": [
+    "*.gp",
+    "*.gnu",
+    "*.gnuplot",
+    "*.p"
+   ],
+   "github_repos": 3770,
+   "plugins": [
+    {
+     "name": "PARI/GP",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "Parser for IDEA",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "Parser 3 Support",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Agda",
+   "type": "programming",
+   "patterns": [
+    "*.agda"
+   ],
+   "github_repos": 3480,
+   "plugins": [
+    {
+     "name": "Dependently-Typed Lambda Calculus",
+     "model": "FREE",
+     "updated": "2021-10-20",
+     "downloads": 5917
+    }
+   ]
+  },
+  {
+   "lang": "MAXScript",
+   "type": "programming",
+   "patterns": [
+    "*.ms",
+    "*.mcr"
+   ],
+   "github_repos": 3033,
+   "plugins": [
+    {
+     "name": "NoSQL Navigator",
+     "model": "PAID",
+     "updated": "2026-09-08",
+     "downloads": 5633,
+     "created": "2023-05-19"
+    },
+    {
+     "name": "Magic API",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Squirrel",
+   "type": "programming",
+   "patterns": [
+    "*.nut"
+   ],
+   "github_repos": 2837,
+   "plugins": [
+    {
+     "name": "Squirrel",
+     "model": "FREE",
+     "updated": "2017-07-19",
+     "downloads": 3302
+    }
+   ]
+  },
+  {
+   "lang": "Brainfuck",
+   "type": "programming",
+   "patterns": [
+    "*.b",
+    "*.bf"
+   ],
+   "github_repos": 2738,
+   "plugins": [
+    {
+     "name": "Brainfuck Language",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "RouterOS Script",
+   "type": "programming",
+   "patterns": [
+    "*.rsc"
+   ],
+   "github_repos": 2545,
+   "plugins": [
+    {
+     "name": "RouterOS Script",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Idris",
+   "type": "programming",
+   "patterns": [
+    "*.idr",
+    "*.lidr"
+   ],
+   "github_repos": 2524,
+   "plugins": [
+    {
+     "name": "Idris 2 (JVM)",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "ZenScript",
+   "type": "programming",
+   "patterns": [
+    "*.zs"
+   ],
+   "github_repos": 2493,
+   "plugins": [
+    {
+     "name": "ZenScriptSupport",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Reason",
+   "type": "programming",
+   "patterns": [
+    "*.re",
+    "*.rei"
+   ],
+   "github_repos": 2105,
+   "plugins": [
+    {
+     "name": "ReasonML",
+     "model": "FREE",
+     "updated": "2025-09-01",
+     "downloads": 113913
+    }
+   ]
+  },
+  {
+   "lang": "Modelica",
+   "type": "programming",
+   "patterns": [
+    "*.mo"
+   ],
+   "github_repos": 1863,
+   "plugins": [
+    {
+     "name": "Modelica",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    },
+    {
+     "name": "Modelica Hero",
+     "model": "PAID",
+     "updated": "2026-05-18",
+     "downloads": 309,
+     "created": "2026-05-18"
+    },
+    {
+     "name": "Flexible Sim",
+     "model": "FREEMIUM",
+     "updated": "2026-11-12",
+     "downloads": 691,
+     "created": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "lang": "WDL",
+   "type": "programming",
+   "patterns": [
+    "*.wdl"
+   ],
+   "github_repos": 1816,
+   "plugins": [
+    {
+     "name": "Winstanley WDL",
+     "model": "FREE",
+     "updated": "2020-08-04",
+     "downloads": 6606
+    }
+   ]
+  },
+  {
+   "lang": "Sage",
+   "type": "programming",
+   "patterns": [
+    "*.sage",
+    "*.sagews"
+   ],
+   "github_repos": 1746,
+   "plugins": [
+    {
+     "name": "SageMath",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "PigLatin",
+   "type": "programming",
+   "patterns": [
+    "*.pig"
+   ],
+   "github_repos": 1683,
+   "plugins": [
+    {
+     "name": "Pig",
+     "model": "FREE",
+     "updated": "2015-03-21",
+     "downloads": 59204
+    }
+   ]
+  },
+  {
+   "lang": "Mojo",
+   "type": "programming",
+   "patterns": [
+    "*.mojo"
+   ],
+   "github_repos": 1624,
+   "plugins": [
+    {
+     "name": "Mojo",
+     "model": "FREE",
+     "updated": "2025-03-08",
+     "downloads": 31600
+    },
+    {
+     "name": "Mojo Pro",
+     "model": "PAID",
+     "updated": "2026-12-01",
+     "downloads": 3371,
+     "created": "2026-05-28"
+    }
+   ]
+  },
+  {
+   "lang": "GSC",
+   "type": "programming",
+   "patterns": [
+    "*.gsc",
+    "*.csc",
+    "*.gsh"
+   ],
+   "github_repos": 1585,
+   "plugins": [
+    {
+     "name": "CovScript",
+     "model": "FREE",
+     "updated": "2019-04-19",
+     "downloads": 4513
+    },
+    {
+     "name": "GLSL",
+     "model": "FREE",
+     "updated": "2025-05-17",
+     "downloads": 163536
+    }
+   ]
+  },
+  {
+   "lang": "Xtend",
+   "type": "programming",
+   "patterns": [
+    "*.xtend"
+   ],
+   "github_repos": 1494,
+   "plugins": [
+    {
+     "name": "Xtend Support",
+     "model": "FREE",
+     "updated": "2016-05-25",
+     "downloads": 9679
+    },
+    {
+     "name": "Xtend Support (Fork)",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Stan",
+   "type": "programming",
+   "patterns": [
+    "*.stan"
+   ],
+   "github_repos": 1487,
+   "plugins": [
+    {
+     "name": "Stan Language Support",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Cadence",
+   "type": "programming",
+   "patterns": [
+    "*.cdc"
+   ],
+   "github_repos": 1418,
+   "plugins": [
+    {
+     "name": "Cadence",
+     "model": "FREE",
+     "updated": "2021-12-07",
+     "downloads": 1841
+    }
+   ]
+  },
+  {
+   "lang": "Alloy",
+   "type": "programming",
+   "patterns": [
+    "*.als"
+   ],
+   "github_repos": 1398,
+   "plugins": [
+    {
+     "name": "Alloy Analyzer",
+     "model": "FREE",
+     "updated": null,
+     "downloads": null
+    }
+   ]
+  },
+  {
+   "lang": "Objective-J",
+   "type": "programming",
+   "patterns": [
+    "*.j",
+    "*.sj"
+   ],
+   "github_repos": 1391,
+   "plugins": [
+    {
+     "name": "Objective-J",
+     "model": "FREE",
+     "updated": "2021-08-22",
+     "downloads": 5388
+    }
+   ]
+  }
+ ]
+}
