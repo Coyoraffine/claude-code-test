@@ -2,19 +2,22 @@ name: Company gate
 
 # AI社員が出した PR(claude/ で始まるブランチ)を検査し、
 #   - 社内記録や下書きだけの変更で、検査をすべて通ったもの → 自動マージ
-#   - それ以外(保護パス、公開ゲート、検査の失敗)→ needs-human ラベルを付けて所有者の承認待ち
+#   - それ以外(保護パス、公開ゲート、規則で検査できないファイル、検査の失敗)→ needs-human ラベルを付けて所有者の承認待ち
 # にする。判定に使うスクリプトと方針は必ず main のもの(trusted/)を使い、
 # PR 側のコードには書き込み権限のあるトークンを渡さない。
+# AI社員は着手してすぐ「作業中」の PR を出す(途中で止まっても試行が記録に残るように)。題名から「作業中」が外れたら検査する。
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
     branches: [main]
 
 permissions: {}
 
+# 新しい push や題名の変更があれば、古い検査を取り消して検査し直す。本文だけの編集では検査しないので、
+# 動いている検査を取り消さないように、別の組にする(同じ組だと、検査が取り消されたまま始まらない)。
 concurrency:
-  group: company-gate-${{ github.event.pull_request.number }}
+  group: company-gate-${{ github.event.pull_request.number }}${{ github.event.action == 'edited' && !github.event.changes.title.from && format('-ignored-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -22,7 +25,10 @@ jobs:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'claude/') &&
-      !github.event.pull_request.draft
+      github.event.pull_request.state == 'open' &&
+      !github.event.pull_request.draft &&
+      !contains(github.event.pull_request.title, '] 作業中') &&
+      (github.event.action != 'edited' || github.event.changes.title.from)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -49,10 +55,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh api "repos/${{ github.repository }}/pulls/$PR/files?per_page=100" > files.json
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/$PR/files?per_page=100" > files.json
+          node trusted/ops/list-prs.mjs --out prs.json --repo "${{ github.repository }}"
       - name: Classify (auto or human)
         id: classify
-        run: node trusted/ops/cli.mjs classify --files files.json --base trusted --head pr --policy-root trusted
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: node trusted/ops/cli.mjs classify --files files.json --base trusted --head pr --policy-root trusted --prs prs.json --pr "$PR"
       - name: Validate state
         run: node trusted/ops/cli.mjs validate --root pr --policy-root trusted
       - name: Guard (claims, disclosures, secrets)
@@ -62,7 +72,10 @@ jobs:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'claude/') &&
-      !github.event.pull_request.draft
+      github.event.pull_request.state == 'open' &&
+      !github.event.pull_request.draft &&
+      !contains(github.event.pull_request.title, '] 作業中') &&
+      (github.event.action != 'edited' || github.event.changes.title.from)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -74,7 +87,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test
+      - run: bash ops/test.sh
 
   merge:
     needs: [gate, test]
@@ -90,10 +103,14 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      # 検査が始まったあとで所有者が止めることもあるので、マージの直前に、いまの main をもう一度見る(読めないときも進まない)
+      - name: Stop if company/HALT exists now
+        run: test "$(gh api "repos/$REPO/contents/company?ref=main" --jq 'any(.[]; .name == "HALT") | not')" = true
       - name: Squash-merge the exact commit that was checked
         run: gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$SHA"
-      # GITHUB_TOKEN によるマージは push イベントを起こさないので、明示的に呼ぶ
+      # GITHUB_TOKEN によるマージは push イベントを起こさないので、明示的に呼ぶ。失敗しても、毎日の定期実行が追いつく
       - name: Refresh dashboard and metrics
+        continue-on-error: true
         run: gh workflow run company-refresh.yml --repo "$REPO" --ref main
 
   needs-human:
@@ -118,9 +135,22 @@ jobs:
       - name: Label and explain
         run: |
           gh label create needs-human --repo "$REPO" --color D93F0B --description "所有者の承認が必要" --force
+          gh label create retry --repo "$REPO" --color FBCA04 --description "付けてからクローズすると、却下ではなくやり直し" --force
           gh pr edit "$PR" --repo "$REPO" --add-label needs-human
           {
-            echo '所有者の確認が必要な PR です。承認ならマージ、却下ならクローズしてください。'
+            if [ "$GATE" != success ] && [ -z "$TIER" ]; then
+              echo '**検査が途中で止まり、判定できていません。** GitHub の一時的な不調かもしれないので、まず Actions の「Re-run failed jobs」で再試行してください。それでも同じなら、マージせずにクローズしてください。'
+            elif [ "$GATE" != success ] || [ "$TEST" != success ]; then
+              echo '**検査に落ちています。** マージせずに、クローズしてください。'
+            elif [ "$TIER" = auto ]; then
+              echo '検査はすべて通りましたが、自動マージができませんでした(停止中、ほかの変更との競合、GitHub の一時的な不調など)。この画面でマージするか、Actions の「Re-run failed jobs」で再試行してください。'
+            else
+              echo '所有者の確認が必要な PR です。中身を見て、よければマージ、だめならクローズしてください。'
+            fi
+            echo
+            echo '- マージ = 承認。公開の申請なら、マージした時点で公開が決まります。'
+            echo '- クローズ = 却下。課題は終わりになり、AI社員は出し直しません。'
+            echo '- やり直させるとき = 先に `retry` ラベルを付けてからクローズ。課題は残り、次の実行が最初からやり直します。'
             echo
             echo "- 承認区分: ${TIER:-判定前に失敗}"
             echo "- 検査(状態・表現・秘密情報): $GATE / テスト: $TEST / 自動マージ: $MERGE"
@@ -128,7 +158,5 @@ jobs:
             echo '```json'
             echo "${REASONS:-[]}"
             echo '```'
-            echo
-            echo '検査や自動マージが failure の場合は、マージせずクローズするか、Actions のログで内容を確認してください。'
           } > comment.md
           gh pr comment "$PR" --repo "$REPO" --body-file comment.md

@@ -2,7 +2,7 @@
   "id": "T-0002",
   "title": "domain-check を実装する(RDAP によるドメインの空き・期限確認)",
   "role": "builder",
-  "status": "todo",
+  "status": "blocked",
   "priority": 2,
   "attempts": 0,
   "acceptance": [
@@ -14,9 +14,11 @@
     "products/domain-check/README.md(ストア掲載用の英語の説明)に、できること・できないこと・料金・AI を使って制作したことが書かれ、node ops/cli.mjs guard が通る",
     "使った外部の部品とライセンスが products/domain-check/THIRD_PARTY.md に記録されている"
   ],
-  "depends_on": ["T-0001"],
+  "depends_on": [
+    "T-0001"
+  ],
   "product": "domain-check",
-  "notes": "仕様は products/domain-check/README.md。Apify 上での試験実行と公開は所有者が行う(T-0006 の後)。",
+  "notes": "仕様は products/domain-check/README.md。Apify 上での試験実行と公開は所有者が行う(T-0006 の後)。 / 所有者が A案を保留にした(2026-12-19)。A案に戻すときは todo に戻す",
   "created": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-22"
 }

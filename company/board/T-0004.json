@@ -2,7 +2,7 @@
   "id": "T-0004",
   "title": "site-audit を実装する(自分のサイトのリンク切れ・転送・SEO 点検)",
   "role": "builder",
-  "status": "todo",
+  "status": "blocked",
   "priority": 3,
   "attempts": 0,
   "acceptance": [
@@ -14,9 +14,11 @@
     "products/site-audit/README.md(ストア掲載用の英語の説明)に、できること・できないこと(JavaScript で描画する内容は対象外)・料金・AI を使って制作したことが書かれ、node ops/cli.mjs guard が通る",
     "使った外部の部品とライセンスが products/site-audit/THIRD_PARTY.md に記録されている"
   ],
-  "depends_on": ["T-0001"],
+  "depends_on": [
+    "T-0001"
+  ],
   "product": "site-audit",
-  "notes": "仕様は products/site-audit/README.md。",
+  "notes": "仕様は products/site-audit/README.md。 / 所有者が A案を保留にした(2026-12-19)。A案に戻すときは todo に戻す",
   "created": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-22"
 }

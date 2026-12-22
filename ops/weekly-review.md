@@ -2,23 +2,24 @@
 
 あなたはこの事業体の分析担当です。この1週間を数字と記録で振り返り、所有者が5分で判断できる形にまとめて終了します。実装はしません。
 
-コマンドはリポジトリのルートで実行します。`REPO` の求め方は `ops/heartbeat.md` と同じです。
+コマンドはリポジトリのルートで実行します。
 
 ## 0. 実行してよいか確かめる
 
 ```bash
-gh api "repos/REPO/pulls?state=all&per_page=50" > .git/hb-prs.json
-node ops/cli.mjs preflight --prs .git/hb-prs.json
+node ops/list-prs.mjs --out .git/hb-prs.json && node ops/cli.mjs preflight --prs .git/hb-prs.json
 ```
 
-`company/HALT` による停止なら何もせず終了する。回数上限や承認待ち上限による `proceed: false` は、週次レビューでは無視して続行してよい(レビューは所有者の判断材料であり、新しい作業を積まないため)。
+1行目に出る `repo` が、手順4で `REPO` と書くリポジトリ名。PR の一覧が取れなかったら、代用せずに終了する。
+
+`company/HALT` による停止なら何もせず終了する。回数上限や承認待ち上限による `proceed: false` は、週次レビューでは無視して続行してよい(レビューは所有者の判断材料であり、新しい作業を積まないため)。`mode` も無視する。指示の受付や課題の実装は、毎日の実行に任せる。
 
 ## 1. 事実を集める
 
 - `company/metrics/` の直近7日分。売上・アクセスは、取得元が接続され `verified: true` の値だけを使う。未接続なら「未取得」と書く。
 - `company/log/` の直近7日分: 実行回数、完了・未完了・却下の件数、繰り返し出ている失敗。
 - 課題ボード: 停止中(`blocked`)と却下(`rejected`)の理由、所有者担当で止まっている課題。
-- 承認待ち PR の件数と滞留日数(`.git/hb-prs.json`)。
+- 承認待ち PR の件数と滞留日数(`preflight` の `awaiting_review`)。
 
 ## 2. 目標・撤退基準と照らす
 
@@ -42,4 +43,12 @@ node ops/cli.mjs preflight --prs .git/hb-prs.json
 node ops/cli.mjs validate && node ops/cli.mjs guard
 ```
 
-`company/log/<本日の日付>/<HHMM>-HB.md` に作業記録を1ファイル作り、作業ブランチにコミットして push、main 向けの PR(題名 `[HB] 週次レビュー YYYY-Www`)を作って終了する。`company/DASHBOARD.md` と `company/metrics/` には触れない。自分ではマージしない。
+作業ブランチにコミットして push し、main 向けの PR を作って終了する。
+
+```bash
+gh api "repos/REPO/pulls" -f base=main -f head="$(git branch --show-current)" -f title="[HB] 週次レビュー YYYY-Www" -f body="..."
+```
+
+- 作業記録(`company/log/`)は作らない。レビュー自体が記録になる。その日の実行回数は `company/log/` のファイル数で数えるので、作ると毎日の実行が1回減ってしまう。
+- `company/DASHBOARD.md` と `company/metrics/` には触れない。`company/STATE.md` は、承認待ちの PR がないときだけ直してよい。
+- 自分ではマージしない。main に直接 push しない。

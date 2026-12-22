@@ -9,7 +9,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 ## 計画(課題が尽きたとき)
 
 1. `company/CHARTER.md` の目標と撤退基準、`company/STATE.md`、`company/metrics/` の直近の数字、`company/log/` の直近の記録、却下・停止になった課題の理由を読む。
-2. 目標に最も効くと考える課題を、`company/policy.json` の `max_new_tasks_per_planning` 件まで起票する(`node ops/cli.mjs board add`)。
+2. 目標に最も効くと考える課題を、`company/policy.json` の `max_new_tasks_per_planning` 件まで起票する(`node ops/cli.mjs board add --prs .git/hb-prs.json ...`)。
 3. 1課題は1回の実行で終わる大きさにする。完了条件は、第三者がコマンドやファイルで確かめられる形で書く(「良い文章にする」ではなく「`products/x/README.md` に導入手順があり、手順どおりに実行して動く」)。
 4. 所有者にしかできないこと(アカウント開設、本人確認、支払い、公開の承認)は `--role human` で起票し、何をどこですればよいかを `company/outbox/` に書く。
 

@@ -11,7 +11,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 1. 課題の完了条件を読み、満たしたことをどう確かめるかを先に決める。
 2. 既存のファイルを読んでから手を入れる。商品は `products/<slug>/` に置く。新しい商品には `release.json` を `status: "draft"` で作る。
 3. 動くものは実際に動かして確かめる。Web ページはブラウザ(Playwright)で開き、スクリプトは実行し、テストがあれば走らせる。
-4. 終わる前に `node --test`、`node ops/cli.mjs validate`、`node ops/cli.mjs guard` を通す。
+4. 終わる前に `bash ops/test.sh`、`node ops/cli.mjs validate`、`node ops/cli.mjs guard` を通す。
 
 ## 守ること
 

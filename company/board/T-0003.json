@@ -2,7 +2,7 @@
   "id": "T-0003",
   "title": "pdf-to-markdown を実装する(PDF から Markdown・文章・分割を取り出す)",
   "role": "builder",
-  "status": "todo",
+  "status": "blocked",
   "priority": 2,
   "attempts": 0,
   "acceptance": [
@@ -14,9 +14,11 @@
     "PDF を読む部品のライセンスを確認し、products/pdf-to-markdown/THIRD_PARTY.md に記録している",
     "products/pdf-to-markdown/README.md(ストア掲載用の英語の説明)に、できること・できないこと・料金・AI を使って制作したことが書かれ、node ops/cli.mjs guard が通る"
   ],
-  "depends_on": ["T-0001"],
+  "depends_on": [
+    "T-0001"
+  ],
   "product": "pdf-to-markdown",
-  "notes": "仕様は products/pdf-to-markdown/README.md。文字認識(OCR)は対象外(第2弾)。",
+  "notes": "仕様は products/pdf-to-markdown/README.md。文字認識(OCR)は対象外(第2弾)。 / 所有者が A案を保留にした(2026-12-19)。A案に戻すときは todo に戻す",
   "created": "2026-12-18",
-  "updated": "2026-12-18"
+  "updated": "2026-12-22"
 }

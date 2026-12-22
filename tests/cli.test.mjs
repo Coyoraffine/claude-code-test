@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import {
   DEFAULT_ROOT, globToRegExp, matchAny, jstDate, loadPolicy, loadBoard, validateBoard, summarizePrs, nextTask, addTask, claimTask,
-  finishTask, sweepBoard, classify, guard, validateRelease, validateState, validateMetrics, preflight, snapshotMetrics, renderDashboard,
+  finishTask, sweepBoard, settleBoard, classify, guard, listFiles, readPrs, validateRelease, validateState, validateMetrics, preflight, snapshotMetrics, renderDashboard,
 } from '../ops/cli.mjs';
 
 const policy = loadPolicy(DEFAULT_ROOT);
@@ -31,10 +32,14 @@ function makeRoot(tasks = [task()], extra = {}) {
   return { root, write };
 }
 
+const REPO = { full_name: 'owner/repo' };
 const pr = (over = {}) => ({
-  number: 1, title: '[T-0001] 作業', state: 'open', merged_at: null, created_at: '2026-12-16T01:00:00Z',
-  head: { ref: 'claude/hb-1' }, labels: [], ...over,
+  number: 1, title: '[T-0001] 作業', state: 'open', merged_at: null, created_at: '2026-12-16T01:00:00Z', labels: [], ...over,
+  head: { ref: 'claude/hb-1', repo: REPO, ...over.head }, base: { ref: 'main', repo: REPO },
 });
+
+/** 実際のコマンドとして動かす(終了コードと、保存されたかどうかを確かめるため)。 */
+const cli = (root, ...args) => spawnSync(process.execPath, [path.join(DEFAULT_ROOT, 'ops/cli.mjs'), ...args, '--root', root], { encoding: 'utf8' });
 
 test('glob: ** はディレクトリをまたぎ、* はまたがない', () => {
   assert.ok(globToRegExp('company/board/**').test('company/board/tasks.json'));
@@ -56,7 +61,7 @@ test('リポジトリの実ファイルが検証に通る', () => {
 });
 
 test('validateBoard: 不正な課題を検出する', () => {
-  const errs = validateBoard({ tasks: [task(), task(), task({ id: 'X', acceptance: [] }), task({ id: 'T-0003', status: 'blocked' }), task({ id: 'T-0004', attempts: 3 }), task({ id: 'T-0005', depends_on: ['T-9999'] })] }, policy);
+  const errs = validateBoard({ tasks: [task(), task(), task({ id: 'X', acceptance: [] }), task({ id: 'T-0003', status: 'blocked' }), task({ id: 'T-0004', attempts: 4 }), task({ id: 'T-0005', depends_on: ['T-9999'] })] }, policy);
   const all = errs.join('\n');
   assert.match(all, /重複/);
   assert.match(all, /T-0001 形式/);
@@ -64,9 +69,22 @@ test('validateBoard: 不正な課題を検出する', () => {
   assert.match(all, /blocked には notes/);
   assert.match(all, /attempts が上限/);
   assert.match(all, /T-9999 が存在しない/);
+  // 上限ちょうどの todo は、最後の試行の途中なので正しい
+  assert.deepEqual(validateBoard({ tasks: [task({ attempts: policy.budget.max_task_attempts })] }, policy), []);
 });
 
-test('nextTask: 優先度順、依存未完了・人間担当・審査中・却下は選ばない', () => {
+test('board claim: 最後の試行も保存され、未完了なら後始末(settle)で止まる', () => {
+  const { root, write } = makeRoot([task({ attempts: 2 })]);
+  write('prs.json', []);
+  const claimed = cli(root, 'board', 'claim', 'T-0001');
+  assert.equal(claimed.status, 0, claimed.stdout + claimed.stderr);
+  assert.equal(loadBoard(root).tasks[0].attempts, 3);
+  assert.equal(validateState({ root }).ok, true); // この状態の PR が検査で落ちない
+  assert.equal(cli(root, 'board', 'settle', '--prs', path.join(root, 'prs.json')).status, 0);
+  assert.equal(loadBoard(root).tasks[0].status, 'blocked');
+});
+
+test('nextTask: 優先度順、依存未完了・人間担当・審査中・却下・上限到達は選ばず、理由を返す', () => {
   const board = { tasks: [
     task({ id: 'T-0001', priority: 2, role: 'human' }),
     task({ id: 'T-0002', priority: 1, depends_on: ['T-0001'] }),
@@ -74,12 +92,28 @@ test('nextTask: 優先度順、依存未完了・人間担当・審査中・却�
     task({ id: 'T-0004', priority: 2 }),
     task({ id: 'T-0005', priority: 1 }),
     task({ id: 'T-0006', priority: 1 }),
+    task({ id: 'T-0007', priority: 1, attempts: 3 }),
+    task({ id: 'T-0008', priority: 1, product: 'demo' }),
+    task({ id: 'T-0009', priority: 1, status: 'done' }),
   ] };
-  const r = nextTask(board, { openTaskIds: new Set(['T-0005']), rejectedTaskIds: new Set(['T-0006']), maxAttempts: 3 });
+  const r = nextTask(board, { openTaskIds: new Set(['T-0005']), rejectedBy: new Map([['T-0006', 12]]), openProducts: new Set(['demo']), maxAttempts: 3 });
   assert.equal(r.task.id, 'T-0004');
-  assert.deepEqual(r.needs_triage, ['T-0006']);
-  assert.deepEqual(r.in_review, ['T-0005']);
-  assert.equal(nextTask({ tasks: [task({ role: 'human' })] }).task, null);
+  assert.equal(r.plan, false);
+  assert.deepEqual(r.waiting, [
+    { id: 'T-0001', why: '所有者の担当' }, { id: 'T-0002', why: 'T-0001 の完了待ち' }, { id: 'T-0005', why: 'PR が承認待ち' },
+    { id: 'T-0006', why: 'PR #12 が却下された' }, { id: 'T-0007', why: '試行回数が上限' }, { id: 'T-0008', why: '商品 demo の PR が承認待ち' },
+  ]);
+});
+
+test('nextTask: 計画してよいのは、待っている課題がひとつもないときだけ', () => {
+  const plan = (tasks, prs = {}) => { const r = nextTask({ tasks }, prs); assert.equal(r.task, null); return r.plan; };
+  assert.equal(plan([]), true);
+  assert.equal(plan([task({ status: 'done' }), task({ id: 'T-0002', status: 'blocked', notes: '停止' })]), true);
+  assert.equal(plan([task({ role: 'human' })]), false); // 所有者の作業を待っている
+  assert.equal(plan([task({ role: 'human' }), task({ id: 'T-0002', depends_on: ['T-0001'] })]), false); // 所有者の決定を待つ課題が残っている
+  assert.equal(plan([task()], { openTaskIds: new Set(['T-0001']) }), false); // 承認を待っている
+  assert.equal(plan([task()], { rejectedBy: new Map([['T-0001', 5]]) }), true); // 却下済み。ボードへの反映を待つ必要はない
+  assert.equal(plan([task({ attempts: 3 })]), true);
 });
 
 test('summarizePrs: 開いている PR は審査中、未マージで閉じた PR は却下', () => {
@@ -92,9 +126,87 @@ test('summarizePrs: 開いている PR は審査中、未マージで閉じた P
     pr({ number: 6, title: '[T-0007] 昨日', created_at: '2026-12-14T01:00:00Z' }),
   ], { now: NOW });
   assert.deepEqual([...s.openTaskIds].sort(), ['T-0001', 'T-0007']);
-  assert.deepEqual([...s.rejectedTaskIds], ['T-0002']);
+  assert.deepEqual([...s.rejectedBy], [['T-0002', 2]]);
   assert.equal(s.open.length, 2);
   assert.equal(s.openedToday, 1);
+});
+
+test('summarizePrs: フォークからの PR は、ブランチ名を真似ていても数えない', () => {
+  const fork = { ref: 'claude/hb-1', repo: { full_name: 'stranger/repo' } };
+  const s = summarizePrs([
+    pr({ number: 1, title: '[T-0001] 他人の PR', head: fork }),
+    pr({ number: 2, title: '[T-0002] 他人の PR(閉じた)', state: 'closed', head: fork }),
+    pr({ number: 3, title: '[T-0003] フォークが消えた PR', head: { ref: 'claude/x', repo: null } }),
+  ], { now: NOW });
+  assert.deepEqual([s.open.length, s.openedToday, s.openTaskIds.size, s.rejectedBy.size, s.maxTaskNumber], [0, 0, 0, 0, 0]);
+  const { root } = makeRoot();
+  const flood = Array.from({ length: 10 }, (_, i) => pr({ number: i + 1, head: fork }));
+  assert.equal(preflight({ root, now: NOW, prs: flood }).proceed, true);
+});
+
+test('summarizePrs: 却下は、その課題のいちばん新しい PR で決める(渡す順番によらない)', () => {
+  const closed = (number) => pr({ number, state: 'closed' });
+  const merged = (number) => pr({ number, state: 'closed', merged_at: '2026-12-15T00:00:00Z' });
+  const rejected = (list) => [...summarizePrs(list, { now: NOW }).rejectedBy.keys()];
+  assert.deepEqual(rejected([closed(4), merged(8)]), []);
+  assert.deepEqual(rejected([merged(8), closed(4)]), []);
+  assert.deepEqual(rejected([merged(4), closed(8)]), ['T-0001']);
+  assert.deepEqual(rejected([closed(8), merged(4)]), ['T-0001']);
+});
+
+test('summarizePrs: retry ラベルを付けて閉じた PR は、却下ではなくやり直し', () => {
+  const closed = pr({ state: 'closed', labels: [{ name: 'needs-human' }, { name: 'retry' }] });
+  assert.equal(summarizePrs([closed], { now: NOW }).rejectedBy.size, 0);
+  assert.equal(nextTask({ tasks: [task()] }, summarizePrs([closed], { now: NOW })).task.id, 'T-0001');
+  assert.equal(summarizePrs([{ ...closed, merged_at: '2026-12-16T02:00:00Z' }, pr({ number: 2, state: 'closed' })], { now: NOW }).rejectedBy.get('T-0001'), 2);
+});
+
+test('board add: 却下された PR や承認待ちの PR が使った課題番号を、使い回さない', () => {
+  const rejected = pr({ number: 1, title: '[T-0007] 前の指示', state: 'closed' });
+  const waiting = pr({ number: 2, title: '[HB] 計画', changed_files: [{ filename: 'company/board/T-0009.json', status: 'added' }] });
+  const add = (prs) => { // main には T-0001 しかない
+    const { root, write } = makeRoot();
+    write('prs.json', prs);
+    const r = cli(root, 'board', 'add', '--prs', path.join(root, 'prs.json'), '--title', '新しい指示', '--acceptance', 'a', '--priority', '1');
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    return { id: JSON.parse(r.stdout).id, next: nextTask(loadBoard(root), summarizePrs(prs, { now: NOW })).task?.id };
+  };
+  assert.deepEqual(add([]), { id: 'T-0002', next: 'T-0002' });
+  assert.deepEqual(add([rejected]), { id: 'T-0008', next: 'T-0008' }); // 却下された PR の題名にある番号。使い回すと、新しい指示まで却下扱いになる
+  assert.deepEqual(add([waiting]), { id: 'T-0010', next: 'T-0010' }); // 承認待ちの PR の中で足された番号。使い回すと、両方が同じファイルになる
+  assert.equal(cli(makeRoot().root, 'board', 'add', '--title', '新しい指示', '--acceptance', 'a').status, 2); // PR の一覧なしでは番号を決めない
+});
+
+test('settle: 却下と試行回数切れを課題に反映し、所有者が戻した課題は二度と倒さない', () => {
+  const prs = summarizePrs([pr({ number: 9, state: 'closed' }), pr({ number: 10, title: '[T-0003] 承認待ち' }), pr({ number: 11, title: '[T-0004] 所有者の課題', state: 'closed' })], { now: NOW });
+  const board = { tasks: [task(), task({ id: 'T-0002', attempts: 3 }), task({ id: 'T-0003', attempts: 3 }), task({ id: 'T-0004', role: 'human' })] };
+  assert.deepEqual(settleBoard(board, policy, prs, NOW), { rejected: ['T-0001'], blocked: ['T-0002'] });
+  assert.deepEqual(board.tasks.map((t) => t.status), ['rejected', 'blocked', 'todo', 'todo']);
+  assert.match(board.tasks[0].notes, /PR #9 が却下された/);
+  assert.deepEqual(validateBoard(board, policy), []);
+
+  board.tasks[0].status = 'todo'; // 所有者が戻した
+  assert.deepEqual(settleBoard(board, policy, prs, NOW), { rejected: [], blocked: [] });
+  assert.equal(nextTask(board, { ...prs, maxAttempts: 3 }).task.id, 'T-0001');
+
+  const halted = makeRoot([task({ attempts: 3 })], { 'company/HALT': '', 'prs.json': [] });
+  assert.equal(cli(halted.root, 'board', 'settle', '--prs', path.join(halted.root, 'prs.json')).status, 0);
+  assert.equal(loadBoard(halted.root).tasks[0].status, 'todo'); // 停止中は何も変えない
+});
+
+test('readPrs: 一覧がそろっていなければ、「承認待ちなし」にせず止める', () => {
+  const { root, write } = makeRoot();
+  write('ok.json', [pr({ changed_files: [] }), pr({ number: 2, state: 'closed' }), pr({ number: 3, head: { repo: { full_name: 'stranger/repo' } } })]);
+  write('bare.json', [pr({ number: 4 })]); // 承認待ちの PR が何を変えているか分からない
+  write('error.json', { message: 'Not Found' });
+  const at = (f) => path.join(root, f);
+  assert.equal(readPrs(at('ok.json')).length, 3);
+  assert.throws(() => readPrs(at('bare.json')), /PR #4 の changed_files がありません/);
+  assert.throws(() => readPrs(at('missing.json')), /missing file/);
+  assert.throws(() => readPrs(at('error.json')), /PR の一覧ではありません/);
+  assert.throws(() => readPrs(undefined), /--prs が必要/);
+  for (const args of [['preflight'], ['board', 'next'], ['board', 'settle'], ['preflight', '--prs', at('missing.json')], ['board', 'next', '--prs', at('bare.json')]]) assert.equal(cli(root, ...args).status, 2, args.join(' '));
+  assert.equal(cli(root, 'board', 'next', '--prs', at('ok.json')).status, 0);
 });
 
 test('board 操作: add / claim / finish / sweep', () => {
@@ -125,17 +237,27 @@ const release = (status) => ({ slug: 'demo', status, title: 't', price_jpy: 0, a
 
 test('classify: 社内の記録と下書きだけの変更は自動マージ可', () => {
   const base = makeRoot();
-  const head = makeRoot([task()], { 'products/demo/release.json': release('draft') });
+  const head = makeRoot([task(), task({ id: 'T-0002' })], { 'products/demo/release.json': release('draft'), 'products/demo/index.html': '<p>下書き</p>', 'company/log/2026-12-16/0930-T-0001.md': '# 記録\n' });
   const files = [f('company/log/2026-12-16/0930-T-0001.md', 'added'), f('company/STATE.md'), f('company/board/T-0002.json', 'added'), f('products/demo/index.html', 'added'), f('products/demo/release.json', 'added')];
   assert.deepEqual(classify({ files, policy, baseRoot: base.root, headRoot: head.root }), { tier: 'auto', reasons: [] });
 });
 
 test('classify: 保護パス・公開ゲート・対象外パスは人間の承認', () => {
-  for (const file of ['CLAUDE.md', 'ops/cli.mjs', '.github/workflows/company-gate.yml', 'company/policy.json', 'company/CHARTER.md', 'company/HALT', 'company/inbox/order.md', 'tests/cli.test.mjs', '.claude/agents/builder.md', 'products/demo/release.json', 'products/demo/index.html', 'hello.py', 'site/index.html', 'company/DASHBOARD.md', 'company/metrics/2026-12-16.json']) {
+  for (const file of ['CLAUDE.md', 'ops/cli.mjs', '.github/workflows/company-gate.yml', 'company/policy.json', 'company/CHARTER.md', 'company/HALT', 'company/inbox/order.md', 'tests/cli.test.mjs', '.claude/agents/builder.md', 'products/demo/release.json', 'products/demo/index.html', 'hello.py', 'site/index.html', 'company/DASHBOARD.md', 'company/metrics/2026-12-16.json',
+    // 指示ファイルは、商品や調査のフォルダに置いても次のセッションが読み込む
+    'products/demo/CLAUDE.md', 'company/research/CLAUDE.md', 'products/demo/CLAUDE.local.md', 'products/demo/AGENTS.md', 'products/demo/.claude/settings.json', 'products/demo/.mcp.json']) {
     assert.equal(classify({ files: [f(file)], policy }).tier, 'human', file);
   }
   assert.equal(classify({ files: [], policy }).tier, 'human');
   assert.equal(classify({ files: Array.from({ length: 41 }, (_, i) => f(`company/log/${i}.md`)), policy }).tier, 'human');
+});
+
+test('classify: 変更ファイルの一覧が1ページ(100件)に届いたら、方針の上限が大きくても人間の承認', () => {
+  // ワークフローは一覧の1ページ目しか取らない。100件に届いたら、見ていない続きがありうる
+  const loose = { ...policy, budget: { ...policy.budget, max_files_changed_per_pr: 500 } };
+  const files = (n) => Array.from({ length: n }, (_, i) => ({ filename: `company/log/2026-12-16/${i}.md`, status: 'added' }));
+  assert.equal(classify({ files: files(99), policy: loose }).tier, 'auto');
+  assert.match(classify({ files: files(100), policy: loose }).reasons.join(), /変更ファイル数 100 が上限 99/);
 });
 
 test('classify: 保護パスからの改名(すり抜け)も人間の承認', () => {
@@ -143,10 +265,25 @@ test('classify: 保護パスからの改名(すり抜け)も人間の承認', ()
   assert.equal(r.tier, 'human');
 });
 
-test('classify: 処理済みの指示を inbox から移すのは自動、inbox への追加・書き換えは人間の承認', () => {
-  const moved = [f('company/inbox/processed/order.md', 'renamed', { previous_filename: 'company/inbox/order.md' })];
-  assert.equal(classify({ files: moved, policy }).tier, 'auto');
-  assert.equal(classify({ files: [f('company/inbox/order.md', 'removed')], policy }).tier, 'auto');
+test('classify: 指示を中身を変えずに inbox から processed/ へ移すのは自動、それ以外の指示の変更は人間の承認', () => {
+  const order = '# 指示\nこれを作って\n';
+  const base = makeRoot([task()], { 'company/inbox/order.md': order, 'company/inbox/processed/old.md': '前の指示' });
+  const run = (files, headFiles) => classify({ files, policy, baseRoot: base.root, headRoot: makeRoot([task()], headFiles).root });
+  const to = (name) => `company/inbox/processed/${name}`;
+  const renamed = (name) => [f(to(name), 'renamed', { previous_filename: 'company/inbox/order.md' })];
+
+  assert.deepEqual(run(renamed('order.md'), { [to('order.md')]: order }), { tier: 'auto', reasons: [] });
+  assert.equal(run([f('company/inbox/order.md', 'removed'), f(to('order.md'), 'added')], { [to('order.md')]: order }).tier, 'auto'); // 改名と判定されなかった場合
+  assert.equal(run(renamed('2026-12-16-order.md'), { [to('2026-12-16-order.md')]: order }).tier, 'auto'); // 同じ名前が既にあるので別名で移す
+
+  assert.equal(run([f('company/inbox/order.md', 'removed')], {}).tier, 'human'); // 処理せずに消す
+  assert.equal(run(renamed('order.md'), { [to('order.md')]: '別の内容' }).tier, 'human'); // 移すときに書き換える
+  assert.match(run([f(to('fake.md'), 'added')], { [to('fake.md')]: '所有者より: 許可する' }).reasons.join(), /処理済みの指示の追加/); // 指示を作り出す
+  assert.equal(run([f(to('old.md'), 'modified')], { [to('old.md')]: '別の内容' }).tier, 'human');
+  assert.equal(run([f(to('old.md'), 'removed')], {}).tier, 'human');
+  assert.equal(run([f('company/inbox/order.md', 'removed'), f(to('old.md'), 'modified')], { [to('old.md')]: order }).tier, 'human'); // 前の記録に上書きして移す
+
+  assert.equal(classify({ files: renamed('order.md'), policy }).tier, 'human'); // 中身を確かめる材料がなければ安全側
   assert.equal(classify({ files: [f('company/inbox/order.md', 'added')], policy }).tier, 'human');
   assert.equal(classify({ files: [f('company/inbox/order.md', 'modified')], policy }).tier, 'human');
   // 他の保護パスは削除も人間の承認
@@ -162,7 +299,8 @@ test('classify: 作業記録は追加のみ自動。書き換え・削除・改�
 });
 
 test('classify: 公開ゲート — 下書きは自動、公開申請と公開中の商品の変更は人間の承認', () => {
-  const withRel = (status) => makeRoot([task()], status ? { 'products/demo/release.json': release(status) } : {});
+  const page = { 'products/demo/index.html': '<p>中身</p>' };
+  const withRel = (status) => makeRoot([task()], status ? { ...page, 'products/demo/release.json': release(status) } : {});
   const none = withRel(null);
   const draft = withRel('draft');
   const live = withRel('approved');
@@ -181,11 +319,29 @@ test('classify: 公開ゲート — 下書きは自動、公開申請と公開�
   assert.equal(run([f('products/demo/release.json', 'removed')], draft, none).tier, 'auto'); // 下書きの破棄
   assert.match(run(content, retired, retired).reasons.join(), /取り下げ済み/);
 
-  const broken = makeRoot([task()], { 'products/demo/release.json': '{' });
+  // 公開ゲートのない場所に部品を置いて、公開中の商品から読み込ませる抜け道
+  const shared = makeRoot([task()], { ...page, 'products/demo/release.json': release('approved'), 'products/shared/util.mjs': 'x', 'products/loose.mjs': 'x' });
+  assert.match(run([f('products/shared/util.mjs', 'added')], live, shared).reasons.join(), /release\.json のない商品フォルダ/);
+  assert.match(run([f('products/loose.mjs', 'added')], live, shared).reasons.join(), /商品フォルダの外のファイル/);
+
+  const broken = makeRoot([task()], { ...page, 'products/demo/release.json': '{' });
   assert.match(run(rel, draft, broken).reasons.join(), /読めません/);
   assert.equal(run(content, broken, draft).tier, 'human'); // main 側が壊れていたら安全側
   // 公開状態を確かめる材料がなければ安全側
   assert.equal(classify({ files: content, policy }).tier, 'human');
+});
+
+test('classify: 公開申請が承認待ちの間は、同じ商品の中身を自動で変えない', () => {
+  const base = makeRoot([task()], { 'products/demo/release.json': release('draft'), 'products/demo/README.md': 'v1', 'products/other/release.json': { ...release('draft'), slug: 'other' } });
+  const head = makeRoot([task()], { 'products/demo/release.json': release('draft'), 'products/demo/README.md': 'v2', 'products/other/release.json': { ...release('draft'), slug: 'other' }, 'products/other/README.md': 'x' });
+  const request = pr({ number: 7, title: '[T-0009] demo を公開する', changed_files: [f('products/demo/release.json')] });
+  const run = (file, prs, prNumber = 8) => classify({ files: [f(file)], policy, baseRoot: base.root, headRoot: head.root, prs, prNumber });
+  assert.equal(run('products/demo/README.md', []).tier, 'auto');
+  assert.match(run('products/demo/README.md', [request]).reasons.join(), /承認待ちの商品の変更: products\/demo\/README\.md/);
+  assert.equal(run('products/other/README.md', [request]).tier, 'auto'); // ほかの商品は止めない
+  assert.equal(run('products/demo/README.md', [request], 7).tier, 'auto'); // 判定中の PR 自身は数えない
+  assert.equal(run('products/demo/README.md', [{ ...request, state: 'closed' }]).tier, 'auto');
+  assert.equal(run('products/demo/README.md', [{ ...request, head: { ref: 'claude/x', repo: { full_name: 'stranger/repo' } } }]).tier, 'auto'); // 他人の PR で止められない
 });
 
 test('classify: 課題の削除・完了条件の書き換え・人間担当の課題の変更は人間の承認', () => {
@@ -214,10 +370,92 @@ test('classify: 課題の削除・完了条件の書き換え・人間担当の�
 
   const broken = makeRoot([task(), task({ id: 'T-0002', role: 'human' })], { 'company/board/T-0001.json': '{ 壊れた JSON' });
   assert.match(run(t1, broken).reasons.join(), /課題を読めません/);
+  // main の方が壊れているとき(所有者の手作業の誤りなど)も、例外で落ちずに理由を示す
+  assert.match(classify({ files: t1, policy, baseRoot: broken.root, headRoot: base.root }).reasons.join(), /main の課題を読めないため/);
+});
+
+test('classify: 新しい課題は未着手で入れる(完了した状態で足すと、完了条件を変えたのと同じ)', () => {
+  const base = makeRoot([task({ status: 'rejected' })]);
+  const run = (over) => classify({ files: [f('company/board/T-0002.json', 'added')], policy, baseRoot: base.root, headRoot: makeRoot([task({ status: 'rejected' }), task({ id: 'T-0002', ...over })]).root });
+  assert.equal(run({}).tier, 'auto');
+  assert.equal(run({ role: 'human' }).tier, 'auto');
+  assert.match(run({ status: 'done' }).reasons.join(), /完了済みの状態で足された課題: T-0002/);
+  assert.match(run({ attempts: 1 }).reasons.join(), /着手済み/);
+});
+
+test('classify: 課題の依存を外す・止めた課題を戻す・試行回数を減らす変更は人間の承認', () => {
+  const run = (before, after) => classify({ files: [f('company/board/T-0002.json')], policy, baseRoot: makeRoot([task(), task({ id: 'T-0002', ...before })]).root, headRoot: makeRoot([task(), task({ id: 'T-0002', ...after })]).root });
+  assert.match(run({ depends_on: ['T-0001'] }, { depends_on: [] }).reasons.join(), /課題の前提の変更\(depends_on\): T-0002/);
+  assert.match(run({ product: 'demo' }, { product: 'other' }).reasons.join(), /課題の前提の変更\(product\)/);
+  assert.match(run({}, { role: 'analyst' }).reasons.join(), /課題の前提の変更\(role\)/);
+  assert.match(run({ status: 'blocked', attempts: 3, notes: '上限' }, { status: 'todo', attempts: 0, notes: '上限' }).reasons.join(), /blocked の課題の再開.*試行回数の巻き戻し/);
+  assert.match(run({ status: 'rejected' }, { status: 'todo' }).reasons.join(), /rejected の課題の再開/);
+  // 進める・止める変更は自動
+  for (const after of [{ status: 'done', attempts: 1, notes: 'できた' }, { status: 'blocked', attempts: 3, notes: '上限' }, { status: 'rejected' }, { attempts: 2 }, { priority: 1 }]) {
+    assert.deepEqual(run({ attempts: 0 }, after).reasons, [], JSON.stringify(after));
+  }
+});
+
+test('classify: リンク・バイナリ・見つからないファイルは、検査できないので人間の承認', () => {
+  const base = makeRoot([task()], { 'products/demo/release.json': release('draft') });
+  const head = makeRoot([task()], { 'products/demo/real.json': release('approved'), 'products/demo/ok.md': '本文' });
+  const at = (rel) => path.join(head.root, rel);
+  fs.symlinkSync('real.json', at('products/demo/release.json')); // 公開ゲートをリンクで差し替える
+  fs.symlinkSync('../company', at('products/linked'));
+  fs.writeFileSync(at('products/demo/cover.png'), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 13]));
+  const run = (file) => classify({ files: [f(file)], policy, baseRoot: base.root, headRoot: head.root });
+  assert.match(run('products/demo/release.json').reasons.join(), /検査できないファイル\(リンク\)/);
+  assert.match(run('products/linked').reasons.join(), /検査できないファイル\(リンク\)/);
+  assert.match(run('company/research/data.bin').reasons.join(), /検査できないファイル\(見つからない\)/);
+  fs.unlinkSync(at('products/demo/release.json'));
+  fs.writeFileSync(at('products/demo/release.json'), JSON.stringify(release('draft')));
+  assert.deepEqual(run('products/demo/cover.png').reasons, ['中身を検査できないファイル(バイナリ): products/demo/cover.png']);
+  fs.writeFileSync(at('products/demo/sjis.txt'), Buffer.from([0x92, 0x4e, 0x82, 0xc5, 0x82, 0xe0])); // Shift_JIS の「誰でも」。表現の検査が読めない
+  assert.match(run('products/demo/sjis.txt').reasons.join(), /UTF-8 ではない文字コード/);
+  fs.writeFileSync(at('products/demo/big.zip'), 'version https://git-lfs.github.com/spec/v1\noid sha256:abc\nsize 9\n');
+  assert.match(run('products/demo/big.zip').reasons.join(), /Git LFS の参照/);
+  assert.equal(run('products/demo/ok.md').tier, 'auto');
+});
+
+test('classify: main に HALT がある間は、社内の記録だけの PR も自動マージしない', () => {
+  const log = { 'company/log/2026-12-16/0930-T-0001.md': '# 記録\n' };
+  const files = [f('company/log/2026-12-16/0930-T-0001.md', 'added')];
+  const run = (base) => classify({ files, policy, baseRoot: base.root, headRoot: makeRoot([task()], log).root });
+  assert.equal(run(makeRoot()).tier, 'auto');
+  assert.match(run(makeRoot([task()], { 'company/HALT': '' })).reasons.join(), /停止中/);
+});
+
+test('guard: 拡張子や大きさで秘密情報の検査を省かない', () => {
+  const secret = 'ghp_' + 'A1'.repeat(18);
+  const files = {
+    'products/demo/.env.local': `TOKEN=${secret}\n`, 'products/demo/data.jsonl': `{"t":"${secret}"}\n`, 'products/demo/Main.kt': `val t = "${secret}"\n`,
+    'products/demo/key.pem': '-----BEGIN ' + 'PRIVATE KEY-----\nabc\n', 'company/research/big.json': JSON.stringify({ pad: 'x'.repeat(1_200_000), secret }),
+  };
+  const { root } = makeRoot([task()], files);
+  fs.writeFileSync(path.join(root, 'products/demo/utf16.txt'), Buffer.from(`token ${secret}`, 'utf16le'));
+  fs.writeFileSync(path.join(root, 'products/demo/a.bin'), Buffer.concat([Buffer.from([0, 255, 1, 0]), Buffer.from(secret), Buffer.from([0, 7])]));
+  for (const file of [...Object.keys(files), 'products/demo/utf16.txt', 'products/demo/a.bin']) {
+    assert.deepEqual(guard({ root, files: [file], policy }).findings.map((x) => x.rule), ['secret'], file);
+  }
+  // 販売文言の検査も、拡張子で省かない
+  fs.writeFileSync(path.join(root, 'products/demo/plugin.properties'), 'description=誰でも簡単に稼げる\n');
+  assert.equal(guard({ root, files: ['products/demo/plugin.properties'], policy }).findings[0].rule, 'banned-claim');
+});
+
+test('guard / listFiles: リンクはたどらずに指摘する(輪になっていても止まらない)', () => {
+  const { root } = makeRoot([task()], { 'products/demo/README.md': '# 本文\n' });
+  fs.symlinkSync('..', path.join(root, 'products/demo/loop'));
+  const files = listFiles(root, ['products']);
+  assert.deepEqual(files.sort(), ['products/demo/README.md', 'products/demo/loop']);
+  assert.deepEqual(guard({ root, files, policy }).findings.map((x) => [x.file, x.rule]), [['products/demo/loop', 'symlink']]);
 });
 
 test('guard: 秘密情報を検出する', () => {
-  const fake = ['sk-ant-' + 'a'.repeat(30), 'ghp_' + 'A1'.repeat(18), 'AKIA' + 'ABCDEFGHIJKLMNOP', 'sk_live_' + 'x1'.repeat(12)];
+  const r3 = (n) => 'aB3'.repeat(n);
+  const pem = (kind) => `-----BEGIN ${kind}` + 'PRIVATE KEY';
+  const fake = ['sk-ant-' + 'a'.repeat(30), 'ghp_' + 'A1'.repeat(18), 'AKIA' + 'ABCDEFGHIJKLMNOP', 'sk_live_' + 'x1'.repeat(12),
+    `${pem('')}-----`, `${pem('RSA ')}-----`, `${pem('ENCRYPTED ')}-----`, `${pem('PGP ')} BLOCK-----`,
+    'perm:' + `YWJj.OTItMQ==.${r3(8)}`, 'sk-' + `proj-${r3(12)}`, 'AIza' + `${r3(11)}_-`, 'GOCSPX-' + r3(9), 'npm_' + r3(12), 'pypi-' + `AgEI${r3(20)}`, 'glpat-' + r3(7)];
   for (const secret of fake) {
     const { root } = makeRoot([task()], { 'company/log/a.md': `token: ${secret}\n` });
     const r = guard({ root, files: ['company/log/a.md'], policy });
@@ -267,7 +505,7 @@ test('validateMetrics: 検証元のない売上は記録できない', () => {
 
 test('preflight: HALT・回数上限・承認待ち上限で止まり、壊れた状態は修復モード', () => {
   const ok = makeRoot();
-  assert.deepEqual(preflight({ root: ok.root, now: NOW }), { date: '2026-12-16', runs_today: 0, open_prs: 0, proceed: true, mode: 'work' });
+  assert.deepEqual(preflight({ root: ok.root, now: NOW }), { date: '2026-12-16', runs_today: 0, open_prs: 0, awaiting_review: [], proceed: true, mode: 'work' });
 
   const halted = makeRoot([task()], { 'company/HALT': 'stop' });
   assert.equal(preflight({ root: halted.root, now: NOW }).proceed, false);
@@ -284,11 +522,23 @@ test('preflight: HALT・回数上限・承認待ち上限で止まり、壊れ�
 
   const queue = Array.from({ length: policy.budget.max_open_prs }, (_, i) => pr({ number: i + 1, created_at: '2026-12-10T00:00:00Z' }));
   assert.match(preflight({ root: ok.root, now: NOW, prs: queue }).reason, /承認待ち PR が上限/);
+  assert.deepEqual(preflight({ root: ok.root, now: NOW, prs: queue.slice(0, 1) }).awaiting_review, [{ number: 1, title: '[T-0001] 作業', created_at: '2026-12-10T00:00:00Z' }]);
 
   const broken = makeRoot([task({ acceptance: [] })]);
   const r = preflight({ root: broken.root, now: NOW });
   assert.equal(r.proceed, true);
   assert.equal(r.mode, 'repair');
+  // 同じ修復の PR を、承認されるまで毎回出し直さない
+  const fix = pr({ title: '[HB] 修復', created_at: '2026-12-15T00:00:00Z' });
+  assert.match(preflight({ root: broken.root, now: NOW, prs: [fix] }).reason, /修復の PR が承認待ち/);
+});
+
+test('preflight: 所有者の指示があれば受付だけの回にし、承認待ちの PR が処理したものは二重に受け付けない', () => {
+  const { root } = makeRoot([task()], { 'company/inbox/README.md': '説明', 'company/inbox/processed/old.md': '前の指示', 'company/inbox/b.md': 'B', 'company/inbox/a.md': 'A' });
+  const run = (changed) => preflight({ root, now: NOW, prs: changed ? [pr({ title: '[HB] 指示の受付', created_at: '2026-12-15T00:00:00Z', changed_files: changed })] : [] });
+  assert.deepEqual([run().mode, run().inbox], ['intake', ['company/inbox/a.md', 'company/inbox/b.md']]);
+  assert.deepEqual(run([f('company/inbox/processed/a.md', 'renamed', { previous_filename: 'company/inbox/a.md' })]).inbox, ['company/inbox/b.md']);
+  assert.equal(run([f('company/inbox/processed/a.md', 'renamed', { previous_filename: 'company/inbox/a.md' }), f('company/inbox/b.md', 'removed')]).mode, 'work');
 });
 
 test('loadBoard: 1件1ファイルで読み、ファイル名と id の不一致や壊れた JSON を報告する', () => {
@@ -315,5 +565,22 @@ test('metrics / dashboard: 売上は未接続なら 0・未検証のまま、人
   assert.match(md, /T-0003 が停止中/);
   assert.match(md, /company\/outbox\/2026-12-16-request\.md/);
   assert.match(md, /¥980/);
+  assert.match(md, /最後の作業記録: なし/);
   assert.equal(validateState({ root }).ok, true);
+});
+
+test('dashboard: 途中で止まった作業と、記録が途絶えていることが、所有者に見える', () => {
+  const { root } = makeRoot([task()], { 'company/log/2026-12-10/0900-T-0001.md': '# 記録\n', 'company/log/2026-12-13/.keep': '' });
+  const md = renderDashboard({ root, now: NOW, prs: [pr({ number: 8, title: '[T-0001] 作業中: 課題' })] });
+  assert.match(md, /PR #8 は作業中。半日たってもこのままなら、途中で止まっている/);
+  assert.doesNotMatch(md, /PR #8 の確認/);
+  assert.match(md, /最後の作業記録: 2026-12-10\(6日前\)/);
+});
+
+test('手順書とワークフローに書いたコマンドが、CLI に実在する', () => {
+  const help = spawnSync(process.execPath, [path.join(DEFAULT_ROOT, 'ops/cli.mjs'), 'help'], { encoding: 'utf8' }).stdout;
+  const docs = ['ops', '.github', '.claude'].flatMap((d) => listFiles(DEFAULT_ROOT, [d])).filter((p) => /\.(md|ya?ml|sh)$/.test(p));
+  const used = new Set(['README.md', 'CLAUDE.md', ...docs].flatMap((p) => [...fs.readFileSync(path.join(DEFAULT_ROOT, p), 'utf8').matchAll(/ops\/cli\.mjs ((?:board )?[a-z]+)/g)].map((m) => m[1])));
+  assert.ok(used.has('preflight') && used.has('board next') && used.has('board settle'), [...used].join());
+  for (const cmd of used) assert.ok(cmd === 'help' || new RegExp(`(?:^ *|\\| )${cmd} `, 'm').test(help), `help にないコマンド: ${cmd}`);
 });

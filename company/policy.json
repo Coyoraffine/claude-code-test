@@ -1,7 +1,7 @@
 {
   "version": 1,
   "autonomy": {
-    "_comment": "auto_merge_paths だけを変更し、検査を通った PR は自動マージされる。それ以外は人間の承認(マージ)が必要。このファイル自体は保護パスなので、AI は自分の権限を広げられない。",
+    "_comment": "auto_merge_paths だけを変更し、検査を通った PR は自動マージされる。それ以外は人間の承認(マージ)が必要。このファイル自体は保護パスなので、AI は自分の権限を広げられない。CLAUDE.md などの指示ファイルは、商品のフォルダの中に置いても次のセッションが読み込むので、どの階層でも保護する。",
     "auto_merge_paths": [
       "company/STATE.md",
       "company/board/**",
@@ -16,13 +16,13 @@
       "company/log/**",
       "company/reviews/**"
     ],
-    "removable_paths": [
-      "company/inbox/*"
-    ],
     "protected_paths": [
-      "CLAUDE.md",
+      "**/CLAUDE.md",
+      "**/CLAUDE.local.md",
+      "**/AGENTS.md",
+      "**/.claude/**",
+      "**/.mcp.json",
       "README.md",
-      ".claude/**",
       ".github/**",
       "ops/**",
       "tests/**",

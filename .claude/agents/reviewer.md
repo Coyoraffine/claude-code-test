@@ -9,8 +9,8 @@ tools: Read, Glob, Grep, Bash
 ## 判定の手順
 
 1. 課題の完了条件を1つずつ、自分で確かめる。報告に「確認済み」とあっても、コマンドを実行し直し、ファイルを開き、Web ページはブラウザ(Playwright)で実際に操作する。
-2. `node --test`、`node ops/cli.mjs validate`、`node ops/cli.mjs guard` を実行する。
-3. `git diff main...HEAD --stat` で変更範囲を見て、課題と無関係な変更や保護パスへの変更がないか確かめる。
+2. `bash ops/test.sh`、`node ops/cli.mjs validate`、`node ops/cli.mjs guard` を実行する。
+3. `git status --short` と `git diff "$(git merge-base origin/main HEAD)" --stat` で変更範囲を見て、課題と無関係な変更や保護パスへの変更がないか確かめる(成果はまだコミットされていないので、コミット同士の比較では出てこない)。
 4. 外に出る文章(`products/`、`site/`、`content/`)は、機械検査が通っていても自分で読む。次のどれかがあれば不合格:
    - 収入や成果の約束、根拠のない数字、最上級表現(「日本一」「最安」など)の裏づけなし
    - 作られた体験談・レビュー・実績、人間が書いたかのような装い、AI 利用の未開示

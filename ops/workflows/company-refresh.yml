@@ -2,10 +2,14 @@ name: Company refresh
 
 # main の KPI スナップショット(company/metrics/)とダッシュボード(company/DASHBOARD.md)を
 # 機械的に書き直す。数字とダッシュボードを書くのはこのワークフローだけで、AI社員は書けない(保護パス)。
+# 却下された課題と、試行回数が尽きた課題を止めるのもここで行う(規則だけで決まり、AI の判断が要らない)。
 # 売上・アクセスの取得元を接続するときは、このワークフローに取得ステップを足す。
 
 on:
   push:
+    branches: [main]
+  pull_request_target:
+    types: [closed] # 所有者が PR を閉じたら(却下)、課題ボードにすぐ反映する
     branches: [main]
   workflow_dispatch:
   schedule:
@@ -21,6 +25,10 @@ concurrency:
 
 jobs:
   refresh:
+    # マージで閉じたときは push の方で動く。フォークからの PR では動かさない
+    if: >-
+      github.event_name != 'pull_request_target' ||
+      (!github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,17 +37,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Snapshot metrics and render dashboard
+      - name: List pull requests
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/${{ github.repository }}/pulls?state=all&per_page=50" > "$RUNNER_TEMP/prs.json"
-          node ops/cli.mjs metrics --prs "$RUNNER_TEMP/prs.json"
-          node ops/cli.mjs dashboard --prs "$RUNNER_TEMP/prs.json"
-          node ops/cli.mjs validate
+        run: node ops/list-prs.mjs --out "$RUNNER_TEMP/prs.json" --repo "${{ github.repository }}"
+      - name: Settle rejected and exhausted tasks
+        id: settle
+        continue-on-error: true
+        run: node ops/cli.mjs board settle --prs "$RUNNER_TEMP/prs.json"
+      - name: Snapshot metrics
+        run: node ops/cli.mjs metrics --prs "$RUNNER_TEMP/prs.json"
+      - name: Render dashboard
+        id: dashboard
+        continue-on-error: true
+        run: node ops/cli.mjs dashboard --prs "$RUNNER_TEMP/prs.json"
       - name: Commit if changed
         run: |
-          git add company/metrics company/DASHBOARD.md
+          git add company/board company/metrics company/DASHBOARD.md
           if git diff --cached --quiet; then
             echo "変更なし"
             exit 0
@@ -49,3 +63,12 @@ jobs:
           git commit -m "chore(company): refresh metrics and dashboard"
           # GITHUB_TOKEN による push は他のワークフローを起動しないので、ループしない
           git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+      # 検証は記録を残したあとで行う。先に行うと、課題ファイルの不備ひとつでその日の数字まで残らない
+      - name: Report problems
+        env:
+          SETTLE: ${{ steps.settle.outcome }}
+          DASHBOARD: ${{ steps.dashboard.outcome }}
+        run: |
+          node ops/cli.mjs validate
+          test "$SETTLE" = success
+          test "$DASHBOARD" = success

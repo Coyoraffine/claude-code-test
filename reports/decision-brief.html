@@ -148,9 +148,10 @@ footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
 <main>
 
 <header class="col">
-  <p class="eyebrow">決裁資料 · 2026-12-16 · リポジトリ coyoraffine/claude-code-test</p>
+  <p class="eyebrow">決裁資料 · 2026-12-16(導入手順は 12-22 に改訂)· リポジトリ coyoraffine/claude-code-test</p>
   <h1>AI社員の事業モデルと導入手順</h1>
   <p class="lead">調査と土台づくりが終わりました。ここから先は、あなたにしか決められないことが2つあります。それぞれの中身と、決めたあとに何が起きるかを説明します。</p>
+  <p class="small muted">事業の案には、このページのあとに続きがあります。A は12月19日に保留になり、いま検討しているのは別の案です。最新の内容は「D案の商品案と金額の予測」を見てください。導入手順と安全装置の説明は、12月22日の自己レビューで見つかった誤りを直しました。</p>
 </header>
 
 <section class="col" style="max-width:none" aria-label="決めていただくこと">
@@ -294,7 +295,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
       <tbody>
         <tr><th scope="row">憲法</th><td><code>CLAUDE.md</code></td><td>AI社員が必ず守る13のルール。公開や支払いを自分でしない、数字を作らない、収入を約束する表現を書かない、自分の権限を広げない、など。</td></tr>
         <tr><th scope="row">手順書</th><td><code>ops/heartbeat.md</code> ほか</td><td>1回の実行で何をどの順にするか。課題は1回につき1件だけ。</td></tr>
-        <tr><th scope="row">検査ツール</th><td><code>ops/cli.mjs</code>、<code>tests/</code></td><td>実行してよいかの判定、課題の管理、表現と秘密情報の検査、承認区分の判定。テスト23件に合格しています。</td></tr>
+        <tr><th scope="row">検査ツール</th><td><code>ops/cli.mjs</code>、<code>tests/</code></td><td>実行してよいかの判定、課題の管理、表現と秘密情報の検査、承認区分の判定。自動テスト88件に合格しています(12月22日時点)。</td></tr>
         <tr><th scope="row">役割の定義</th><td><code>.claude/agents/</code></td><td>作る役、合否を判定する役、数字を見て計画する役の3つ。作る役と判定する役を分けています。</td></tr>
         <tr><th scope="row">方針</th><td><code>company/</code></td><td>自動で通してよい変更の範囲、1日の実行回数などの上限、事業の約束(事業モデル・目標・撤退基準)、課題ボード。</td></tr>
         <tr><th scope="row">承認ゲートの雛形</th><td><code>ops/workflows/</code></td><td>GitHub 上で動く自動検査2本。雛形として置いてあり、有効にするには設置作業が必要です(下の手順3)。</td></tr>
@@ -329,10 +330,11 @@ footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
     <ol class="steps">
       <li><span class="who who--ai">Claude</span><div class="body"><b>1. PR を作成する</b><p>あなたの許可をもらってから作ります。PR の説明欄に、変更点と確認方法を書きます。</p></div></li>
       <li><span class="who who--you">あなた</span><div class="body"><b>2. PR を読んでマージする</b><p>とくに <code>CLAUDE.md</code>(ルール)と <code>company/policy.json</code>(自動で通す範囲)を見てください。納得できなければ、直してほしい点をチャットで伝えてください。</p></div></li>
-      <li><span class="who who--you">あなた</span><div class="body"><b>3. 自動検査を設置する</b><p>GitHub の画面で、<code>ops/workflows/</code> の2ファイルを <code>.github/workflows/</code> へ移動します。Claude の GitHub 連携にはこのフォルダへ書き込む権限がないため、ここだけ手作業です。手順は README に書いてあります。</p></div></li>
-      <li><span class="who who--you">あなた</span><div class="body"><b>4. 事業モデルを確定し、販売先のアカウントを開設する</b><p>A なら Apify。API トークンは専用フォームに入力していただき、私やリポジトリには値が残りません。</p></div></li>
-      <li><span class="who who--ai">Claude</span><div class="body"><b>5. 定期実行を登録する</b><p>1日2回、Sonnet 5.5。登録内容は「<code>ops/heartbeat.md</code> を読んで、その手順どおりに1回分を実行する」だけです。あわせて最初の課題を課題ボードに入れます。</p></div></li>
-      <li><span class="who">自動</span><div class="body"><b>6. AI社員が動きはじめる</b><p>以降は下の図の流れを1日2回くり返します。あなたは承認待ちが出たときだけ対応します。</p></div></li>
+      <li><span class="who who--you">あなた</span><div class="body"><b>3. 自動検査を設置する</b><p>GitHub の画面で、<code>ops/workflows/</code> の2ファイルを <code>.github/workflows/</code> へ移動します。Claude の GitHub 連携にはこのフォルダへ書き込む権限がないため、手作業になります。同じ理由で、すでにある Claude のレビュー(API 課金)から AI社員の PR を外す1行も、ここで足してください。手順は README に書いてあります。</p></div></li>
+      <li><span class="who who--you">あなた</span><div class="body"><b>4. 本番の履歴を消せないようにする</b><p>GitHub の Settings で、本番(main)の削除と履歴の書き換えを禁じます。何が起きても、元の状態に戻せるようにするためです。手順は README に書いてあります。</p></div></li>
+      <li><span class="who who--you">あなた</span><div class="body"><b>5. 事業モデルを確定し、販売先のアカウントを開設する</b><p>A なら Apify。API トークンは専用フォームに入力していただき、私やリポジトリには値が残りません。</p></div></li>
+      <li><span class="who who--ai">Claude</span><div class="body"><b>6. 定期実行を登録する</b><p>1日2回の仕事と、週1回の振り返り。どちらも Sonnet 5.5 です。登録内容は「<code>ops/heartbeat.md</code>(振り返りは <code>ops/weekly-review.md</code>)を読んで、その手順どおりに1回分を実行する」だけです。あわせて最初の課題を課題ボードに入れます。</p></div></li>
+      <li><span class="who">自動</span><div class="body"><b>7. AI社員が動きはじめる</b><p>以降は下の図の流れを1日2回くり返します。あなたは承認待ちが出たときだけ対応します。</p></div></li>
     </ol>
   </div>
 
@@ -380,14 +382,14 @@ footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
         </g>
         <g fill="currentColor" font-size="11.5">
           <text x="210" y="82">起動</text>
-          <text x="210" y="198">PR を出す(自分ではマージできない)</text>
+          <text x="210" y="198">PR を出す(自分ではマージしない)</text>
           <text x="20" y="326">検査に合格</text>
           <text x="294" y="482" fill="var(--seal)">マージ = 承認</text>
         </g>
         <text x="300" y="326" font-size="11.5" fill="var(--seal)">それ以外</text>
       </svg>
     </div>
-    <figcaption>1回の実行の流れ。AI社員の成果はすべて PR として提出され、自動で取り込まれるのは社内の記録と下書きだけです。公開・価格・方針・ルールに触れる変更は、あなたがマージしたときだけ有効になります。却下したいときは PR をクローズします。</figcaption>
+    <figcaption>1回の実行の流れ。AI社員の成果はすべて PR として提出され、自動で取り込まれるのは社内の記録と下書きだけです。公開・価格・方針・ルールに触れる変更は、あなたがマージしたときだけ有効になります。却下したいときは PR をクローズします。やり直させたいときは、先に <code>retry</code> というラベルを付けてからクローズします。</figcaption>
   </figure>
 
   <div class="col">
@@ -398,17 +400,22 @@ footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
       <li><strong>商品は承認まで下書き。</strong>公開の状態に変える PR は自動では通りません。</li>
       <li><strong>数字は機械が書く。</strong>売上やアクセスは GitHub 上の自動処理だけが記録します。販売先を接続するまでは 0・未検証と表示されます。</li>
       <li><strong>上限で止まる。</strong>1日2回まで、承認待ち3件まで、1課題の試行3回まで。超えると新しい仕事を積まずに止まります。</li>
-      <li><strong>自分を増やせない。</strong>AI社員が新しいセッションや定期実行を作ることを禁じています。</li>
+      <li><strong>途中で落ちても残る。</strong>着手した時点で「作業中」の PR を出すので、落ちた回も数えられ、ダッシュボードに出ます。</li>
+      <li><strong>自分を増やさない。</strong>AI社員が新しいセッションや定期実行を作ることを禁じています。</li>
     </ul>
+    <div class="note">
+      <h3>安全装置の限界</h3>
+      <p>上の検査が働くのは、変更が PR を通ったときだけです。AI社員はあなたの GitHub アカウントとして作業するので、本番に直接書き込んだり、自分でマージしたりすることは、手順書で禁じているだけです。破れないように止める仕組みはありません。手順4は、そのときに元へ戻せるようにする備えです。</p>
+    </div>
     <div class="note note--seal">
       <h3>止め方</h3>
-      <p>本番(main)に <code>company/HALT</code> という名前のファイルを作ると、次回から何もせずに終了します(削除で再開)。完全に止めるときは、claude.ai/code のスケジュールタスクを無効にします。</p>
+      <p>本番(main)に <code>company/HALT</code> という名前のファイルを作ると、次回から何もせずに終了し、出ている PR の自動の取り込みも止まります(削除で再開)。完全に止めるときは、claude.ai/code のスケジュールタスクを無効にします。</p>
     </div>
     <h3>かかるもの</h3>
     <ul class="plain">
-      <li><strong>Claude の利用枠:</strong> 1日2回の実行ぶん。普段の利用と同じ枠から消費されます。上限に達した回は実行されません。</li>
+      <li><strong>Claude の利用枠:</strong> 1日2回の実行と、週1回の振り返りのぶん。普段の利用と同じ枠から消費されます。上限に達した回は実行されません。</li>
       <li><strong>現金の支出:</strong> なし。販売先の手数料は売上が出たときだけ発生します。有料サービスの契約は AI社員に禁じています。</li>
-      <li><strong>あなたの時間:</strong> 初回の設定(マージ、ファイルの移動、アカウント開設)と、承認待ちへの対応、週1回のレビュー確認。</li>
+      <li><strong>あなたの時間:</strong> 初回の設定(マージ、ファイルの移動、履歴の保護、アカウント開設)と、承認待ちへの対応、週1回のレビュー確認。</li>
     </ul>
     <p class="small muted">このリポジトリは公開されています。方針、課題、作業記録、下書き中の商品は誰でも読めます。非公開にしたい場合は、先にその旨を伝えてください。</p>
   </div>
