@@ -18,7 +18,8 @@ const dist = (v) => ({ n: v.length, p10: quantile(v, 0.1), p25: quantile(v, 0.25
 /**
  * 「いま新しい版を入れている環境の数」の目安。公開の累計ダウンロード数は更新のたびの再ダウンロードを含むので、
  * 版ごとのダウンロード数を使う。recent は直近 days 日に出た版のうち最大のもの(なければ null)、latest はいちばん新しい版。
- * active は recent、なければ latest。どちらも試用中の環境を含むので、有料の利用者数の上限になる。
+ * active は recent、なければ latest。試用中の環境と自動の取得を含む一方、更新していない環境は入らない。
+ * そのため、有料の利用者数の上限でも下限でもない。
  */
 export function usage(row, now, days = 120) {
   const rel = row.releases ?? [];
@@ -32,7 +33,8 @@ const DAY = 86_400_000;
 
 /**
  * 版ごとのダウンロード数 d と、その版が最新だった日数 L から、d = base + per_day × L を最小二乗で当てはめる。
- * base は版が出るたびに更新してくる環境の数(入れたまま使い続けている環境の目安。試用中や自動取得も含む)、
+ * base は版が出るたびに付く回数。更新してくる環境のほか、試用中の環境と自動の取得を含む。自動更新は利用者が
+ * 自分で有効にする設定なので、使い続けていても更新していない環境は入らない(利用者数の上限ではない)。
  * per_day は1日あたりの新しい導入。直近 windowDays 日に5つ以上の版がないと求めない。
  */
 export function updatingBase(row, now, windowDays = 240) {
@@ -60,29 +62,34 @@ export function updatingBase(row, now, windowDays = 240) {
 }
 
 /**
- * 拡張子の照会結果(ops/jetbrains-gaps.mjs の features)から、プラグイン名 → { file_type, uncontested } を作る。
- * file_type は何かの拡張子に対応すると申告していること、uncontested はそのうち無料(または同梱)の対応が1本もない拡張子があること。
+ * 拡張子の照会結果(ops/jetbrains-gaps.mjs の features)から、プラグイン名 → { listed, uncontested } を作る。
+ * listed は推奨の API に載っていること。載っていないプラグインにも、ファイル形式に対応するものはある(公開から日が浅い、審査を通っていないなど)。
+ * uncontested は、載っている形式の半分以上に、無料(または同梱)の対応が1本もないこと。1つでもあれば数える方式だと、
+ * 主な拡張子に無料の対応があるもの(`.ex` に対する `.heex` など)まで「無料の対応がない」に入ってしまう。
  */
 export function fileTypeIndex(features, modelOf) {
-  const by = new Map();
-  for (const [pattern, list] of Object.entries(features ?? {})) {
+  const tally = new Map();
+  for (const list of Object.values(features ?? {})) {
     for (const f of list ?? []) {
-      const free = (list ?? []).some((o) => o.pluginName !== f.pluginName && (o.bundled || (modelOf.get(o.pluginName) ?? 'FREE') === 'FREE'));
-      const cur = by.get(f.pluginName) ?? { file_type: true, uncontested: false };
-      if (!free) cur.uncontested = true;
-      by.set(f.pluginName, cur);
+      const free = list.some((o) => o.pluginName !== f.pluginName && (o.bundled || (modelOf.get(o.pluginName) ?? 'FREE') === 'FREE'));
+      const t = tally.get(f.pluginName) ?? { formats: 0, open: 0 };
+      t.formats += 1;
+      if (!free) t.open += 1;
+      tally.set(f.pluginName, t);
     }
   }
-  return by;
+  return new Map([...tally].map(([name, t]) => [name, { listed: true, uncontested: t.open * 2 >= t.formats }]));
 }
 
-/** 予測と集計に使う項目だけを残す(名前と売り手は持たない)。 */
 /**
- * 累計ダウンロード数から、更新による再ダウンロードを引いた回数(初回のダウンロードの目安)。
- * 版を出すたびに「更新してくる環境の数(base)」だけ回数が増えるので、base ×(版の数 − 1)を引く。
- * base を求められないもの(版が5つ未満)は引かない。版が少なければ水増しも小さい。
+ * 累計ダウンロード数から、新しい導入ではない回数を引いた目安。
+ *   - 2つ目以降の版: 版を出すたびに付く回数(base)。推定できないとき、または floor より小さいときは floor を使う。
+ *   - 最初の版: 中身に関係なく付く回数(floor。releaseFloor の下の端)。
  */
-export const firstDownloads = (total, releases, base) => Math.max(0, Math.round(total - (base ?? 0) * Math.max(0, releases - 1)));
+export function netDownloads(total, releases, base, floor = 0) {
+  if (!releases) return Math.max(0, total);
+  return Math.max(0, Math.round(total - Math.max(base ?? 0, floor) * (releases - 1) - floor));
+}
 
 /** 版ごとのダウンロード数の分布(公開から minAgeDays 日を過ぎた版だけ)。下の端が「内容に関係なく付く回数」の目安。 */
 export function releaseFloor(rows, now, minAgeDays = 30) {
@@ -90,22 +97,26 @@ export function releaseFloor(rows, now, minAgeDays = 30) {
   return { releases: v.length, p05: quantile(v, 0.05), p10: quantile(v, 0.1), p25: quantile(v, 0.25), p50: quantile(v, 0.5) };
 }
 
-export function slimPaid(rows, now, fileTypes = new Map()) {
+/** 売り手が自分で付けた分類が「プログラミング言語」。推奨に載ったか、売れたかに関係なく決まるので、比較対象を結果で選ばずに済む。 */
+const isLanguage = (r) => (r.tags ?? []).includes('Programming Language');
+
+/** 予測と集計に使う項目だけを残す(名前と売り手は持たない)。floor は版を1つ出すと中身に関係なく付く回数。 */
+export function slimPaid(rows, now, fileTypes = new Map(), floor = 0) {
   return rows.map((r) => {
     const fit = updatingBase(r, now);
     const ft = fileTypes.get(r.name);
     return {
       created: r.created, age_days: ageDays(r.created, now), paid: r.paid === true, total: r.value, releases: (r.releases ?? []).length,
       ...usage(r, now), updating_base: fit?.base ?? null, new_per_day: fit?.per_day ?? null,
-      first_downloads: firstDownloads(r.value, (r.releases ?? []).length, fit?.base),
-      file_type: ft?.file_type === true, uncontested: ft?.uncontested === true,
-      personal_annual: r.personal_annual ?? null, personal_monthly: r.personal_monthly ?? null,
+      net_downloads: netDownloads(r.value, (r.releases ?? []).length, fit?.base, floor),
+      listed: ft?.listed === true, uncontested: ft?.uncontested === true, language: isLanguage(r),
+      personal_annual: r.personal_annual ?? null, personal_monthly: r.personal_monthly ?? null, personal_perpetual: r.personal_perpetual ?? null,
       commercial_annual: r.commercial_annual ?? null, tags: r.tags ?? [],
     };
   });
 }
 
-/** 「更新してくる環境の数」が累計ダウンロードの何%か(累計 minTotal 回以上の有料プラグインだけ)。有料の利用者はこの内数とみなせる。 */
+/** 「版を出すたびに付く回数」が累計ダウンロードの何%か(累計 minTotal 回以上の有料プラグインだけ)。有料の割合を示す数字ではない。 */
 export function retention(slim, [lo, hi], minTotal = 1000) {
   const c = slim.filter((r) => r.paid && r.age_days >= lo && r.age_days <= hi && r.updating_base != null);
   const big = c.filter((r) => r.total >= minTotal);
@@ -115,18 +126,32 @@ export function retention(slim, [lo, hi], minTotal = 1000) {
   };
 }
 
-/** 公開91〜365日の有料プラグインを、ファイル形式を申告しているかどうかで分けて比べる。 */
-export function fileTypeComparison(slim, [lo, hi]) {
+/** 公開91〜365日の有料プラグインを、推奨の API に載っているか、言語サポートかどうかで分けて比べる。 */
+export function listingComparison(slim, [lo, hi]) {
   const c = slim.filter((r) => r.paid && r.age_days >= lo && r.age_days <= hi);
-  const one = (rows) => ({ n: rows.length, total: dist(rows.map((r) => r.total)), active: dist(rows.map((r) => r.active)) });
-  return { file_type: one(c.filter((r) => r.file_type)), file_type_uncontested: one(c.filter((r) => r.uncontested)), file_type_contested: one(c.filter((r) => r.file_type && !r.uncontested)), no_file_type: one(c.filter((r) => !r.file_type)) };
+  const one = (f) => { const rows = c.filter(f); return { n: rows.length, total: dist(rows.map((r) => r.total)), net_downloads: dist(rows.map((r) => r.net_downloads)), age_days_p50: quantile(rows.map((r) => r.age_days), 0.5) }; };
+  return {
+    all: one(() => true), listed: one((r) => r.listed), listed_uncontested: one((r) => r.listed && r.uncontested), listed_contested: one((r) => r.listed && !r.uncontested),
+    not_listed: one((r) => !r.listed), language: one((r) => r.language), language_listed: one((r) => r.language && r.listed), language_not_listed: one((r) => r.language && !r.listed),
+  };
+}
+
+/** 公開からの日数ごとに、推奨の API に載っている本数を数える(有料だけ)。載るまでの時間の目安。 */
+export function listingByAge(slim, bands = [[0, 30], [31, 60], [61, 90], [91, 120], [121, 365]]) {
+  const count = (rows) => ({ n: rows.length, listed: rows.filter((r) => r.listed).length });
+  return bands.map(([lo, hi]) => {
+    const c = slim.filter((r) => r.paid && r.age_days >= lo && r.age_days <= hi);
+    return { age_days: [lo, hi], all: count(c), language: count(c.filter((r) => r.language)) };
+  });
 }
 
 export function priceStats(slim) {
   const of = (rows, k) => dist(rows.map((r) => r[k]).filter((x) => x != null));
+  const subscription = (r) => r.personal_annual != null || r.personal_monthly != null || r.commercial_annual != null;
   const one = (rows) => ({
-    n: rows.length, personal_annual: of(rows, 'personal_annual'), personal_monthly: of(rows, 'personal_monthly'), commercial_annual: of(rows, 'commercial_annual'),
-    no_public_price: rows.filter((r) => r.personal_annual == null && r.personal_monthly == null && r.commercial_annual == null).length,
+    n: rows.length, personal_annual: of(rows, 'personal_annual'), personal_monthly: of(rows, 'personal_monthly'), commercial_annual: of(rows, 'commercial_annual'), personal_perpetual: of(rows, 'personal_perpetual'),
+    subscription: rows.filter(subscription).length, perpetual: rows.filter((r) => r.personal_perpetual != null).length,
+    no_public_price: rows.filter((r) => !subscription(r) && r.personal_perpetual == null).length,
   });
   return { paid: one(slim.filter((r) => r.paid)), freemium: one(slim.filter((r) => !r.paid)) };
 }
@@ -170,57 +195,81 @@ export function nicheTable(catalog, paidRows, niches, now) {
   }).sort((a, b) => b.free_downloads_sum - a.free_downloads_sum);
 }
 
-/** 年額の個人向け価格で、active の全員が払っていたとした場合の月あたりの取り分(上限)。 */
+/** 年額の個人向け価格で、active の全員が払っていたとした場合の月あたりの取り分(規模の目安。active は利用者数の上限ではない)。 */
 export const ceilingPerMonth = (r, commission) => (r.personal_annual == null ? null : round((r.active * r.personal_annual * (1 - commission)) / 12));
 
-/** 比較対象の選び方。all: 有料すべて / file_type: ファイル形式を申告 / uncontested: そのうち無料の対応がないもの。 */
-const PEER_GROUPS = { all: () => true, file_type: (r) => r.file_type, uncontested: (r) => r.file_type && r.uncontested };
+/**
+ * 比較対象の選び方。どれを選ぶかで結果が大きく変わるので、予測はすべての選び方について出す。
+ *   all: 有料すべて(A案の予測と同じく、うまくいかなかったものも全部入る)
+ *   language: 言語サポートとして出されたもの(推奨に載ったかどうかを問わない)
+ *   uncontested: 推奨に載り、無料の対応がない形式を取ったもの(載ったものだけを選んでいるので、上に偏る)
+ */
+export const PEER_GROUPS = { all: () => true, language: (r) => r.language, uncontested: (r) => r.listed && r.uncontested };
+
+/** 平均 lambda の購入件数(ポアソン分布)。件数は整数で、少ないときほど偶然に左右される。大きい値は正規分布で近似する。 */
+export function poisson(lambda, rand) {
+  if (!(lambda > 0)) return 0;
+  if (lambda > 60) {
+    const z = Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+    return Math.max(0, Math.round(lambda + Math.sqrt(lambda) * z));
+  }
+  const limit = Math.exp(-lambda);
+  let k = 0;
+  for (let p = rand(); p > limit; p *= rand()) k += 1;
+  return k;
+}
 
 /**
- * 予測。「自分のプラグインが、比較対象(peer_age_days の有料プラグインのうち peer_group に当たるもの)の
- * どれか1本と同じだけダウンロードされたら」を計算する。ダウンロード数は更新による再ダウンロードを引いた回数(first_downloads)。
- * 1年目の取り分 = ダウンロード ÷ (有料1人あたりのダウンロード数) × 年額 × (1 − 手数料)。年額の購入は1年目に1回だけ支払われる。
+ * 予測。「自分のプラグインが、比較対象(peer_age_days の有料プラグインのうち PEER_GROUPS に当たるもの)の
+ * どれか1本と同じだけダウンロードされ、そのうち一定の割合が買ったら」を計算する。
+ * 1年目の取り分 = 購入件数(平均が ダウンロード ÷ 1件あたりのダウンロード数 のポアソン分布) × 年額 × (1 − 手数料)。
+ * 年額の購入は1年目に1回だけ支払われる。ダウンロードは net_downloads(新しい導入ではない回数を引いたもの)。
+ * 比較対象は公開から1年たっていないので、日数で1年に引き延ばした場合(annualized)の中央値も添える。
  */
-export function forecast(slim, a, { draws = 200_000, seed = 20261220 } = {}) {
+export function forecast(slim, a, { draws = 100_000, seed = 20261220 } = {}) {
   const [lo, hi] = a.shared.peer_age_days;
   const inAge = slim.filter((r) => r.paid && r.age_days >= lo && r.age_days <= hi);
-  const poolOf = (group) => inAge.filter(PEER_GROUPS[group]).map((r) => r.first_downloads ?? r.total).sort((x, y) => x - y);
-  const pointsOf = (pool) => {
-    const at = (p) => pool[Math.min(pool.length - 1, Math.floor(pool.length * p))] ?? 0;
-    return { p25: at(0.25), p50: at(0.5), p75: at(0.75), p90: at(0.9), max: pool.at(-1) ?? 0 };
-  };
-  const group = a.shared.peer_group ?? 'all';
-  const pool = poolOf(group);
-  const points = pointsOf(pool);
   const levels = Object.keys(a.shared.downloads_per_payer);
   const keep = 1 - a.shared.commission;
-  const products = Object.fromEntries(Object.entries(a.products).map(([key, prod]) => [key, {
-    price_annual_usd: prod.price_annual_usd,
-    year1_usd: Object.fromEntries(levels.map((l) => [l, Object.fromEntries(Object.entries(points).map(([q, d]) => [q, round((d / a.shared.downloads_per_payer[l]) * prod.price_annual_usd * keep)]))])),
-  }]));
-  const portfolios = {};
-  for (const [name, keys] of Object.entries(a.portfolios)) {
+  const simulate = (pool, keys) => {
     const rand = mulberry32(seed);
-    const base = new Float64Array(draws); // ダウンロード × 年額 × 取り分(有料の割合を掛ける前)
+    const totals = Object.fromEntries(levels.map((l) => [l, new Float64Array(draws)]));
     for (let i = 0; i < draws; i += 1) {
-      for (const k of keys) base[i] += (pool[Math.floor(rand() * pool.length)] ?? 0) * a.products[k].price_annual_usd * keep;
+      for (const k of keys) {
+        const d = pool[Math.floor(rand() * pool.length)] ?? 0;
+        for (const l of levels) totals[l][i] += poisson(d / a.shared.downloads_per_payer[l], rand) * a.products[k].price_annual_usd * keep;
+      }
     }
-    base.sort();
-    portfolios[name] = Object.fromEntries(levels.map((l) => {
-      const per = a.shared.downloads_per_payer[l];
-      const q = (p) => round(base[Math.min(draws - 1, Math.floor(draws * p))] / per);
-      const chance = (x) => { let n = 0; for (let i = draws - 1; i >= 0 && base[i] / per >= x; i -= 1) n += 1; return round(n / draws, 3); };
-      return [l, {
-        year1_usd: { p10: q(0.1), p25: q(0.25), p50: q(0.5), p75: q(0.75), p90: q(0.9), p95: q(0.95), p99: q(0.99) },
-        chance_year1_at_least: Object.fromEntries(a.shared.milestones_usd.map((x) => [`usd_${x}`, chance(x)])),
-      }];
+    return Object.fromEntries(levels.map((l) => [l, totals[l].sort()]));
+  };
+  const groups = Object.fromEntries(Object.entries(PEER_GROUPS).map(([name, belongs]) => {
+    const peers = inAge.filter(belongs).sort((x, y) => x.net_downloads - y.net_downloads);
+    const pool = peers.map((r) => r.net_downloads);
+    const yearly = peers.map((r) => (r.net_downloads * 365) / r.age_days);
+    const at = (p) => pool[Math.min(pool.length - 1, Math.floor(pool.length * p))] ?? 0;
+    const portfolios = Object.fromEntries(Object.entries(a.portfolios).map(([key, products]) => {
+      const now = simulate(pool, products);
+      const full = simulate(yearly, products);
+      return [key, Object.fromEntries(levels.map((l) => {
+        const t = now[l];
+        const q = (v, p) => round(v[Math.min(draws - 1, Math.floor(draws * p))]);
+        const share = (n) => round(n / draws, 3);
+        return [l, {
+          year1_usd: { p10: q(t, 0.1), p25: q(t, 0.25), p50: q(t, 0.5), p75: q(t, 0.75), p90: q(t, 0.9) },
+          year1_usd_annualized_p50: q(full[l], 0.5),
+          share_no_sales: share(t.findIndex((x) => x > 0) < 0 ? draws : t.findIndex((x) => x > 0)),
+          share_year1_at_least: Object.fromEntries(a.shared.milestones_usd.map((x) => { const i = t.findIndex((v) => v >= x); return [`usd_${x}`, share(i < 0 ? 0 : draws - i)]; })),
+        }];
+      }))];
     }));
-  }
+    return [name, {
+      peers: pool.length, age_days_p50: quantile(peers.map((r) => r.age_days), 0.5),
+      net_downloads: { p10: at(0.1), p25: at(0.25), p50: at(0.5), p75: at(0.75), p90: at(0.9), max: pool.at(-1) ?? 0 }, portfolios,
+    }];
+  }));
   return {
-    method: '有料プラグインの実測値(更新による再ダウンロードを引いたダウンロード数)と仮定(有料1人あたりのダウンロード数、価格)からの計算。実績ではない。',
-    peer_age_days: a.shared.peer_age_days, peer_group: group, peers: pool.length, peer_first_downloads: points,
-    other_peer_groups: Object.fromEntries(Object.keys(PEER_GROUPS).filter((g) => g !== group).map((g) => { const p = poolOf(g); return [g, { peers: p.length, peer_first_downloads: pointsOf(p) }]; })),
-    draws, seed, products, portfolios,
+    method: '有料プラグインの実測値(新しい導入ではない回数を引いたダウンロード数)と仮定(購入1件あたりのダウンロード数、価格)からの計算。実績ではない。share_ は計算上の割合で、確率ではない。',
+    peer_age_days: a.shared.peer_age_days, draws, seed, peer_groups: groups,
   };
 }
 
@@ -236,9 +285,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     const now = new Date(paid.fetched_at);
     const featFile = path.join(arg('raw'), 'features.json');
     const modelOf = new Map([...cat.rows.map((r) => [r.name, r.model]), ...paid.rows.map((r) => [r.name, r.model])]);
-    slim = slimPaid(paid.rows, now, fs.existsSync(featFile) ? fileTypeIndex(read(featFile).features, modelOf) : new Map());
+    const floor = releaseFloor(paid.rows, now).p05;
+    slim = slimPaid(paid.rows, now, fs.existsSync(featFile) ? fileTypeIndex(read(featFile).features, modelOf) : new Map(), floor);
     if (arg('details')) { // 1本を1行に(差分を読みやすく、ファイルを小さく)
-      const headLine = JSON.stringify({ source: 'JetBrains Marketplace の公開 API(ops/jetbrains-scan.mjs)。名前と売り手は除いてある。', fetched_at: paid.fetched_at }).slice(0, -1);
+      const headLine = JSON.stringify({ source: 'JetBrains Marketplace の公開 API(ops/jetbrains-scan.mjs)。名前と売り手は除いてある。', fetched_at: paid.fetched_at, note: paid.note, floor_per_release: floor }).slice(0, -1);
       fs.writeFileSync(arg('details'), `${headLine},"plugins":[\n${slim.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`);
     }
     if (arg('out')) {
@@ -251,7 +301,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       const named = (r) => { const f = updatingBase(r, now); return { name: r.name, created: r.created, total: r.value, releases: r.releases.length, ...usage(r, now), updating_base: f?.base ?? null, new_per_day: f?.per_day ?? null, personal_annual: r.personal_annual, personal_monthly: r.personal_monthly, tags: r.tags }; };
       const firstMonth = slim.filter((r) => r.paid && r.age_days <= 30).map((r) => r.total);
       write(arg('out'), {
-        source: 'JetBrains Marketplace の公開 API(認証なし)', fetched_at: paid.fetched_at,
+        source: 'JetBrains Marketplace の公開 API(認証なし)', fetched_at: paid.fetched_at, note: paid.note, fetch_failures: { catalog: cat.failures?.length ?? null, paid: paid.failures?.length ?? null },
         catalog: { rows: cat.rows.length, note: '検索 API が返す上限の1万本(ダウンロード数の多い順)', min_downloads: Math.min(...cat.rows.map((r) => r.downloads)), by_model: cat.rows.reduce((o, r) => { o[r.model] = (o[r.model] ?? 0) + 1; return o; }, {}), free_by_jetbrains: free.filter((r) => /^JetBrains/i.test(r.vendor ?? '')).length, free_by_last_update: count(free), free_100k_downloads_by_last_update: count(free.filter((r) => r.downloads >= 100000)) },
         prices_usd: priceStats(slim),
         cohorts_paid: cohortTable(slim),
@@ -259,8 +309,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         floor_per_release: { note: '有料プラグインの版ごとのダウンロード数(公開から30日を過ぎた版)。下の端は、使われていないプラグインでも版を出すたびに付く回数の目安。', ...releaseFloor(paid.rows, now) },
         retention_91_365: retention(slim, [91, 365]),
         retention_366_730: retention(slim, [366, 730]),
-        file_type_91_365: fileTypeComparison(slim, [91, 365]),
-        ceiling_per_month_91_365: { note: '公開91〜365日の有料プラグインについて、active の全員が年額の個人向け価格を払っていたとした場合の月あたりの取り分(手数料15%を引いた後)。実際はこれより少ない。', ...dist(ceil), at_least: Object.fromEntries([20, 100, 500, 1000].map((t) => [t, ceil.filter((x) => x >= t).length])) },
+        listing_91_365: { note: '推奨の API に載っているかどうかの比較。載っていないものにも、ファイル形式に対応するものはある。', ...listingComparison(slim, [91, 365]) },
+        listing_by_age: { note: '有料プラグインのうち、推奨の API に載っている本数。公開からの日数ごと。', bands: listingByAge(slim) },
+        ceiling_per_month_91_365: { note: '公開91〜365日の有料プラグインについて、active の全員が年額の個人向け価格を払っていたとした場合の月あたりの取り分(手数料15%を引いた後)。規模の目安で、active は利用者数の上限ではない。', ...dist(ceil), at_least: Object.fromEntries([20, 100, 500, 1000].map((t) => [t, ceil.filter((x) => x >= t).length])) },
         top_paid_91_365_by_active: paid.rows.filter((r) => r.paid && ageDays(r.created, now) >= 91 && ageDays(r.created, now) <= 365).sort((x, y) => usage(y, now).active - usage(x, now).active).slice(0, 25).map(named),
         niches: arg('niches') ? nicheTable(cat.rows, paid.rows, read(arg('niches')), now) : undefined,
       });

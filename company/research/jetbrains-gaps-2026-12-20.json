@@ -2,14 +2,15 @@
  "source": "JetBrains Marketplace の公開 API(拡張子に対応するプラグインの照会)、GitHub Linguist の言語一覧、GitHub の検索 API(言語別のリポジトリ数)",
  "fetched_at": "2026-12-20T06:48:33.489Z",
  "languages": 851,
- "patterns_queried": 1367,
+ "patterns_queried": 1897,
  "failed_queries": 0,
  "by_status": {
-  "free_current": 285,
-  "none": 348,
+  "free_current": 290,
+  "none": 340,
   "paid_only": 17,
-  "bundled": 67,
-  "free_stale": 134
+  "bundled": 71,
+  "free_stale": 127,
+  "no_pattern": 6
  },
  "repos_counted": 536,
  "none_top": [
@@ -246,18 +247,6 @@
     "*.io"
    ],
    "github_repos": 5192,
-   "plugins": []
-  },
-  {
-   "lang": "Raku",
-   "type": "programming",
-   "patterns": [
-    "*.6pl",
-    "*.6pm",
-    "*.nqp",
-    "*.p6"
-   ],
-   "github_repos": 4778,
    "plugins": []
   },
   {
@@ -598,6 +587,15 @@
    ],
    "github_repos": 646,
    "plugins": []
+  },
+  {
+   "lang": "Gno",
+   "type": "programming",
+   "patterns": [
+    "*.gno"
+   ],
+   "github_repos": 636,
+   "plugins": []
   }
  ],
  "paid_only": [
@@ -910,7 +908,8 @@
    "patterns": [
     "*.te",
     "file_contexts",
-    "genfs_contexts"
+    "genfs_contexts",
+    "initial_sids"
    ],
    "github_repos": 2,
    "plugins": [
@@ -963,29 +962,6 @@
      "model": "FREE",
      "updated": "2025-01-01",
      "downloads": 96239
-    }
-   ]
-  },
-  {
-   "lang": "Svelte",
-   "type": "markup",
-   "patterns": [
-    "*.svelte"
-   ],
-   "github_repos": 173529,
-   "plugins": [
-    {
-     "name": "Svelte",
-     "model": "FREE",
-     "updated": "2017-09-24",
-     "downloads": 20540
-    },
-    {
-     "name": "Svelte Hero",
-     "model": "PAID",
-     "updated": "2026-10-04",
-     "downloads": 2729,
-     "created": "2026-05-02"
     }
    ]
   },
@@ -1347,7 +1323,8 @@
    "patterns": [
     "*.mbt",
     "moon.mod",
-    "moon.pkg"
+    "moon.pkg",
+    "pkg.generated.mbti"
    ],
    "github_repos": 4642,
    "plugins": [
@@ -1795,6 +1772,345 @@
      "downloads": 5388
     }
    ]
+  },
+  {
+   "lang": "P4",
+   "type": "programming",
+   "patterns": [
+    "*.p4"
+   ],
+   "github_repos": 1365,
+   "plugins": [
+    {
+     "name": "P4 Language Support",
+     "model": "FREE",
+     "updated": "2018-10-05",
+     "downloads": 5098
+    }
+   ]
   }
- ]
+ ],
+ "stale_leaders": {
+  "note": "無料の定番(累計5万回以上)が2年以上更新されていない形式。定番のプラグインごと。",
+  "plugins": [
+   {
+    "name": "BashSupport",
+    "downloads": 14499958,
+    "updated": "2020-07-24",
+    "patterns": [
+     "*.sh",
+     "*.bash",
+     ".bash_aliases",
+     ".bash_logout",
+     ".bash_profile",
+     ".bashrc",
+     ".profile"
+    ],
+    "paid": [
+     "BashSupport Pro Shell & Zsh"
+    ],
+    "fresh_free": [
+     "Shell Script"
+    ]
+   },
+   {
+    "name": "CMD Support",
+    "downloads": 2258657,
+    "updated": "2015-03-05",
+    "patterns": [
+     "*.bat",
+     "*.cmd"
+    ],
+    "paid": [
+     "BatchCraft: Batch & CMD",
+     "Batch & CMD Scripts",
+     "Batchsmith: Batch & CMD"
+    ],
+    "fresh_free": [
+     "EPICS Workbench"
+    ]
+   },
+   {
+    "name": "Database Tools and SQL for WebStorm",
+    "downloads": 1091090,
+    "updated": "2024-09-19",
+    "patterns": [
+     "*.cql",
+     "*.pls",
+     "*.pck"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "Neo4j Toolkit",
+     "GraphDatabase"
+    ]
+   },
+   {
+    "name": "IntelliBot",
+    "downloads": 567929,
+    "updated": "2016-05-31",
+    "patterns": [
+     "*.robot"
+    ],
+    "paid": [
+     "Robot Framework Professional"
+    ],
+    "fresh_free": [
+     "Hyper RobotFramework Support",
+     "RobotFramework Helper",
+     "RobotCode - Robot Framework Support",
+     "Xeon RobotFramework Support"
+    ]
+   },
+   {
+    "name": "Thrift Support",
+    "downloads": 361236,
+    "updated": "2022-05-26",
+    "patterns": [
+     "*.thrift"
+    ],
+    "paid": [
+     "Thrift Hero"
+    ],
+    "fresh_free": [
+     "Thrift Support (fork)"
+    ]
+   },
+   {
+    "name": "DOT Language",
+    "downloads": 155226,
+    "updated": "2024-08-01",
+    "patterns": [
+     "*.dot",
+     "*.gv"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "Document Viewer",
+     "Dot Base"
+    ]
+   },
+   {
+    "name": "SVG2VectorDrawable",
+    "downloads": 152944,
+    "updated": "2024-01-02",
+    "patterns": [
+     "*.svg"
+    ],
+    "paid": [],
+    "fresh_free": []
+   },
+   {
+    "name": "I-Pascal",
+    "downloads": 152031,
+    "updated": "2020-06-18",
+    "patterns": [
+     "*.pas",
+     "*.dpr",
+     "*.lpr"
+    ],
+    "paid": [
+     "Pascal Flow",
+     "Flexible for Pascal & Delphi"
+    ],
+    "fresh_free": []
+   },
+   {
+    "name": "Matlab Support",
+    "downloads": 138657,
+    "updated": "2023-06-11",
+    "patterns": [
+     "*.m"
+    ],
+    "paid": [
+     "Wolfram Language",
+     "Matrix Hero - MATLAB IDE"
+    ],
+    "fresh_free": [
+     "CLion C and C++",
+     "C/C++ for JetBrains Client",
+     "Magma"
+    ]
+   },
+   {
+    "name": "Eclipser",
+    "downloads": 117162,
+    "updated": "2024-06-17",
+    "patterns": [
+     "*.launch"
+    ],
+    "paid": [
+     "Robot Interfaces"
+    ],
+    "fresh_free": []
+   },
+   {
+    "name": "GDScript",
+    "downloads": 111974,
+    "updated": "2023-07-25",
+    "patterns": [
+     "*.gd",
+     "*.tres",
+     "*.tscn"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "Godot-JVM"
+    ]
+   },
+   {
+    "name": "AppleScript Support",
+    "downloads": 82630,
+    "updated": "2021-10-05",
+    "patterns": [
+     "*.applescript",
+     "*.scpt"
+    ],
+    "paid": [
+     "AppleScript Toolkit"
+    ],
+    "fresh_free": []
+   },
+   {
+    "name": "RAML Plugin For IntelliJ",
+    "downloads": 81210,
+    "updated": "2017-08-16",
+    "patterns": [
+     "*.raml"
+    ],
+    "paid": [],
+    "fresh_free": []
+   },
+   {
+    "name": "Hatchery",
+    "downloads": 78441,
+    "updated": "2023-08-08",
+    "patterns": [
+     "*.msg",
+     "*.srv",
+     "*.rviz",
+     "*.xacro"
+    ],
+    "paid": [
+     "Robot Interfaces"
+    ],
+    "fresh_free": [
+     "MailKit",
+     "Mail View"
+    ]
+   },
+   {
+    "name": "Julia",
+    "downloads": 78214,
+    "updated": "2021-02-23",
+    "patterns": [
+     "*.jl"
+    ],
+    "paid": [
+     "Flexible Julia"
+    ],
+    "fresh_free": []
+   },
+   {
+    "name": "NASM Assembly Language",
+    "downloads": 76496,
+    "updated": "2023-07-18",
+    "patterns": [
+     "*.nasm"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "Wave Language",
+     "Advanced Assembly"
+    ]
+   },
+   {
+    "name": "Jsonnet",
+    "downloads": 68976,
+    "updated": "2024-03-09",
+    "patterns": [
+     "*.jsonnet",
+     "*.libsonnet"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "Jsonnet Language Server"
+    ]
+   },
+   {
+    "name": "i18n Ally",
+    "downloads": 66103,
+    "updated": "2024-10-12",
+    "patterns": [
+     "*.xlf",
+     "*.xliff"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "Neos Support",
+     "Auto Localizer"
+    ]
+   },
+   {
+    "name": "HaskForce",
+    "downloads": 61900,
+    "updated": "2021-06-01",
+    "patterns": [
+     "*.cabal",
+     "*.hs",
+     "*.lhs"
+    ],
+    "paid": [
+     "Flexible Haskell"
+    ],
+    "fresh_free": [
+     "Haskell LSP"
+    ]
+   },
+   {
+    "name": "Dust",
+    "downloads": 60255,
+    "updated": "2014-08-21",
+    "patterns": [
+     "*.tl"
+    ],
+    "paid": [],
+    "fresh_free": []
+   },
+   {
+    "name": "Pig",
+    "downloads": 59204,
+    "updated": "2015-03-21",
+    "patterns": [
+     "*.pig"
+    ],
+    "paid": [],
+    "fresh_free": []
+   },
+   {
+    "name": "Logtalk",
+    "downloads": 58002,
+    "updated": "2019-12-07",
+    "patterns": [
+     "*.lgt",
+     "*.logtalk",
+     "*.prolog"
+    ],
+    "paid": [],
+    "fresh_free": []
+   },
+   {
+    "name": "StringTemplate v4",
+    "downloads": 55198,
+    "updated": "2023-11-07",
+    "patterns": [
+     "*.st"
+    ],
+    "paid": [],
+    "fresh_free": [
+     "EPICS Workbench"
+    ]
+   }
+  ]
+ }
 }

@@ -35,18 +35,23 @@ export function parseLanguages(text) {
   return out;
 }
 
-/** 照会する名前の形にする。拡張子は "*.ext"、ファイル名はそのまま。 */
-export const patternsOf = (lang, maxExt = 6) => [...lang.extensions.slice(0, maxExt).map((e) => `*${e}`), ...lang.filenames.slice(0, 2)];
+/** 照会する名前の形にする。拡張子は "*.ext"、ファイル名はそのまま。途中で打ち切ると対応の見落としになるので、すべて照会する。 */
+export const patternsOf = (lang) => [...lang.extensions.map((e) => `*${e}`), ...lang.filenames];
 
 /**
  * 言語ごとの状況を判定する。
- *   bundled: IDE に同梱のプラグインが対応 / free: 無料のプラグインがある / paid_only: 有料・一部有料だけ / none: 1本もない
+ *   bundled: IDE に同梱のプラグインが対応 / free_current: 無料の対応があり1年以内に更新 / free_stale: 無料の対応はあるが1年以上更新なし
+ *   paid_only: 有料・一部有料だけ / none: 1本もない
+ *   no_pattern: 拡張子もファイル名も登録されていない(照会できない) / unknown: 照会に失敗したものがあり、「ない」とは言えない
+ * none は「推奨の API に載っているものがない」という意味で、公開されていないという意味ではない(公開から1〜2か月は載らないことが多い)。
  * known は名前 → { model, updated, downloads } の対応(カタログと有料の一覧から作る)。一覧にないプラグインは小規模な無料として扱う。
  */
 export function classify(lang, features, known, now) {
   const plugins = new Map();
   let bundled = false;
-  for (const p of patternsOf(lang)) {
+  const patterns = patternsOf(lang);
+  const failed = patterns.some((p) => features[p] == null);
+  for (const p of patterns) {
     for (const f of features[p] ?? []) {
       if (f.bundled) bundled = true;
       plugins.set(f.pluginName, known.get(f.pluginName) ?? { model: 'FREE', updated: null, downloads: null });
@@ -55,8 +60,31 @@ export function classify(lang, features, known, now) {
   const list = [...plugins.entries()].map(([name, k]) => ({ name, ...k }));
   const free = list.filter((p) => p.model === 'FREE');
   const fresh = (p) => p.updated && ageDays(p.updated, now) <= 365;
-  const status = bundled ? 'bundled' : !list.length ? 'none' : !free.length ? 'paid_only' : free.some(fresh) ? 'free_current' : 'free_stale';
+  const found = bundled ? 'bundled' : !list.length ? 'none' : !free.length ? 'paid_only' : free.some(fresh) ? 'free_current' : 'free_stale';
+  // 失敗した照会に、まだ見えていない対応が隠れているかもしれない。答えが変わらない2つ以外は「不明」にする
+  const status = !patterns.length ? 'no_pattern' : failed && !['bundled', 'free_current'].includes(found) ? 'unknown' : found;
   return { status, plugins: list };
+}
+
+/**
+ * 「無料の定番(いちばんダウンロードの多い無料プラグイン)が古いまま残っている形式」を、定番ごとにまとめて返す。
+ * paid は同じ形式に載っている有料・一部有料、fresh_free は1年以内に更新された別の無料。IDE に同梱の対応がある形式は除く。
+ */
+export function staleLeaders(features, known, now, { minDownloads = 50_000, minDays = 730 } = {}) {
+  const by = new Map();
+  for (const [pattern, list] of Object.entries(features)) {
+    if (!list?.length || list.some((f) => f.bundled)) continue;
+    const all = list.map((f) => ({ name: f.pluginName, ...known.get(f.pluginName) }));
+    const free = all.filter((p) => p.model === 'FREE' && p.downloads != null).sort((a, b) => b.downloads - a.downloads);
+    const top = free[0];
+    if (!top || top.downloads < minDownloads || !top.updated || ageDays(top.updated, now) <= minDays) continue;
+    const e = by.get(top.name) ?? { name: top.name, downloads: top.downloads, updated: top.updated, patterns: [], paid: new Set(), fresh_free: new Set() };
+    e.patterns.push(pattern);
+    for (const p of all) if (p.model === 'PAID' || p.model === 'FREEMIUM') e.paid.add(p.name);
+    for (const p of free) if (p.updated && ageDays(p.updated, now) <= 365) e.fresh_free.add(p.name);
+    by.set(top.name, e);
+  }
+  return [...by.values()].map((e) => ({ ...e, paid: [...e.paid], fresh_free: [...e.fresh_free] })).sort((a, b) => b.downloads - a.downloads);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -84,9 +112,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const cat = read('catalog.json', { rows: [] });
   const paid = read('paid.json', { rows: [] });
   const known = new Map();
-  for (const r of cat.rows) known.set(r.name, { model: r.model, updated: r.updated, downloads: r.downloads });
+  // カタログは多い順。同名のプラグインがあるので、先に出た(ダウンロードの多い)ほうを使う
+  for (const r of cat.rows) if (!known.has(r.name)) known.set(r.name, { model: r.model, updated: r.updated, downloads: r.downloads });
   for (const r of paid.rows) known.set(r.name, { model: r.model, updated: r.releases?.[0]?.date ?? null, downloads: r.value, created: r.created });
-  const rows = langs.map((l) => ({ lang: l.name, type: l.type, patterns: patternsOf(l), failed: patternsOf(l).some((p) => feat.features[p] === null), ...classify(l, feat.features, known, now) }));
+  const rows = langs.map((l) => ({ lang: l.name, type: l.type, patterns: patternsOf(l), ...classify(l, feat.features, known, now) }));
   const repos = read('repos.json', {});
   if (has('count-repos')) {
     const todo = rows.filter((r) => ['none', 'paid_only', 'free_stale'].includes(r.status) && !(r.lang in repos));
@@ -114,6 +143,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       fetched_at: feat.fetched_at, languages: rows.length, patterns_queried: Object.keys(feat.features).length, failed_queries: Object.values(feat.features).filter((v) => v === null).length,
       by_status: count, repos_counted: Object.keys(repos).length,
       none_top: top('none', 60), paid_only: top('paid_only', 80), free_stale_top: top('free_stale', 40),
+      stale_leaders: { note: '無料の定番(累計5万回以上)が2年以上更新されていない形式。定番のプラグインごと。', plugins: staleLeaders(feat.features, known, now) },
     }, null, 1)}\n`);
   }
 }

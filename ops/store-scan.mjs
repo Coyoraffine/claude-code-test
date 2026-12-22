@@ -117,6 +117,17 @@ export async function getJson(url) {
   }
 }
 
+/**
+ * 取得できなければ fallback を返すが、理由を failures に残す(黙って欠けたまま集計しないため)。
+ * 404 は「存在しない」という答えなので、失敗には数えない。
+ */
+export async function getOr(url, fallback, failures, get = getJson) {
+  try { return await get(url); } catch (e) {
+    if (!/HTTP 404/.test(e.message)) failures.push(e.message);
+    return fallback;
+  }
+}
+
 export async function mapPool(items, size, fn) {
   const out = new Array(items.length);
   let next = 0;
@@ -162,7 +173,7 @@ async function scanFirefox(now, log) {
   }, now, { batch: 3, maxPages: 600, log });
 }
 
-async function scanJetbrains(now, log) {
+async function scanJetbrains(now, log, failures) {
   const list = [];
   for (const model of ['PAID', 'FREEMIUM']) {
     for (let offset = 0; ; offset += 20) {
@@ -173,15 +184,15 @@ async function scanJetbrains(now, log) {
   }
   log?.(`  一覧 ${list.length} 件`);
   const rows = await mapPool(list, 6, async (x) => {
-    const ups = await getJson(`https://plugins.jetbrains.com/api/plugins/${x.id}/updates?size=2000`).catch(() => []);
+    const ups = await getOr(`https://plugins.jetbrains.com/api/plugins/${x.id}/updates?size=2000`, [], failures);
     const first = Math.min(...ups.map((u) => Number(u.cdate)).filter(Boolean));
-    const detail = await getJson(`https://plugins.jetbrains.com/api/plugins/${x.id}`).catch(() => null);
+    const detail = await getOr(`https://plugins.jetbrains.com/api/plugins/${x.id}`, null, failures);
     return { ...x, seq: x.id, id: `${x.id}-${x.name}`, created: Number.isFinite(first) ? new Date(first).toISOString().slice(0, 10) : null, paid: x.model === 'PAID', ...sellerOf(detail) };
   });
   return { total: list.length, rows: monotoneCreated(rows.filter((r) => r.created)) };
 }
 
-async function scanAtlassian(now, log) {
+async function scanAtlassian(now, log, failures) {
   const base = 'https://marketplace.atlassian.com/rest/2/addons';
   const first = await getJson(`${base}?cost=paid&hosting=cloud&limit=50&offset=0`);
   const offsets = Array.from({ length: Math.ceil(first.count / 50) }, (_, i) => i * 50);
@@ -193,8 +204,8 @@ async function scanAtlassian(now, log) {
   // アプリごとに、いちばん古い版の公開日を調べる(版の一覧は新しい順なので、件数を見てから最後の1件を取る)。
   let done = 0;
   const rows = await mapPool(all, 8, async (a) => {
-    const head = await getJson(`${base}/${encodeURIComponent(a.key)}/versions?limit=1`).catch(() => null);
-    const last = !head?.count || head.count === 1 ? head : await getJson(`${base}/${encodeURIComponent(a.key)}/versions?limit=1&offset=${head.count - 1}`).catch(() => null);
+    const head = await getOr(`${base}/${encodeURIComponent(a.key)}/versions?limit=1`, null, failures);
+    const last = !head?.count || head.count === 1 ? head : await getOr(`${base}/${encodeURIComponent(a.key)}/versions?limit=1&offset=${head.count - 1}`, null, failures);
     const date = last?._embedded?.versions?.[0]?.release?.date;
     done += 1;
     if (done % 500 === 0) log?.(`  公開日 ${done} 件`);
@@ -210,28 +221,31 @@ const STORES = {
   atl: { label: 'Atlassian Marketplace(有料・クラウド向けアプリ)', metric: '導入中の環境の数(試用を含む)', thresholds: [1, 3, 5, 10, 17, 34, 100, 1000], scan: scanAtlassian },
 };
 
-export async function scan({ only = Object.keys(STORES), rawDir, fromRaw, log = () => {} } = {}) {
-  const now = new Date();
+export async function scan({ only = Object.keys(STORES), rawDir, fromRaw, log = () => {}, now = new Date() } = {}) {
   const out = { source: '各ストア公式の公開 API(認証なし)', fetched_at: now.toISOString(), stores: {} };
   for (const key of only) {
     const s = STORES[key];
     if (!s) throw new Error(`unknown store: ${key}`);
     log(`${key}: ${s.label}`);
-    const scanned = fromRaw ? JSON.parse(fs.readFileSync(path.join(fromRaw, `${key}.json`), 'utf8')) : await s.scan(now, log);
+    const failures = [];
+    const scanned = fromRaw ? JSON.parse(fs.readFileSync(path.join(fromRaw, `${key}.json`), 'utf8')) : { ...(await s.scan(now, log, failures)), fetched_at: now.toISOString(), failures };
+    // 保存済みの行を集計し直すときは、公開からの日数を取得した時刻で数える(集計した時刻で数えると、日数の区分がずれる)
+    if (!scanned.fetched_at) throw new Error(`${key}.json に fetched_at(取得した時刻)がありません。取得し直してください`);
+    const at = new Date(scanned.fetched_at);
     const total = scanned.total;
-    const rows = scanned.rows.filter((r) => ageDays(r.created, now) <= 365);
-    if (rawDir) fs.writeFileSync(path.join(rawDir, `${key}.json`), JSON.stringify({ total, rows }));
+    const rows = scanned.rows.filter((r) => ageDays(r.created, at) <= 365);
+    if (rawDir) fs.writeFileSync(path.join(rawDir, `${key}.json`), JSON.stringify({ fetched_at: scanned.fetched_at, failures: scanned.failures ?? [], total, rows }));
     const entry = {
-      label: s.label, metric: s.metric, listed_total: total, fetched_within_365_days: rows.length,
+      label: s.label, metric: s.metric, fetched_at: scanned.fetched_at, fetch_failures: (scanned.failures ?? []).length, listed_total: total, fetched_within_365_days: rows.length,
       oldest_created: rows.reduce((m, r) => (!m || r.created < m ? String(r.created).slice(0, 10) : m), null),
       new_per_month: monthlyCounts(rows),
-      cohorts: cohortStats(rows, now, s.thresholds), top_91_365: topOfCohort(rows, now),
+      cohorts: cohortStats(rows, at, s.thresholds), top_91_365: topOfCohort(rows, at),
     };
-    if (rows.some((r) => r.paid !== undefined)) entry.cohorts_paid_only = cohortStats(rows.filter((r) => r.paid), now, s.thresholds);
+    if (rows.some((r) => r.paid !== undefined)) entry.cohorts_paid_only = cohortStats(rows.filter((r) => r.paid), at, s.thresholds);
     if (rows.some((r) => r.vendor != null)) {
       entry.sellers = sellerStats(rows);
       entry.sellers_paid_only = sellerStats(rows.filter((r) => r.paid));
-      entry.tags_91_365 = tagStats(rows, now);
+      entry.tags_91_365 = tagStats(rows, at);
     }
     out.stores[key] = entry;
   }

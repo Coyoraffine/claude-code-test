@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ageDays, cohortStats, topOfCohort, monotoneCreated, monthlyCounts, sellerOf, sellerStats, tagStats } from '../ops/store-scan.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ageDays, cohortStats, topOfCohort, monotoneCreated, monthlyCounts, sellerOf, sellerStats, tagStats, getOr, scan } from '../ops/store-scan.mjs';
 
 const now = new Date('2026-12-20T12:00:00Z');
 const row = (created, value, id = `x-${created}-${value}`) => ({ id, created, value });
@@ -75,4 +78,30 @@ test('tagStats: 公開91〜365日だけを、本数の多い分類から返す',
   ];
   assert.deepEqual(tagStats(rows, now, 2), [{ tag: 'A', n: 3, p50: 200, p90: 300 }]);
   assert.deepEqual(tagStats(rows, now, 1).map((t) => t.tag), ['A', 'B']);
+});
+
+test('getOr: 取得の失敗を黙って捨てず、理由を残す(404 は「ない」という答えなので数えない)', async () => {
+  const failures = [];
+  const failing = (msg) => async (url) => { throw new Error(`${url}: ${msg}`); };
+  assert.deepEqual(await getOr('u1', [], failures, async () => [1]), [1]);
+  assert.deepEqual(await getOr('u2', [], failures, failing('HTTP 404')), []);
+  assert.deepEqual(failures, []);
+  assert.equal(await getOr('u3', null, failures, failing('HTTP 503')), null);
+  assert.deepEqual(failures, ['u3: HTTP 503']);
+});
+
+test('scan --from-raw: 公開からの日数を、集計した時刻ではなく取得した時刻で数える', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'raw-'));
+  try {
+    const rows = [{ id: 'a', created: '2026-05-15', value: 10 }, { id: 'b', created: '2026-01-10', value: 200 }];
+    fs.writeFileSync(path.join(dir, 'wp.json'), JSON.stringify({ fetched_at: '2026-06-01T00:00:00.000Z', failures: ['x: HTTP 503'], total: 2, rows }));
+    const out = await scan({ only: ['wp'], fromRaw: dir, now });
+    const { cohorts, fetched_at, fetch_failures } = out.stores.wp;
+    assert.deepEqual([cohorts['0-30'].n, cohorts['31-90'].n, cohorts['91-365'].n], [1, 0, 1]); // 12月に数えると 0 / 0 / 2 になる
+    assert.deepEqual([fetched_at, fetch_failures], ['2026-06-01T00:00:00.000Z', 1]);
+    fs.writeFileSync(path.join(dir, 'wp.json'), JSON.stringify({ total: 2, rows }));
+    await assert.rejects(scan({ only: ['wp'], fromRaw: dir, now }), /fetched_at/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

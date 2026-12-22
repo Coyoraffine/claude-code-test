@@ -1,0 +1,208 @@
+{
+  "note": "D案の自己レビュー(2026-12-22)で測った値。GitHub の検索 API、JetBrains Marketplace の公開 API から取得。売り手の名前は含まない。",
+  "fetched_at": "2026-12-22T09:56:47.269Z",
+  "github_repos": {
+    "note": "その言語が主のリポジトリの数と、2025-12-22 より後に更新があった数",
+    "languages": {
+      "Ada": {
+        "repos": 10804,
+        "pushed_within_a_year": 4102
+      },
+      "xBase": {
+        "repos": 4697,
+        "pushed_within_a_year": 1073
+      },
+      "Gnuplot": {
+        "repos": 3782,
+        "pushed_within_a_year": 978
+      },
+      "Nunjucks": {
+        "repos": 16486,
+        "pushed_within_a_year": 6066
+      },
+      "ABAP": {
+        "repos": 15366,
+        "pushed_within_a_year": 5601
+      },
+      "Procfile": {
+        "repos": 4129,
+        "pushed_within_a_year": 1596
+      },
+      "YARA": {
+        "repos": 3046,
+        "pushed_within_a_year": 1247
+      }
+    }
+  },
+  "xbase_keywords": {
+    "note": "言語が xBase のリポジトリのうち、名前・説明などにその語を含む数(重複あり)",
+    "keywords": {
+      "advpl": 779,
+      "protheus": 385,
+      "totvs": 266,
+      "harbour": 295,
+      "clipper": 128,
+      "foxpro": 263,
+      "vfp": 279
+    }
+  },
+  "recommended_plugins": {
+    "note": "推奨の API がその拡張子に返すプラグイン名(空は「なし」)",
+    "patterns": {
+      "*.adb": [],
+      "*.ads": [],
+      "*.ada": [],
+      "*.prg": [],
+      "*.ch": [],
+      "*.prw": [],
+      "*.gnuplot": [],
+      "*.gnu": [],
+      "*.plt": [],
+      "*.plot": [],
+      "*.gp": [
+        "PARI/GP"
+      ],
+      "*.p": [
+        "Parser for IDEA",
+        "Parser 3 Support"
+      ],
+      "*.do": [],
+      "*.ado": [],
+      "*.sas": [],
+      "*.gd": [
+        "GDScript",
+        "GdScript"
+      ],
+      "*.raml": [
+        "RAML Plugin For IntelliJ",
+        "Mulesoft: DataWeave RAML RestSdk"
+      ]
+    }
+  },
+  "ada_plugin": {
+    "downloads": 3826,
+    "versions": [
+      {
+        "date": "2019-02-08",
+        "version": "0.6-dev",
+        "ide_until": "193.*",
+        "downloads": 3709
+      },
+      {
+        "date": "2019-02-01",
+        "version": "0.5-dev",
+        "ide_until": "182.*",
+        "downloads": 49
+      },
+      {
+        "date": "2019-01-31",
+        "version": "0.4-dev",
+        "ide_until": "182.*",
+        "downloads": 68
+      }
+    ],
+    "per_day": 1.9
+  },
+  "background_rate": {
+    "note": "2018年6月〜2020年1月で更新が止まり、いまの IDE に入らない無料プラグイン(累計2,000〜8,000回)に、1日あたり何回付いているか",
+    "n": 40,
+    "per_day_p25": 1.4,
+    "per_day_p50": 1.9,
+    "per_day_p75": 4.2
+  },
+  "downloads_per_day_by_listing": {
+    "note": "有料プラグインの1日あたりのダウンロード数(2026-12-20 から 2026-12-22 までの 2.1日間の差)。推奨の API に載っているかどうかで分けた",
+    "bands": [
+      {
+        "age_days": [
+          31,
+          60
+        ],
+        "listed": {
+          "n": 12,
+          "per_day_p50": 8.5
+        },
+        "not_listed": {
+          "n": 99,
+          "per_day_p50": 0.5
+        }
+      },
+      {
+        "age_days": [
+          61,
+          90
+        ],
+        "listed": {
+          "n": 7,
+          "per_day_p50": 7.1
+        },
+        "not_listed": {
+          "n": 53,
+          "per_day_p50": 0.9
+        }
+      },
+      {
+        "age_days": [
+          91,
+          365
+        ],
+        "listed": {
+          "n": 34,
+          "per_day_p50": 3.3
+        },
+        "not_listed": {
+          "n": 159,
+          "per_day_p50": 0.5
+        }
+      }
+    ]
+  },
+  "recent_small_niche_entrants": {
+    "note": "利用者の少ない形式に、2026年10月以降に最初の版が出たプラグイン(名前と説明での検索から。最初の版の日付は版の一覧による)",
+    "fetched_at": "2026-12-22T10:12:11Z",
+    "plugins": [
+      {
+        "format": "LilyPond",
+        "name": "LilyPond Support",
+        "model": "FREE",
+        "first_release": "2026-12-05",
+        "downloads": 23
+      },
+      {
+        "format": "Bison / Flex",
+        "name": "Bison & Flex",
+        "model": "FREEMIUM",
+        "first_release": "2026-11-08",
+        "downloads": 82
+      },
+      {
+        "format": "SRT / WebVTT",
+        "name": "SRT and WebVTT Subtitle Support",
+        "model": "FREE",
+        "first_release": "2026-12-05",
+        "downloads": 22
+      },
+      {
+        "format": "Crystal",
+        "name": "Fast Crystal",
+        "model": "FREE",
+        "first_release": "2026-11-15",
+        "downloads": 93
+      },
+      {
+        "format": "Crystal",
+        "name": "Quartz",
+        "model": "FREE",
+        "first_release": "2026-12-09",
+        "downloads": 14
+      },
+      {
+        "format": "Bruno",
+        "name": "BrunoX Runner",
+        "model": "FREE",
+        "first_release": "2026-11-18",
+        "downloads": 65
+      }
+    ]
+  }
+}

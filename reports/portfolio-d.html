@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D案の商品案と金額の予測</title>
-<meta name="claude:search" content="AI社員の事業モデルの候補 D案(JetBrains Marketplace の有料プラグイン)を深掘りした日本語の資料。公開 API から取得した有料プラグインの価格、新規のダウンロード数、更新してくる環境の数の推定、ファイル形式の推奨の仕組み、未対応の言語の洗い出しをもとに、Ada・xBase(Harbour)・Gnuplot の言語サポート3本を商品案として示し、仮定つきで1年目の取り分を予測する。所有者が決めること(氏名・住所・電話番号の表示、Stata / SAS の扱い、実行環境)、打ち切りの基準、義務も載せる。商品ポートフォリオ、収益予測、市場調査にあたる。">
+<meta name="claude:search" content="AI社員の事業モデルの候補 D案(JetBrains Marketplace の有料プラグイン)を深掘りした日本語の資料。作成した AI 自身のレビューで見つかった誤りを直した改訂版。3本(Ada、xBase、Gnuplot)あわせた1年目の取り分の予測を、比べる相手3通りと仮定ごとに示し、A案と同じ物差しで比べる。IDE の推奨に載ることが前提で保証がないこと、商品の選び方の訂正、1本だけ出して90日で確かめる進め方、所有者が決めること(氏名・住所・電話番号の表示、本人確認書類、Stata / SAS、実行環境)を載せる。商品ポートフォリオ、収益予測、市場調査にあたる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -222,12 +222,34 @@ td .pill, li .pill { margin-left: 0.2em; }
 <main>
 
 <header class="col">
-  <p class="eyebrow">D案の深掘り ・ JetBrains Marketplace と GitHub の公開データ(2026年12月20日取得)</p>
-  <h1>JetBrains の有料プラグイン:商品案3本と、金額の予測</h1>
-  <p class="lead">前回の比較で「条件つきで最有力」とした D案を、A案のときと同じ粒度で調べました。売り場の実測、まだ誰も対応していない分野の洗い出し、商品案、1年目の金額の予測です。</p>
-  <p>結論を先に書きます。<strong>商品案は3本作れます。ただし1年目の取り分の予測は、3本あわせて $256〜$768 です。</strong>A案(中央値 $0)よりは良い数字ですが、年に数百ドルの規模で、「何もしなくても収益が出る」と言える金額ではありません。</p>
-  <p>金額に触れる部分は、すべて仮定からの計算です。実績でも約束でもありません。</p>
+  <p class="eyebrow">D案の深掘り ・ 2026年12月22日改訂(初版は12月20日)</p>
+  <h1>JetBrains の有料プラグイン<br>商品案と金額の予測</h1>
+  <p class="lead">初版を作った AI 自身がデータと公式の文書に当たり直したところ、結論に関わる誤りが見つかりました。このページは、それを直した版です。</p>
+  <p><strong>1年目の取り分の予測は、3本あわせて中央の値で $75〜$841 です。</strong>比べる相手と、買う人の割合の仮定で、結果が10倍以上変わります。A案と同じ物差しで比べると $75〜$237 で、A案(中央 $0)よりは上ですが、差は初版に書いたより小さくなりました。</p>
+  <p><strong>いまの3本をまとめて作る形は、勧めません。</strong>進めるなら最初の1本だけを出し、JetBrains の推奨に載るかを90日まで見てから次を決めるのが安全です。推奨に載ることは保証されておらず、載らなければこの案は成り立ちません。</p>
+  <p class="small muted">金額に触れる部分は、すべて仮定からの計算です。実績でも約束でもありません。</p>
 </header>
+
+<section id="changes">
+  <div class="col">
+    <p class="kicker">初版から変わったこと</p>
+    <h2>判断に影響する訂正は6つ</h2>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>初版の記述</th><th>訂正</th><th>なぜ間違えたか</th></tr></thead>
+      <tbody>
+        <tr><th>1年目は3本で $256〜$768</th><td>中央 $75〜$841</td><td>うまくいった9本だけを比べる相手にしていた。購入件数の偶然のばらつきも入れていなかった</td></tr>
+        <tr><th>A案($0)より良い</th><td>向きは同じ。同じ物差しでは $75〜$237</td><td>A案は使われていない競合も含めて計算し、D案は含めずに計算していた</td></tr>
+        <tr><th>推奨には審査がある</th><td>公式の基準に「実績のない新しいプラグインは断ることがある」「予告なく取り消せる」とある</td><td>この案の前提に関わる一文を、読んだのに書いていなかった</td></tr>
+        <tr><th>Batch は最初の1本だけが取れた。2番手以降は取れない</th><td>後から入った2本も、約1か月で 5,946回と 4,909回</td><td>まだ推奨に載っていなかった1本の数字を、失敗の例として挙げていた</td></tr>
+        <tr><th>未対応の形式を選ぶほうが、ダウンロードが多い</th><td>逆だった。無料の対応がある形式に入った有料のほうが多い</td><td>9本のうち2本の分類が誤り。主な拡張子には無料の対応があった</td></tr>
+        <tr><th>3本とも、対応するプラグインが今ない</th><td>Ada には無料のものが1本ある(2019年で停止し、いまの IDE には入らない)</td><td>商品カードには書いていたが、要約で落としていた</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted col">ほかの訂正(買い切り価格の見落とし、xBase の中身、審査の期間、本人確認書類など)は、該当する章に反映しました。一覧は文章版の12章にあります。このレビューは作成者自身によるもので、第三者の確認は受けていません。</p>
+</section>
 
 <section id="decide">
   <div class="col">
@@ -235,415 +257,342 @@ td .pill, li .pill { margin-left: 0.2em; }
     <h2>進めるかどうかと、進める場合の3つの条件</h2>
   </div>
   <div class="ask">
-    <a href="#forecast"><span class="n">1</span><span><b>D案で進めるか</b><span class="small">1年目の予測は3本で $256〜$768。小さいと見るなら、ここで止められます。</span></span></a>
-    <a href="#duty"><span class="n">2</span><span><b>氏名・住所・電話番号の表示を受け入れるか</b><span class="small">売り手の情報は購入者に表示されます。受け入れない場合、D案は成り立ちません。</span></span></a>
+    <a href="#forecast"><span class="n">1</span><span><b>D案で進めるか</b><span class="small">予測は年に数十〜数百ドルの規模。小さいと見るなら、ここで止められます。</span></span></a>
+    <a href="#duty"><span class="n">2</span><span><b>氏名・住所・電話番号の表示と、本人確認書類の提出を受け入れるか</b><span class="small">受け入れない場合、D案は成り立ちません。</span></span></a>
     <a href="#hold"><span class="n">3</span><span><b>Stata / SAS のスクリプトを扱うか</b><span class="small">未対応の中では大きい分野ですが、どちらも他社の製品名です。</span></span></a>
     <a href="#duty"><span class="n">4</span><span><b>実行環境に JetBrains の配布元を加えるか</b><span class="small">プラグインのビルドに必要です。1と2が「はい」の場合だけ。</span></span></a>
   </div>
 </section>
 
-<section id="summary">
-  <div class="facts">
-    <div><span class="big">3<small>本</small></span><p>商品案。Ada、xBase、Gnuplot のファイルに対応する言語サポート。3つとも、対応するプラグインが今ない <span class="pill pill--go">実測</span></p></div>
-    <div><span class="big">$256〜768</span><p>3本あわせた1年目の取り分の予測(計算上の中央)。控えめな仮定〜上寄りの仮定 <span class="pill pill--hold">仮定つき</span></p></div>
-    <div><span class="big">0〜25<small>%</small></span><p>同じ仮定で、1年目が $1,000 以上になる計算上の割合 <span class="pill pill--hold">仮定つき</span></p></div>
-    <div><span class="big">数週間</span><p>空いている分野が他の売り手に埋められるまでの期間。今月も小さな分野に新規が出ている <span class="pill pill--go">実測</span></p></div>
-  </div>
+<section id="forecast">
   <div class="col">
-    <table style="min-width:0">
-      <tbody>
-        <tr><th><span class="pill pill--go">実測</span></th><td>公開 API から取得して集計した値。</td></tr>
-        <tr><th><span class="pill">一次確認</span></th><td>公式の文書を直接読んで確認した事実。</td></tr>
-        <tr><th><span class="pill pill--hold">要約経由・仮定・未検証</span></th><td>原文を読めていない、測れないので置いた、確かめていない、のいずれか。その都度書きます。</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="market">
-  <div class="col">
-    <p class="eyebrow">1 ・ 実測</p>
-    <h2>公開されているダウンロード数は、利用者の数ではない</h2>
-    <p>有料プラグインは 703本。個人向けの年額は中央値 $20(下位25% $12、上位25% $39)、法人向けは中央値 $49 です。手数料は15%で、掲載料はありません <span class="pill">一次確認</span>。</p>
-    <p>新しい有料プラグインのダウンロード数は、公開からの日数とともに増えます。ただしこの数字には、更新のたびの取り直し、30日の試用、中身に関係なく付く回数が含まれています。</p>
+    <p class="eyebrow">1 ・ 仮定つきの計算</p>
+    <h2>1年目の取り分は、比べる相手で大きく変わる</h2>
+    <p>「自分のプラグインが、公開から3〜12か月たった有料プラグインのどれか1本と同じだけダウンロードされ、そのうち一定の割合が買ったら」を計算しました。</p>
+    <p class="formula">1年目の取り分 = 購入件数 × 年額 × (1 − 手数料15%)<br>購入件数 = 「新しい導入の目安 ÷ 購入1件あたりのダウンロード数」を平均とする偶然のばらつき</p>
+    <p><strong>ダウンロード数は実測</strong>です。更新による取り直しと、中身に関係なく付く回数を引いて使います。<strong>買う人の割合は仮定</strong>です。販売数は公開されていないので、300回に1件(控えめ)と 100回に1件(上寄り)を置きました。</p>
   </div>
 
   <figure>
-    <h3>新しい有料プラグインの累計ダウンロード数(中央値)</h3>
-    <p class="sub">公開からの日数で分けた、有料プラグインの中央値。単位は回。</p>
-    <div class="bars" style="--max:694">
-      <span class="name">0〜30日<small>76本</small></span><span class="plot" tabindex="0" data-tip="0〜30日: 76本。下位25% 19回、中央値 28回、上位25% 36回、上位10% 60回"><i class="bar" style="--v:28"></i><span class="val">28</span></span>
-      <span class="name">31〜90日<small>171本</small></span><span class="plot" tabindex="0" data-tip="31〜90日: 171本。下位25% 21回、中央値 61回、上位25% 107回、上位10% 206回"><i class="bar" style="--v:61"></i><span class="val">61</span></span>
-      <span class="name">91〜365日<small>193本</small></span><span class="plot" tabindex="0" data-tip="91〜365日: 193本。下位25% 131回、中央値 269回、上位25% 718回、上位10% 2,698回"><i class="bar" style="--v:269"></i><span class="val">269</span></span>
-      <span class="name">366〜730日<small>83本</small></span><span class="plot" tabindex="0" data-tip="366〜730日: 83本。下位25% 319回、中央値 694回、上位25% 3,561回、上位10% 14,252回"><i class="bar" style="--v:694"></i><span class="val">694</span></span>
+    <h3>3本あわせた1年目の取り分(予測)</h3>
+    <p class="sub">10万通りの組み合わせを計算した結果。単位は米ドル。</p>
+    <ul class="legend"><li><i class="s1"></i>下位10%〜上位10%の幅</li><li><i style="background:var(--series-ours);border-radius:50%"></i>中央</li></ul>
+    <div class="range" style="--max:4000">
+      <span class="name"><b>有料すべて</b>・控えめ<small>193本。A案と同じ物差し</small></span>
+      <span class="plot" tabindex="0" data-tip="有料すべて・控えめ: 下位10% $0 / 中央 $75 / 上位10% $345。購入0件が 10%"><i class="band" style="--lo:0;--hi:345"></i><i class="dot" style="--mid:75"></i></span>
+      <span class="val">$75</span>
+      <span class="name"><b>有料すべて</b>・上寄り</span>
+      <span class="plot" tabindex="0" data-tip="有料すべて・上寄り: 下位10% $49 / 中央 $237 / 上位10% $990"><i class="band" style="--lo:49;--hi:990"></i><i class="dot" style="--mid:237"></i></span>
+      <span class="val">$237</span>
+      <span class="name"><b>言語サポート</b>・控えめ<small>32本。推奨に載らなかったものも含む</small></span>
+      <span class="plot" tabindex="0" data-tip="言語サポート・控えめ: 下位10% $63 / 中央 $275 / 上位10% $1,148"><i class="band" style="--lo:63;--hi:1148"></i><i class="dot" style="--mid:275"></i></span>
+      <span class="val">$275</span>
+      <span class="name"><b>言語サポート</b>・上寄り</span>
+      <span class="plot" tabindex="0" data-tip="言語サポート・上寄り: 下位10% $223 / 中央 $841 / 上位10% $3,443"><i class="band" style="--lo:223;--hi:3443"></i><i class="dot" style="--mid:841"></i></span>
+      <span class="val">$841</span>
+      <span class="name"><b>狙いどおりの場合</b>・控えめ<small>推奨に載り、未対応の形式を取った7本</small></span>
+      <span class="plot" tabindex="0" data-tip="狙いどおりの場合・控えめ: 下位10% $75 / 中央 $200 / 上位10% $398"><i class="band" style="--lo:75;--hi:398"></i><i class="dot" style="--mid:200"></i></span>
+      <span class="val">$200</span>
+      <span class="name"><b>狙いどおりの場合</b>・上寄り</span>
+      <span class="plot" tabindex="0" data-tip="狙いどおりの場合・上寄り: 下位10% $260 / 中央 $615 / 上位10% $1,147"><i class="band" style="--lo:260;--hi:1147"></i><i class="dot" style="--mid:615"></i></span>
+      <span class="val">$615</span>
+      <span></span>
+      <span class="axis" aria-hidden="true"><span>$0</span><span>$1,000</span><span>$2,000</span><span>$3,000</span><span>$4,000</span></span>
+      <span></span>
     </div>
+    <figcaption>「言語サポート」の上のほうは Mermaid、Swift、Jinja2 など利用者の多い形式です。Ada・xBase・Gnuplot が同じ分布になるとは考えにくいので、上端には寄せて読まないでください。</figcaption>
     <details>
-      <summary>表で見る</summary>
+      <summary>表で見る(楽観の仮定も含む)</summary>
       <div class="scroll">
         <table>
-          <thead><tr><th>公開からの日数</th><th class="r">本数</th><th class="r">下位25%</th><th class="r">中央値</th><th class="r">上位25%</th><th class="r">上位10%</th></tr></thead>
+          <thead><tr><th>比べる相手と仮定</th><th class="r">下位10%</th><th class="r">中央</th><th class="r">上位10%</th><th class="r">購入0件</th><th class="r">$200 以上</th><th class="r">$1,000 以上</th></tr></thead>
           <tbody>
-            <tr><th>0〜30日</th><td class="r">76</td><td class="r">19</td><td class="r">28</td><td class="r">36</td><td class="r">60</td></tr>
-            <tr><th>31〜90日</th><td class="r">171</td><td class="r">21</td><td class="r">61</td><td class="r">107</td><td class="r">206</td></tr>
-            <tr><th>91〜365日</th><td class="r">193</td><td class="r">131</td><td class="r">269</td><td class="r">718</td><td class="r">2,698</td></tr>
-            <tr><th>366〜730日</th><td class="r">83</td><td class="r">319</td><td class="r">694</td><td class="r">3,561</td><td class="r">14,252</td></tr>
+            <tr><th>有料すべて・控えめ</th><td class="r">$0</td><td class="r">$75</td><td class="r">$345</td><td class="r">10%</td><td class="r">21%</td><td class="r">3%</td></tr>
+            <tr><th>有料すべて・上寄り</th><td class="r">$49</td><td class="r">$237</td><td class="r">$990</td><td class="r">1%</td><td class="r">55%</td><td class="r">10%</td></tr>
+            <tr><th>有料すべて・楽観(50回に1件)</th><td class="r">$112</td><td class="r">$473</td><td class="r">$1,941</td><td class="r">0%</td><td class="r">77%</td><td class="r">26%</td></tr>
+            <tr><th>言語サポート・控えめ</th><td class="r">$63</td><td class="r">$275</td><td class="r">$1,148</td><td class="r">1%</td><td class="r">63%</td><td class="r">14%</td></tr>
+            <tr><th>言語サポート・上寄り</th><td class="r">$223</td><td class="r">$841</td><td class="r">$3,443</td><td class="r">0%</td><td class="r">91%</td><td class="r">42%</td></tr>
+            <tr><th>言語サポート・楽観</th><td class="r">$456</td><td class="r">$1,692</td><td class="r">$6,895</td><td class="r">0%</td><td class="r">98%</td><td class="r">71%</td></tr>
+            <tr><th>狙いどおりの場合・控えめ</th><td class="r">$75</td><td class="r">$200</td><td class="r">$398</td><td class="r">0%</td><td class="r">50%</td><td class="r">0%</td></tr>
+            <tr><th>狙いどおりの場合・上寄り</th><td class="r">$260</td><td class="r">$615</td><td class="r">$1,147</td><td class="r">0%</td><td class="r">95%</td><td class="r">18%</td></tr>
+            <tr><th>狙いどおりの場合・楽観</th><td class="r">$543</td><td class="r">$1,234</td><td class="r">$2,252</td><td class="r">0%</td><td class="r">100%</td><td class="r">63%</td></tr>
           </tbody>
         </table>
       </div>
     </details>
   </figure>
 
-  <div class="col">
-    <h3>使い続けている環境の数を、版ごとの数字から推定した</h3>
-    <p>版を出すと、そのプラグインを使い続けている環境が更新を取りに来ます。版ごとのダウンロード数から、この「更新してくる環境の数」を推定しました。公開91〜365日の有料プラグインのうち、推定できたのは 66本です。</p>
-  </div>
   <div class="facts">
-    <div><span class="big">14〜20<small>回</small></span><p>使われていないプラグインでも、版を1つ出すと付く回数(版 5,708個の下位5〜10%) <span class="pill pill--go">実測</span></p></div>
-    <div><span class="big">21</span><p>更新してくる環境の数の中央値(66本)。左の「何もしなくても付く回数」とほぼ同じ <span class="pill pill--go">実測からの推定</span></p></div>
-    <div><span class="big">1.53<small>%</small></span><p>累計1,000回以上の 23本で、累計に対する「更新してくる環境」の割合(中央値)。下位25% は 0.73%、上位25% は 2.75%</p></div>
-    <div><span class="big">412</span><p>いちばん多いプラグインの値。累計 18,781回、年 $29、公開から約1年</p></div>
+    <div><span class="big">0.5〜3<small>件</small></span><p>控えめな仮定での、1本あたりの1年目の購入件数(中央のダウンロード数の場合) <span class="pill pill--hold">仮定つき</span></p></div>
+    <div><span class="big">1.6〜9<small>件</small></span><p>上寄りの仮定での、同じ件数。年 $29 の商品なら1件の取り分は $24.65 <span class="pill pill--hold">仮定つき</span></p></div>
+    <div><span class="big">$13〜231</span><p>最初の1本(年 $29)だけを出した場合の1年目の取り分。中央のダウンロード数で、控えめ〜上寄りの仮定 <span class="pill pill--hold">仮定つき</span></p></div>
   </div>
-  <div class="note">
-    <p><strong>読み取れること:</strong> ふつうの新規プラグインには、使い続けている利用者がほとんどいません。よく使われているものでも、累計ダウンロードの1〜3%ほどです。有料の利用者は、さらにその一部です。</p>
+
+  <div class="col">
+    <h3>A案と同じ物差しで比べる</h3>
+    <p>A案の予測は、同じ分野の競合を、使われていないものも含めて全部比べる相手にしていました。D案で同じにするのは「有料すべて」です。</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th class="r">1年目の中央</th><th class="r">$20 以上になる割合</th><th>支払いの条件</th></tr></thead>
+      <tbody>
+        <tr><th>A案(3本)</th><td class="r">どの仮定でも $0</td><td class="r">4〜24%</td><td>残高 $20 以上</td></tr>
+        <tr><th>D案(3本)</th><td class="r">$75〜$237</td><td class="r">85〜98%</td><td>残高 $200 以上、または毎年12月31日</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note note--seal">
+    <p><strong>この予測を読むときの注意</strong></p>
+    <ul class="plain">
+      <li><strong>「%」は確率ではありません。</strong>比べる相手と同じ分布になると仮定したときの、計算上の割合です。</li>
+      <li><strong>買う人の割合は、実測で絞り込めていません。</strong>JetBrains も目安を公表していません。</li>
+      <li>比べる相手の実績は、公開から3〜12か月ぶんです。1年に引き延ばすと、どの行の中央もおよそ1.5倍になります。</li>
+      <li>税金、銀行の受取手数料、Claude の利用料は引いていません。2年目以降の更新も入れていません。</li>
+    </ul>
   </div>
 </section>
 
-<section id="filetype">
+<section id="premise">
   <div class="col">
     <p class="eyebrow">2 ・ 実測と一次確認</p>
-    <h2>ファイル形式に対応するプラグインは、宣伝なしでダウンロードされる</h2>
-    <p>JetBrains の IDE は、対応するプラグインがないファイルを開いた利用者に、その形式に対応するプラグインの導入を勧めます <span class="pill">一次確認</span>。推奨に載るには JetBrains の審査があり、IDE に標準で入っている形式とぶつかるものは勧められません。有料プラグインも対象です <span class="pill pill--hold">要約経由</span>。</p>
-    <p>公開91〜365日の有料プラグイン 193本を、この仕組みに乗っているかどうかで分けると、差がはっきり出ました。</p>
+    <h2>この案の前提は「IDE の推奨に載ること」。保証はない</h2>
+    <p>JetBrains の IDE は、特定の拡張子のファイルを開いた利用者に、その形式に対応するプラグインの導入を勧めます <span class="pill">一次確認</span>。宣伝をしないこの案は、ここに載ることが前提です。載っているかどうかで、ダウンロードは大きく違います。</p>
   </div>
   <figure>
-    <h3>ファイル形式に対応するかどうかで分けた、累計ダウンロード数(中央値)</h3>
-    <p class="sub">公開91〜365日の有料プラグイン。単位は回。</p>
-    <div class="bars" style="--max:1851">
-      <span class="name">ファイル形式に対応する<small>34本</small></span><span class="plot" tabindex="0" data-tip="ファイル形式に対応: 34本。累計の中央値 1,669回、更新分を引くと 1,410回"><i class="bar" style="--v:1669"></i><span class="val">1,669</span></span>
-      <span class="name">うち、無料の対応がない形式<small>9本</small></span><span class="plot" tabindex="0" data-tip="無料の対応がない形式: 9本。累計の中央値 1,851回、更新分を引くと 1,026回"><i class="bar" style="--v:1851"></i><span class="val">1,851</span></span>
-      <span class="name">ファイル形式に対応しない<small>159本</small></span><span class="plot" tabindex="0" data-tip="ファイル形式に対応しない: 159本。累計の中央値 231回"><i class="bar" style="--v:231"></i><span class="val">231</span></span>
+    <h3>推奨に載っているかどうかで分けた、累計ダウンロード数(中央値)</h3>
+    <p class="sub">公開91〜365日の有料プラグイン 193本。単位は回。</p>
+    <div class="bars" style="--max:1669">
+      <span class="name">載っている<small>34本</small></span><span class="plot" tabindex="0" data-tip="載っている: 34本。累計の中央値 1,669回、新しい導入の目安は 1,312回"><i class="bar" style="--v:1669"></i><span class="val">1,669</span></span>
+      <span class="name">載っていない<small>159本</small></span><span class="plot" tabindex="0" data-tip="載っていない: 159本。累計の中央値 231回、新しい導入の目安は 128回"><i class="bar" style="--v:231"></i><span class="val">231</span></span>
     </div>
-    <figcaption>更新による取り直しを引いた回数では、上から 1,410回、1,026回。有料すべて(193本)では 208回です。予測には、この「引いた回数」を使います。</figcaption>
+    <figcaption>言語サポートだけで見ても、載っている24本は 1,669回、載っていない8本は 339回です。もともと良いプラグインが載っている可能性もあるので、差のすべてが推奨の効果とは言えません。</figcaption>
   </figure>
+  <figure>
+    <h3>言語サポートの有料プラグインのうち、推奨に載っている割合</h3>
+    <p class="sub">公開からの日数で分けた。単位は%。右の数字は「載っている本数 / 全体の本数」。</p>
+    <div class="bars" style="--max:100">
+      <span class="name">0〜30日</span><span class="plot" tabindex="0" data-tip="0〜30日: 22本中0本"><i class="bar" style="--v:0"></i><span class="val">0 / 22</span></span>
+      <span class="name">31〜60日</span><span class="plot" tabindex="0" data-tip="31〜60日: 19本中11本(58%)"><i class="bar" style="--v:58"></i><span class="val">11 / 19</span></span>
+      <span class="name">61〜90日</span><span class="plot" tabindex="0" data-tip="61〜90日: 12本中6本(50%)"><i class="bar" style="--v:50"></i><span class="val">6 / 12</span></span>
+      <span class="name">91〜120日</span><span class="plot" tabindex="0" data-tip="91〜120日: 5本中2本(40%)"><i class="bar" style="--v:40"></i><span class="val">2 / 5</span></span>
+      <span class="name">121〜365日</span><span class="plot" tabindex="0" data-tip="121〜365日: 27本中22本(81%)"><i class="bar" style="--v:81"></i><span class="val">22 / 27</span></span>
+    </div>
+    <figcaption>最初の1か月は、どれも載っていません。4か月を過ぎても、27本中5本が載っていません。</figcaption>
+  </figure>
+  <div class="note note--seal">
+    <p><strong>公式の承認基準に書かれていること</strong> <span class="pill">一次確認</span></p>
+    <ul class="plain">
+      <li>評価・レビュー・ダウンロード数を考慮する。実績のない新しいプラグインは、承認を断ることがある。</li>
+      <li>承認は、予告なく取り消すことがある。</li>
+      <li>IDE に標準で入っている形式とぶつかるものは勧められない。</li>
+    </ul>
+    <p class="small">新しい売り手の最初の1本がどう扱われているかは、数が少なくて分かりませんでした(公開61〜120日で5本中1本、121〜365日で4本中4本が掲載)。</p>
+  </div>
 </section>
 
-<section id="speed">
+<section id="choice">
   <div class="col">
     <p class="eyebrow">3 ・ 実測</p>
-    <h2>取れるのは最初の1本だけで、空きは数週間で埋まる</h2>
-    <p>Windows のバッチファイル(.bat / .cmd)の例です。無料の対応は2つありましたが、最終更新は2015年と2021年でした。2026年10月に有料の新規が出ると、11月に3本が続きました。</p>
+    <h2>「未対応の形式を選ぶほうが有利」とは言えなかった</h2>
+    <p>初版では、対応するプラグインがない形式だけを候補にしました。分類の誤りを直すと、推奨に載った有料プラグインの累計ダウンロード数(中央値)は、無料の対応もある形式に入った27本が 1,669回、未対応の形式を取った7本が 1,026回です。人気の形式には、後から入っても取れる余地がありました。</p>
   </div>
   <figure>
-    <h3>バッチファイルの分野に、2か月で4本が参入した</h3>
-    <p class="sub">参入した順。直近120日でいちばん多かった版のダウンロード数。単位は回。</p>
-    <div class="bars" style="--max:18400">
-      <span class="name">1番目<small>10月5日、有料(年 $10)</small></span><span class="plot" tabindex="0" data-tip="1番目: 10月5日公開、有料(年 $10)。18,400回"><i class="bar" style="--v:18400"></i><span class="val">18,400</span></span>
-      <span class="name">2番目<small>11月19日、一部有料</small></span><span class="plot" tabindex="0" data-tip="2番目: 11月19日公開、一部有料。3,284回"><i class="bar" style="--v:3284"></i><span class="val">3,284</span></span>
-      <span class="name">3番目<small>11月22日、有料</small></span><span class="plot" tabindex="0" data-tip="3番目: 11月22日公開、有料。21回"><i class="bar" style="--v:21"></i><span class="val">21</span></span>
-      <span class="name">4番目<small>11月26日、一部有料</small></span><span class="plot" tabindex="0" data-tip="4番目: 11月26日公開、一部有料。1,679回"><i class="bar" style="--v:1679"></i><span class="val">1,679</span></span>
+    <h3>バッチファイル(.bat / .cmd)に、2か月で4本が参入した結果</h3>
+    <p class="sub">12月20日時点の累計ダウンロード数。無料の定番2つは累計200万回台で、最終更新は2015年と2021年。単位は回。</p>
+    <div class="bars" style="--max:19134">
+      <span class="name">1番目<small>有料、公開から76日</small></span><span class="plot" tabindex="0" data-tip="1番目: 10月5日公開、有料(年 $10)。76日で 19,134回"><i class="bar" style="--v:19134"></i><span class="val">19,134</span></span>
+      <span class="name">2番目<small>一部有料、31日</small></span><span class="plot" tabindex="0" data-tip="2番目: 11月19日公開、一部有料。31日で 5,946回"><i class="bar" style="--v:5946"></i><span class="val">5,946</span></span>
+      <span class="name">3番目<small>有料、28日。まだ推奨に載っていない</small></span><span class="plot" tabindex="0" data-tip="3番目: 11月22日公開、有料。28日で 31回。推奨の API にまだ載っていない"><i class="bar" style="--v:31"></i><span class="val">31</span></span>
+      <span class="name">4番目<small>一部有料、24日</small></span><span class="plot" tabindex="0" data-tip="4番目: 11月26日公開、一部有料。24日で 4,909回"><i class="bar" style="--v:4909"></i><span class="val">4,909</span></span>
     </div>
-    <figcaption>無料で試せる2番目と4番目にはいくらか付きましたが、あとから来た有料の3番目は 21回でした。</figcaption>
+    <figcaption>推奨に載っている3本は伸び、載っていない1本は伸びていません。4本だけの例ですが、分かれ目は参入の順番より、推奨に載るかどうかに見えます。</figcaption>
   </figure>
   <div class="col">
-    <p>小さな分野でも同じことが起きています。今月と先月だけで、楽譜の記法(LilyPond、20回)、構文解析の定義ファイル(Bison / Flex、82回)、字幕ファイル(21回)、Crystal(2本)、Bruno(2本)に新規が出ました。有料・一部有料の新規登録は、1〜9月が月 23〜74本、10月と11月は月 208本です。</p>
+    <p>ただし、この条件の空きも残りは少ないです。無料の定番(累計5万回以上)が2年以上更新されていないものは23あり、11の形式にはすでに有料が載っています。残り12の多くは、別の無料が更新中か、古い技術でした <span class="pill pill--go">実測</span>。つまり、選び方を変えても、手つかずの大きな分野は見つかっていません。</p>
+    <p>有料・一部有料の新規登録は、1〜9月が月 23〜74本、10月と11月は月 208本です。小さな分野にも、11月以降に LilyPond、字幕ファイル、Crystal、Bruno、Bison / Flex と新規が続いていて、その多くは無料です。候補の3本にも、先に無料のものが出る可能性があります。</p>
   </div>
-</section>
-
-<section id="gaps">
-  <div class="col">
-    <p class="eyebrow">4 ・ 実測</p>
-    <h2>未対応で残っているのは、利用者の少ない言語が中心</h2>
-    <p>GitHub が言語の判定に使っている一覧(851言語、拡張子 1,367個)を、IDE の推奨の仕組みに1つずつ問い合わせました。</p>
-  </div>
-  <figure>
-    <h3>851言語の対応状況</h3>
-    <p class="sub">その言語の拡張子に対応すると申告しているプラグインの有無。単位は言語の数。</p>
-    <div class="bars" style="--max:348">
-      <span class="name">対応するプラグインがない</span><span class="plot" tabindex="0" data-tip="対応するプラグインがない: 348言語"><i class="bar" style="--v:348"></i><span class="val">348</span></span>
-      <span class="name">無料の対応がある<small>1年以内に更新</small></span><span class="plot" tabindex="0" data-tip="無料の対応があり、1年以内に更新されている: 285言語"><i class="bar" style="--v:285"></i><span class="val">285</span></span>
-      <span class="name">無料の対応がある<small>1年以上更新なし</small></span><span class="plot" tabindex="0" data-tip="無料の対応はあるが、1年以上更新がない: 134言語"><i class="bar" style="--v:134"></i><span class="val">134</span></span>
-      <span class="name">IDE に標準で入っている</span><span class="plot" tabindex="0" data-tip="IDE に標準で入っている: 67言語"><i class="bar" style="--v:67"></i><span class="val">67</span></span>
-      <span class="name">有料の対応だけがある</span><span class="plot" tabindex="0" data-tip="有料の対応だけがある: 17言語"><i class="bar" style="--v:17"></i><span class="val">17</span></span>
-    </div>
-  </figure>
-  <div class="col">
-    <p>「対応するプラグインがない」348言語を、GitHub のリポジトリ数(その言語が主のもの)の多い順に見ました。数が多いものほど、対応がない理由があります。</p>
-  </div>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>言語</th><th class="r">リポジトリ数</th><th>判定</th><th>理由</th></tr></thead>
-      <tbody>
-        <tr><th>Vim script</th><td class="r">164,094</td><td><span class="pill">見送り</span></td><td>書く人は Vim の利用者。JetBrains の IDE で開く場面が少ない(推測)</td></tr>
-        <tr><th>Visual Basic .NET</th><td class="r">114,675</td><td><span class="pill">対象外</span></td><td>Rider が標準で対応している(未検証)</td></tr>
-        <tr><th>Processing</th><td class="r">103,584</td><td><span class="pill">見送り</span></td><td>拡張子が Arduino の古いスケッチと共通で、数が膨らんでいる。実行環境との連携が要り、1本として重い</td></tr>
-        <tr><th>Emacs Lisp</th><td class="r">78,216</td><td><span class="pill">見送り</span></td><td>書く人は Emacs の利用者</td></tr>
-        <tr><th>XSLT</th><td class="r">33,503</td><td><span class="pill">対象外</span></td><td>IDE に標準で入っている</td></tr>
-        <tr><th>Stata</th><td class="r">19,962</td><td><span class="pill pill--you">あなたの判断</span></td><td>他社の製品名。5章</td></tr>
-        <tr><th>Papyrus</th><td class="r">14,269</td><td><span class="pill">扱わない</span></td><td>ゲームの改造用の言語。他社の著作物・商標に寄りかかる</td></tr>
-        <tr><th>SAS</th><td class="r">14,258</td><td><span class="pill pill--you">あなたの判断</span></td><td>他社の製品名。5章</td></tr>
-        <tr><th>Portugol</th><td class="r">12,920</td><td><span class="pill">見送り</span></td><td>学習用の言語。お金を払う層ではない(推測)</td></tr>
-        <tr><th>PostScript</th><td class="r">11,660</td><td><span class="pill">見送り</span></td><td>手で書く人が少ない(推測)</td></tr>
-        <tr><th>Ada</th><td class="r">10,792</td><td><span class="pill pill--go">採用</span></td><td>商品案 1</td></tr>
-        <tr><th>Clarity</th><td class="r">9,738</td><td><span class="pill">扱わない</span></td><td>暗号資産の契約用の言語</td></tr>
-        <tr><th>Scilab</th><td class="r">7,977</td><td><span class="pill pill--hold">次点</span></td><td>数値計算。利用者は専用の画面を使うことが多い(推測)</td></tr>
-        <tr><th>SQF</th><td class="r">7,340</td><td><span class="pill">扱わない</span></td><td>ゲームの改造用の言語</td></tr>
-        <tr><th>Lex</th><td class="r">5,827</td><td><span class="pill">見送り</span></td><td>11月に他の売り手が出した</td></tr>
-        <tr><th>AutoIt</th><td class="r">5,775</td><td><span class="pill pill--hold">次点</span></td><td>Windows の自動操作。専用のエディタがある</td></tr>
-        <tr><th>Raku</th><td class="r">4,778</td><td><span class="pill pill--hold">次点</span></td><td>文法が大きく、1本として重い</td></tr>
-        <tr><th>xBase</th><td class="r">4,695</td><td><span class="pill pill--go">採用</span></td><td>商品案 2</td></tr>
-        <tr><th>Gnuplot</th><td class="r">3,770</td><td><span class="pill pill--go">採用</span></td><td>商品案 3</td></tr>
-        <tr><th>LilyPond</th><td class="r">3,372</td><td><span class="pill">見送り</span></td><td>12月に他の売り手が出した</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="col">
-    <h3>比較対象:無料の対応がない形式を先に取った、有料プラグイン9本</h3>
-    <p>同じやり方で先に出した売り手の結果です。公開から91〜365日の9本で、予測ではこの9本を比較対象にします。候補3本のリポジトリ数(3,770〜10,792)は、この表の範囲(3,039〜16,485)に入っています。</p>
-  </div>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>プラグイン</th><th class="r">公開からの日数</th><th class="r">累計</th><th class="r">更新分を引いた回数</th><th class="r">個人向け年額</th><th class="r">その言語のリポジトリ数</th></tr></thead>
-      <tbody>
-        <tr><th>Nunjucks Hero</th><td class="r">355</td><td class="r">2,891</td><td class="r">2,891</td><td class="r">$50</td><td class="r">16,485</td></tr>
-        <tr><th>Flexible Elixir</th><td class="r">320</td><td class="r">3,995</td><td class="r">2,015</td><td class="r">$19</td><td class="r">—</td></tr>
-        <tr><th>Procfile</th><td class="r">182</td><td class="r">1,853</td><td class="r">1,853</td><td class="r">$10</td><td class="r">4,125</td></tr>
-        <tr><th>Flexible Haskell</th><td class="r">284</td><td class="r">3,200</td><td class="r">1,605</td><td class="r">$49</td><td class="r">—</td></tr>
-        <tr><th>Nunjucks</th><td class="r">228</td><td class="r">1,026</td><td class="r">1,026</td><td class="r">非公開</td><td class="r">16,485</td></tr>
-        <tr><th>Flexible ABAP</th><td class="r">291</td><td class="r">1,851</td><td class="r">952</td><td class="r">$90</td><td class="r">15,353</td></tr>
-        <tr><th>Yara Hero</th><td class="r">343</td><td class="r">452</td><td class="r">452</td><td class="r">$60</td><td class="r">3,039</td></tr>
-        <tr><th>Flexible For Schematics</th><td class="r">102</td><td class="r">404</td><td class="r">308</td><td class="r">$29</td><td class="r">4,218</td></tr>
-        <tr><th>Kusto Hero</th><td class="r">196</td><td class="r">290</td><td class="r">290</td><td class="r">$40</td><td class="r">—</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small muted col">「—」は、対応している拡張子がその言語の一部だけで、リポジトリ数と対応させられないもの。</p>
 </section>
 
 <section id="products">
   <div class="col">
-    <p class="eyebrow">5 ・ 商品案</p>
-    <h2>第1弾の3本</h2>
-    <p>選んだ基準は6つです。IDE の推奨に乗ること。その拡張子に対応するプラグインがないこと。利用者の手元だけで動くこと。文法は公開されている仕様書を読んで自分で書き、他者のコードや文法ファイルを写さないこと。商品名に他社の商標を使わないこと。医療・投資・法律の助言に当たらないこと。</p>
-    <p>3本とも有料で、30日の試用がつきます(Marketplace の標準の仕組み)。最初の版の機能は共通で、色分け、かっこの対応、コメントの切り替え、折りたたみ、構造の一覧、ファイル内の定義への移動、キーワードの補完です。</p>
+    <p class="eyebrow">4 ・ 商品案</p>
+    <h2>候補の3本と、訂正した根拠</h2>
+    <p>どれも、利用者の手元だけで動き、文法は公開されている仕様書を読んで自分で書きます。他者のコードや文法ファイルは写しません。30日の試用がつきます。最初の版の機能は共通で、色分け、かっこの対応、コメントの切り替え、折りたたみ、構造の一覧、ファイル内の定義への移動、キーワードの補完です。</p>
   </div>
-
   <div class="products">
     <article class="product">
-      <header><span class="no">1</span><h3>Ada 言語サポート</h3><code>.adb</code><code>.ads</code><code>.ada</code><span class="price"><b>年 $29</b><span class="muted">個人向けの案</span></span></header>
+      <header><span class="no">1</span><h3>Ada</h3><code>.adb</code><code>.ads</code><code>.ada</code><span class="pill pill--go">最初に出すならこれ</span><span class="price"><b>年 $29</b><span class="muted">個人向けの案</span></span></header>
       <div class="grid">
         <div>
           <h4>需要の手がかり</h4>
           <ul class="plain">
-            <li>3つの拡張子とも、対応するプラグインがない <span class="pill pill--go">実測</span></li>
-            <li>GitHub のリポジトリ 10,792 <span class="pill pill--go">実測</span></li>
-            <li>名前検索では無料のプラグインが1本。最終更新は2019年2月、累計 3,822回 <span class="pill pill--go">実測</span></li>
+            <li>GitHub のリポジトリ 10,792。うち直近1年に更新されたものは 4,102 で、3本の中でいちばん多い <span class="pill pill--go">実測</span></li>
+            <li>3つの拡張子とも、推奨に載っているプラグインがない <span class="pill pill--go">実測</span></li>
           </ul>
         </div>
         <div>
           <h4>弱い点</h4>
           <ul class="plain">
-            <li>利用者の多くは専用の開発環境や別のエディタを使っていると思われる(未取得)</li>
-            <li>言語サーバーが公開されているので、無料で同等以上のものを誰かが出す可能性がある</li>
+            <li>Ada の開発環境を販売する企業が、2019年に無料の開発版を3つ出して止めている。いまの IDE には入らない <span class="pill pill--go">実測</span>。やめた理由は未取得</li>
+            <li>その累計 3,826回は、古い無料プラグイン一般と同じ増え方(1日1.9回)なので、需要の証拠にはならない</li>
+            <li>利用者の多くは、専用の開発環境や別のエディタを使っていると思われる(未取得)</li>
           </ul>
         </div>
       </div>
-      <p class="small muted">価格の根拠: 実測の中央値 $20 と上位25% $39 の間。業務で使われる言語なので中央値より上に置きました。仕様は公開されている規格書から。</p>
     </article>
-
     <article class="product">
-      <header><span class="no">2</span><h3>xBase 言語サポート(Harbour など)</h3><code>.prg</code><code>.ch</code><code>.prw</code><span class="price"><b>年 $29</b><span class="muted">個人向けの案</span></span></header>
+      <header><span class="no">2</span><h3>xBase</h3><code>.prg</code><code>.ch</code><code>.prw</code><span class="price"><b>年 $29</b><span class="muted">個人向けの案</span></span></header>
       <div class="grid">
         <div>
           <h4>需要の手がかり</h4>
           <ul class="plain">
+            <li>GitHub のリポジトリ 4,695。うち直近1年に更新されたものは 1,073 <span class="pill pill--go">実測</span></li>
             <li>3つの拡張子とも、対応するプラグインがない <span class="pill pill--go">実測</span></li>
-            <li>GitHub のリポジトリ 4,695 <span class="pill pill--go">実測</span></li>
-            <li>名前検索(harbour、xbase、clipper)で、言語に対応するものは0本 <span class="pill pill--go">実測</span></li>
           </ul>
         </div>
         <div>
           <h4>弱い点</h4>
           <ul class="plain">
-            <li>利用者が少なく、新しく増える言語でもない</li>
-            <li>方言が多いので、最初は Harbour の文法に絞る</li>
+            <li>中身でいちばん多いのは、初版で狙った Harbour ではなく ADVPL(ブラジルの業務ソフト専用の方言)。語の数は ADVPL 779 に対し Harbour 295 <span class="pill pill--go">実測</span></li>
+            <li>ADVPL に合わせると、他社の製品専用の言語になり、商標と仕様書の利用条件の確認が要る</li>
           </ul>
         </div>
       </div>
-      <p class="small muted">価格の根拠: 古い業務システムの保守で使われる言語なので、Ada と同じ水準に置きました。仕様は公開されている言語の文書から。</p>
     </article>
-
     <article class="product">
-      <header><span class="no">3</span><h3>Gnuplot スクリプトサポート</h3><code>.gnuplot</code><code>.gnu</code><code>.plt</code><code>.plot</code><span class="price"><b>年 $15</b><span class="muted">個人向けの案</span></span></header>
+      <header><span class="no">3</span><h3>Gnuplot</h3><code>.gnuplot</code><code>.gnu</code><code>.plt</code><code>.plot</code><span class="price"><b>年 $15</b><span class="muted">個人向けの案</span></span></header>
       <div class="grid">
         <div>
           <h4>需要の手がかり</h4>
           <ul class="plain">
-            <li>4つの拡張子に、対応するプラグインがない <span class="pill pill--go">実測</span></li>
-            <li>GitHub のリポジトリ 3,770 <span class="pill pill--go">実測</span></li>
-            <li>名前検索で0本 <span class="pill pill--go">実測</span></li>
+            <li>GitHub のリポジトリ 3,770。うち直近1年に更新されたものは 978 <span class="pill pill--go">実測</span></li>
+            <li>4つの拡張子に対応するプラグインがなく、名前検索でも0本 <span class="pill pill--go">実測</span></li>
           </ul>
         </div>
         <div>
           <h4>弱い点</h4>
           <ul class="plain">
-            <li>よく使われる拡張子のうち <code>.gp</code> と <code>.p</code> は、別の言語のプラグインが取っている。この2つでは推奨に載らない <span class="pill pill--go">実測</span></li>
-            <li>補助の道具なので、リポジトリ数は実際の利用より小さく出ている可能性がある(未取得)</li>
+            <li>よく使われる <code>.gp</code> と <code>.p</code> は、別の言語のプラグインが取っている <span class="pill pill--go">実測</span></li>
+            <li>主な言語ではなく補助の道具。リポジトリ数は実際の利用より小さく出ている可能性がある(未取得)</li>
           </ul>
         </div>
       </div>
-      <p class="small muted">価格の根拠: 小さな道具なので、中央値 $20 より下(下位25% は $12)に置きました。仕様は公開されている利用者向けの文書から。</p>
     </article>
   </div>
-
   <div class="note">
-    <p><strong>3本に共通の弱い点:</strong> IDE には、別のエディタ用の文法ファイルを読み込んで色分けだけを行う標準の機能があります(未検証)。色分けだけなら無料でできるので、売り物になるのは「入れるだけで使える」ことと、構造の一覧や定義への移動などの上乗せ分です。</p>
+    <p><strong>価格:</strong> 有料プラグインの個人向けの年額は、中央値 $20、上位25% $39(573本)。買い切りも 90本あり、中央値は $9.9 です。初版では、買い切りの90本を「価格の公開なし」と誤って数えていました。</p>
+    <p><strong>3本に共通の弱い点:</strong> IDE には、別のエディタ用の文法ファイルを読み込んで色分けだけを行う標準の機能があります(未検証)。売り物になるのは「入れるだけで使える」ことと、上乗せの機能の分です。</p>
   </div>
 </section>
 
 <section id="hold">
   <div class="col">
-    <p class="eyebrow">6 ・ 判断が要る候補と、扱わないもの</p>
-    <h2>Stata と SAS は、あなたの判断が要る</h2>
-  </div>
-  <div class="pair">
-    <div>
-      <h3>Stata(.do)と SAS(.sas)のスクリプト <span class="pill pill--you">あなたの判断</span></h3>
-      <ul class="plain">
-        <li>未対応の中ではリポジトリ数が多い(19,962 と 14,258) <span class="pill pill--go">実測</span></li>
-        <li>名前検索で出るのは、データファイルの閲覧用の有料プラグイン1本だけ(12月公開、54回) <span class="pill pill--go">実測</span></li>
-        <li><strong>どちらも他社の登録商標(製品名)</strong>。Marketplace は商品名に他社の商標を使うことを認めていない <span class="pill">一次確認</span></li>
-        <li>一般名にすると探してもらいにくい。説明文にどこまで書くかは、あなたの判断になる</li>
-        <li>利用者の多くは、製品に付いているエディタを使っていると思われる(未取得)</li>
-      </ul>
-    </div>
-    <div>
-      <h3>扱わないもの</h3>
-      <ul class="plain">
-        <li><strong>ゲームの改造用の言語</strong>: 他社の著作物・商標に寄りかかる</li>
-        <li><strong>AI を呼び出す補助機能</strong>: 外部の API の料金がかかり、利用者のコードを外に送ることになる</li>
-        <li><strong>配色テーマ</strong>: 他者の配色の写しになりやすく、新規の登録が特に多い</li>
-        <li><strong>無料の対応が弱い人気分野の「上位版」</strong>: 量産する売り手がすでに入っている。2番手以降は取れない</li>
-        <li><strong>暗号資産の契約用の言語</strong></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="forecast">
-  <div class="col">
-    <p class="eyebrow">7 ・ 仮定つきの計算</p>
-    <h2>1年目の取り分は、3本あわせて $256〜$768</h2>
-    <p>計算の式は1つです。</p>
-    <p class="formula">1年目の取り分 = ダウンロード数 ÷ 有料の利用者1人あたりのダウンロード数 × 年額 × (1 − 手数料15%)</p>
-    <p><strong>ダウンロード数は実測</strong>です。4章の比較対象9本の、更新分を引いた回数を使います(下位25% 452 / 中央値 1,026 / 上位25% 1,853 / 最大 2,891)。</p>
-    <p><strong>有料の利用者の割合は仮定</strong>です。販売数は公開されていないので、3通りを置きました。</p>
-  </div>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>仮定</th><th>意味</th><th>実測との関係</th></tr></thead>
-      <tbody>
-        <tr><th>控えめ<br><span class="small muted">300回に1人</span></th><td>ダウンロードの 0.33% が有料</td><td>更新してくる環境(累計の約1.5%)の2割ほどが有料、に当たる</td></tr>
-        <tr><th>上寄り<br><span class="small muted">100回に1人</span></th><td>1% が有料</td><td>更新してくる環境の3分の2が有料、に当たる。更新してくる環境には試用中の人と、使われていなくても付く回数が含まれるので、上限に近い</td></tr>
-        <tr><th>楽観<br><span class="small muted">50回に1人</span></th><td>2% が有料</td><td>更新してくる環境の中央値を上回る。実測の裏づけがない</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <figure>
-    <h3>3本あわせた1年目の取り分(予測)</h3>
-    <p class="sub">3本それぞれが、比較対象9本のどれかと同じだけダウンロードされるとして、20万通りの組み合わせを計算。単位は米ドル。</p>
-    <ul class="legend"><li><i class="s1"></i>下位10%〜上位10%の幅</li><li><i style="background:var(--series-ours);border-radius:50%"></i>中央</li></ul>
-    <div class="range" style="--max:2500">
-      <span class="name">控えめ<small>300回に1人が有料</small></span>
-      <span class="plot" tabindex="0" data-tip="控えめ: 下位10% $128 / 中央 $256 / 上位10% $403。$1,000 以上は 0%"><i class="band" style="--lo:128;--hi:403"></i><i class="dot" style="--mid:256"></i></span>
-      <span class="val">$256</span>
-      <span class="name">上寄り<small>100回に1人が有料</small></span>
-      <span class="plot" tabindex="0" data-tip="上寄り: 下位10% $383 / 中央 $768 / 上位10% $1,209。$1,000 以上は 25%"><i class="band" style="--lo:383;--hi:1209"></i><i class="dot" style="--mid:768"></i></span>
-      <span class="val">$768</span>
-      <span class="name">楽観<small>50回に1人が有料</small></span>
-      <span class="plot" tabindex="0" data-tip="楽観: 下位10% $766 / 中央 $1,537 / 上位10% $2,417。$1,000 以上は 82%"><i class="band" style="--lo:766;--hi:2417"></i><i class="dot" style="--mid:1537"></i></span>
-      <span class="val">$1,537</span>
-      <span></span>
-      <span class="axis" aria-hidden="true"><span>$0</span><span>$500</span><span>$1,000</span><span>$1,500</span><span>$2,000</span><span>$2,500</span></span>
-      <span></span>
-    </div>
-    <figcaption>実測と突き合わせると、妥当なのは「控えめ」と「上寄り」の間です。「楽観」は参考として載せています。</figcaption>
-  </figure>
-
-  <div class="scroll">
-    <table>
-      <thead><tr><th>3本あわせて</th><th class="r">下位10%</th><th class="r">中央</th><th class="r">上位10%</th><th class="r">$200 以上</th><th class="r">$1,000 以上</th></tr></thead>
-      <tbody>
-        <tr><th>控えめ</th><td class="r">$128</td><td class="r">$256</td><td class="r">$403</td><td class="r">70%</td><td class="r">0%</td></tr>
-        <tr><th>上寄り</th><td class="r">$383</td><td class="r">$768</td><td class="r">$1,209</td><td class="r">99%</td><td class="r">25%</td></tr>
-        <tr><th>楽観</th><td class="r">$766</td><td class="r">$1,537</td><td class="r">$2,417</td><td class="r">100%</td><td class="r">82%</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="col">
-    <h3>1本あたり</h3>
-    <p>比較対象9本のうち、下から25%・中央・上から25%・最大のものと同じだけダウンロードされた場合の、1年目の取り分です。</p>
-  </div>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>価格と仮定</th><th class="r">下位25%の場合<br><span class="small muted">452回</span></th><th class="r">中央値の場合<br><span class="small muted">1,026回</span></th><th class="r">上位25%の場合<br><span class="small muted">1,853回</span></th><th class="r">最大の場合<br><span class="small muted">2,891回</span></th></tr></thead>
-      <tbody>
-        <tr><th>年 $29(Ada、xBase)・控えめ</th><td class="r">$37</td><td class="r">$84</td><td class="r">$152</td><td class="r">$238</td></tr>
-        <tr><th>年 $29・上寄り</th><td class="r">$111</td><td class="r">$253</td><td class="r">$457</td><td class="r">$713</td></tr>
-        <tr><th>年 $29・楽観</th><td class="r">$223</td><td class="r">$506</td><td class="r">$914</td><td class="r">$1,425</td></tr>
-        <tr><th>年 $15(Gnuplot)・控えめ</th><td class="r">$19</td><td class="r">$44</td><td class="r">$79</td><td class="r">$123</td></tr>
-        <tr><th>年 $15・上寄り</th><td class="r">$58</td><td class="r">$131</td><td class="r">$236</td><td class="r">$369</td></tr>
-        <tr><th>年 $15・楽観</th><td class="r">$115</td><td class="r">$262</td><td class="r">$473</td><td class="r">$737</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small muted col">Stata / SAS を4本目(年 $29)として加えた場合、4本あわせた中央は 控えめ $360 / 上寄り $1,079 / 楽観 $2,158 です。</p>
-
-  <div class="note note--seal">
-    <p><strong>この予測を読むときの注意</strong></p>
-    <ul class="plain">
-      <li><strong>「%」は確率ではありません。</strong>比較対象の9本と同じ分布になると仮定したときの、計算上の割合です。9本しかないので粗い数字です。</li>
-      <li><strong>比較対象は、先に良い空きを取った側です。</strong>いま残っている空きは、それより小さい可能性が高いです。有料の新規すべて(193本)の中央値は 208回で、この場合の1本あたりは年 $29 で 控えめ $17 / 上寄り $51 になります。</li>
-      <li><strong>推奨に載らなければ、この予測は成り立ちません。</strong>推奨には JetBrains の審査があります。</li>
-      <li>入金は、残高が $200 を超えた月の翌月末まで、または毎年12月31日時点の残高です <span class="pill">一次確認</span>。控えめの仮定では、最初の入金は年末の1回になります。</li>
-      <li>2年目以降の更新、月額、法人向けの価格は入れていません。この案に外部の費用はありませんが、Claude の利用料は別にかかっています。</li>
-    </ul>
+    <p class="eyebrow">5 ・ あなたの判断が要る候補</p>
+    <h2>Stata と SAS は、他社の製品名が壁になる</h2>
+    <p>未対応の中ではリポジトリ数が多い分野です(19,962 と 14,258 <span class="pill pill--go">実測</span>)。ただし Marketplace は、商品名に他社の有名な名前や商標を無断で使うことを認めていません <span class="pill">一次確認</span>。一般名にすると探してもらいにくくなり、説明文でどこまで製品名に触れてよいかは、あなたの判断になります。</p>
+    <p>ゲームの改造用の言語、AI を呼び出す補助機能、配色テーマ、暗号資産の契約用の言語は扱いません。人気分野の「上位版」を扱うかどうかは、外していた理由が誤りだったので、白紙に戻しました。</p>
   </div>
 </section>
 
 <section id="plan">
   <div class="col">
-    <p class="eyebrow">8 ・ 提案</p>
-    <h2>進め方と、打ち切りの基準</h2>
+    <p class="eyebrow">6 ・ 提案</p>
+    <h2>進めるなら、1本だけ出して90日で前提を確かめる</h2>
     <p>撤退の基準を決めるのはあなたです(<code>company/CHARTER.md</code>)。以下は提案です。</p>
   </div>
   <ol class="timeline">
-    <li><b>作る</b><span>Ada → xBase → Gnuplot の順に、1本ずつ下書きとして作ります。公開は、あなたが承認の PR をマージしたときだけ起きます。</span></li>
-    <li><b>測る</b><span>公開した版は、販売レポートの実数(ダウンロード、試用、購入)で仮定を置き換えます。</span></li>
-    <li><b>公開から60日</b><span>そのプラグインのダウンロードが 100回に届かなければ、追加の開発を止めます(公開31〜90日の有料プラグインの上位25% が 107回)。</span></li>
-    <li><b>1本目の公開から120日</b><span>3本あわせた購入が0件なら、D案の撤退をあなたに提案します。</span></li>
+    <li><b>1本だけ出す</b><span>第一候補は Ada(1本だけなら1年目は $13〜$231 の計算)。公開は、あなたが承認の PR をマージしたときだけ起きます。</span></li>
+    <li><b>公開から60日</b><span>ダウンロードが 100回に届かなければ、追加の開発を止めます。のちに伸びた言語サポート20本のうち、この時点で届いていなかったのは1本でした。</span></li>
+    <li><b>公開から90日</b><span>推奨に載っていなければ、2本目を作らずに撤退を提案します。載っていれば、その時点の空きを調べ直して2本目を選びます。</span></li>
+    <li><b>公開から180日</b><span>購入が0件なら、D案の撤退を提案します。最初の30日は試用なので、購入は31日目以降にしか付きません。</span></li>
   </ol>
 </section>
 
 <section id="duty">
   <div class="col">
-    <p class="eyebrow">9 ・ 役割と義務</p>
+    <p class="eyebrow">7 ・ 役割と義務</p>
     <h2>あなたがやることと、負う義務</h2>
   </div>
   <ol class="steps">
-    <li><span class="who who--you">あなた</span><div class="body"><b>売り手の情報が購入者に表示される</b><p>営利で売る個人は「事業者」として登録し、氏名・メールアドレス・住所・電話番号が購入者に表示されます <span class="pill">一次確認</span>。公開 API の応答にも住所と電話番号の項目があります。</p></div></li>
-    <li><span class="who who--you">あなた</span><div class="body"><b>アカウント、受け取り方法、公開、価格、利用者への返信</b><p>外に向けた行為は、すべてあなたの行為です。AI社員は実行しません。</p></div></li>
-    <li><span class="who who--you">あなた</span><div class="body"><b>利用許諾(EULA)の確認</b><p>自前の文面が必要です <span class="pill">一次確認</span>。下書きは AI社員が作れますが、法律文書なので、文面はあなたが確認します。</p></div></li>
-    <li><span class="who who--you">あなた</span><div class="body"><b>実行環境の許可リスト</b><p>ビルドには JetBrains の配布元への通信が要ります。この実行環境の許可リストにはまだ入っていません(未検証)。追加の提案は AI社員が出し、あなたが承認します。</p></div></li>
-    <li><span class="who who--ai">AI社員</span><div class="body"><b>実装、テスト、掲載文と利用許諾の下書き、不具合対応の下書き、数字の集計</b><p>新規も更新も人の審査があります(通常3〜4営業日)<span class="pill">一次確認</span>。商品名に他社の商標、「Plugin」「IntelliJ」「JetBrains」は使えません <span class="pill">一次確認</span>。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>売り手の情報が利用者に表示される</b><p>営利で売る個人は「事業者」として登録し、氏名・メールアドレス・住所・電話番号が表示されます <span class="pill">一次確認</span>。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>本人確認書類の写しと銀行口座の提出</b><p>個人は、本人確認書類の写し、住所、電話番号、事業者の登録番号、銀行口座の情報を JetBrains に出します <span class="pill">一次確認</span>。日本の個人が登録番号の欄をどう扱えばよいかは、確認できていません(未取得)。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>アカウント、公開、価格、利用者への返信</b><p>外に向けた行為は、すべてあなたの行為です。AI社員は実行しません。</p></div></li>
+    <li><span class="who who--you">あなた</span><div class="body"><b>利用許諾(EULA)の確認</b><p>自前の文面が必要です <span class="pill">一次確認</span>。下書きは AI社員が作れますが、文面はあなたが確認します。</p></div></li>
+    <li><span class="who who--ai">AI社員</span><div class="body"><b>実装、テスト、掲載文と利用許諾の下書き、不具合対応の下書き、数字の集計</b><p>新規も更新も人の審査があり、かかる期間は保証されません。手数料は15%ですが、1か月前の通知で最大25%まで上がることがあります。商品名はラテン文字で30字以内、他社の有名な名前や商標は使えません <span class="pill">一次確認</span>。</p></div></li>
   </ol>
 </section>
 
+<section id="reference">
+  <div class="col">
+    <p class="eyebrow">参考</p>
+    <h2>調べた範囲の数字</h2>
+  </div>
+  <details>
+    <summary>851言語の対応状況と、未対応の上位20言語</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>状態</th><th class="r">言語の数</th></tr></thead>
+        <tbody>
+          <tr><th>推奨に載っているプラグインがない</th><td class="r">340</td></tr>
+          <tr><th>無料の対応があり、1年以内に更新</th><td class="r">290</td></tr>
+          <tr><th>無料の対応はあるが、1年以上更新がない</th><td class="r">127</td></tr>
+          <tr><th>IDE に標準で入っている</th><td class="r">71</td></tr>
+          <tr><th>有料の対応だけがある</th><td class="r">17</td></tr>
+          <tr><th>拡張子もファイル名も登録がない</th><td class="r">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">「載っていない」は「誰も出していない」ではありません。公開から1〜2か月は載らないことが多いので、名前での検索も合わせて確かめています。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>言語</th><th class="r">リポジトリ数</th><th>判定</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><th>Vim script</th><td class="r">164,094</td><td>見送り</td><td>書く人は Vim の利用者(推測)</td></tr>
+          <tr><th>Visual Basic .NET</th><td class="r">114,675</td><td>対象外</td><td>Rider が標準で対応している(未検証)</td></tr>
+          <tr><th>Processing</th><td class="r">103,584</td><td>見送り</td><td>拡張子が Arduino の古いスケッチと共通で、数が膨らんでいる</td></tr>
+          <tr><th>Emacs Lisp</th><td class="r">78,216</td><td>見送り</td><td>書く人は Emacs の利用者(推測)</td></tr>
+          <tr><th>XSLT</th><td class="r">33,503</td><td>対象外</td><td>IDE に標準で入っている(未検証)</td></tr>
+          <tr><th>Stata</th><td class="r">19,962</td><td>あなたの判断</td><td>他社の製品名。5章</td></tr>
+          <tr><th>Papyrus</th><td class="r">14,269</td><td>扱わない</td><td>ゲームの改造用の言語</td></tr>
+          <tr><th>SAS</th><td class="r">14,258</td><td>あなたの判断</td><td>他社の製品名。5章</td></tr>
+          <tr><th>Portugol</th><td class="r">12,920</td><td>見送り</td><td>学習用の言語(推測)</td></tr>
+          <tr><th>PostScript</th><td class="r">11,660</td><td>見送り</td><td>手で書く人が少ない(推測)</td></tr>
+          <tr><th>Ada</th><td class="r">10,792</td><td>候補</td><td>商品案 1</td></tr>
+          <tr><th>Clarity</th><td class="r">9,738</td><td>扱わない</td><td>暗号資産の契約用の言語</td></tr>
+          <tr><th>Scilab</th><td class="r">7,977</td><td>次点</td><td>専用の画面を使うことが多い(推測)</td></tr>
+          <tr><th>SQF</th><td class="r">7,340</td><td>扱わない</td><td>ゲームの改造用の言語</td></tr>
+          <tr><th>Lex</th><td class="r">5,827</td><td>見送り</td><td>11月に一部有料のプラグインが出た</td></tr>
+          <tr><th>AutoIt</th><td class="r">5,775</td><td>次点</td><td>専用のエディタがある(推測)</td></tr>
+          <tr><th>Raku</th><td class="r">4,778</td><td>次点</td><td>文法が大きく、1本として重い(推測)</td></tr>
+          <tr><th>xBase</th><td class="r">4,695</td><td>候補</td><td>商品案 2</td></tr>
+          <tr><th>Gnuplot</th><td class="r">3,770</td><td>候補</td><td>商品案 3</td></tr>
+          <tr><th>LilyPond</th><td class="r">3,372</td><td>見送り</td><td>12月に無料のプラグインが出た</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary>新しい有料プラグインの累計ダウンロード数と、その読み方</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>公開からの日数</th><th class="r">本数</th><th class="r">下位25%</th><th class="r">中央値</th><th class="r">上位25%</th><th class="r">上位10%</th></tr></thead>
+        <tbody>
+          <tr><th>0〜30日</th><td class="r">76</td><td class="r">19</td><td class="r">28</td><td class="r">36</td><td class="r">60</td></tr>
+          <tr><th>31〜90日</th><td class="r">171</td><td class="r">21</td><td class="r">61</td><td class="r">107</td><td class="r">206</td></tr>
+          <tr><th>91〜365日</th><td class="r">193</td><td class="r">131</td><td class="r">269</td><td class="r">718</td><td class="r">2,698</td></tr>
+          <tr><th>366〜730日</th><td class="r">83</td><td class="r">319</td><td class="r">694</td><td class="r">3,561</td><td class="r">14,252</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">この数字は「利用者の数」ではありません。更新のたびの取り直し、30日の試用、中身に関係なく付く回数(版を1つ出すと14〜20回)が含まれています。版ごとの数字から推定した「版を出すたびに付く回数」の中央値は 21 で、中身に関係なく付く回数とほぼ同じでした。初版ではこの数字を有料の利用者数の上限のように扱っていましたが、自動更新は利用者が選ぶ設定なので、上限とは言えません。</p>
+  </details>
+</section>
+
 <footer class="col small muted">
-  <p>数字の出どころ: <code>company/research/jetbrains-scan-2026-12-20.json</code>(売り場の集計)、<code>jetbrains-gaps-2026-12-20.json</code>(未対応の形式)、<code>jetbrains-forecast-assumptions.json</code> と <code>jetbrains-forecast-2026-12-20.json</code>(予測の入力と結果)。取得と計算は <code>ops/jetbrains-scan.mjs</code>、<code>ops/jetbrains-gaps.mjs</code>、<code>ops/jetbrains-analyze.mjs</code>。文章版は <code>company/research/jetbrains-portfolio.md</code>。</p>
-  <p>この調査の限界: 販売数、有料に変わる割合、試用の開始数は公開されていません。予測の幅のほとんどは、この仮定から来ています。候補の言語の利用者が JetBrains の IDE をどのくらい使っているかは未取得です。取得は2026年12月20日の1回で、新規登録が急増している時期なので、数週間で状況が変わります。リポジトリには、売り手の名前・住所・連絡先を保存していません。</p>
+  <p>数字の出どころ: <code>company/research/jetbrains-scan-2026-12-20.json</code>(売り場の集計)、<code>jetbrains-checks-2026-12-22.json</code>(レビューで測った値)、<code>jetbrains-gaps-2026-12-20.json</code>(未対応の形式)、<code>jetbrains-forecast-assumptions.json</code> と <code>jetbrains-forecast-2026-12-20.json</code>(予測の入力と結果)。文章版は <code>company/research/jetbrains-portfolio.md</code> で、訂正の一覧は12章にあります。</p>
+  <p>区分の意味: 「実測」は公開 API から取得して集計した値、「一次確認」は公式の文書を直接読んだ事実、「仮定・未検証・未取得」はその文字どおりです。</p>
+  <p>この調査の限界: 販売数、有料に変わる割合、試用の開始数は公開されていません。推奨に載るかどうかは JetBrains の判断で、事前には分かりません。候補の言語の利用者が JetBrains の IDE をどのくらい使っているかは未取得です。新規登録が急増している時期なので、数週間で状況が変わります。リポジトリには、売り手の名前・住所・連絡先を保存していません。</p>
   <p>この資料は AI(Claude)が作成しました。金額の予測は収入を約束するものではありません。</p>
 </footer>
 

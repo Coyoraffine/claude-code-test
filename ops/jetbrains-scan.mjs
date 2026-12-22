@@ -8,28 +8,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { getJson, mapPool, monotoneCreated, sellerOf } from './store-scan.mjs';
+import { getJson, getOr, mapPool, monotoneCreated, sellerOf } from './store-scan.mjs';
 
 const API = 'https://plugins.jetbrains.com/api';
 
-/** 価格の応答から、個人・法人 × 月額・年額の初年度価格(数値)だけを取り出す。 */
+/**
+ * 価格の応答から、個人・法人 × 月額・年額(初年度)・買い切りの価格(数値)だけを取り出す。
+ * 買い切り(perpetual)は月額・年額と排他で、応答の形も違う(firstYear がなく、price が直接入る)。
+ */
 export function pricesOf(res) {
-  const pick = (kind, period) => {
-    const v = Number(res?.pluginInfo?.[kind]?.[period]?.firstYear?.price);
-    return Number.isFinite(v) ? v : null;
-  };
+  const num = (x) => { const v = Number(x); return x != null && Number.isFinite(v) ? v : null; };
+  const pick = (kind, period) => num(res?.pluginInfo?.[kind]?.[period]?.firstYear?.price);
+  const once = (kind) => num(res?.pluginInfo?.[kind]?.perpetual?.price);
   return {
     currency: res?.currency?.iso ?? null,
-    personal_monthly: pick('personal', 'monthly'), personal_annual: pick('personal', 'annual'),
-    commercial_monthly: pick('commercial', 'monthly'), commercial_annual: pick('commercial', 'annual'),
+    personal_monthly: pick('personal', 'monthly'), personal_annual: pick('personal', 'annual'), personal_perpetual: once('personal'),
+    commercial_monthly: pick('commercial', 'monthly'), commercial_annual: pick('commercial', 'annual'), commercial_perpetual: once('commercial'),
   };
 }
 
-export async function scanCatalog(log) {
+export async function scanCatalog(log, failures = []) {
   const offsets = Array.from({ length: 500 }, (_, i) => i * 20);
   let done = 0;
   const pages = await mapPool(offsets, 6, async (offset) => {
-    const d = await getJson(`${API}/searchPlugins?max=20&offset=${offset}&orderBy=downloads`).catch(() => ({ plugins: [] }));
+    const d = await getOr(`${API}/searchPlugins?max=20&offset=${offset}&orderBy=downloads`, { plugins: [] }, failures);
     done += 1;
     if (done % 100 === 0) log?.(`  catalog ${done * 20} 件`);
     return d.plugins.map((x) => ({
@@ -56,7 +58,7 @@ export function releasesOf(updates) {
   return [...by.entries()].sort(([x], [y]) => y.localeCompare(x)).map(([date, downloads]) => ({ date, downloads }));
 }
 
-export async function scanPaid(now, log) {
+export async function scanPaid(now, log, failures = []) {
   const list = [];
   for (const model of ['PAID', 'FREEMIUM']) {
     for (let offset = 0; ; offset += 20) {
@@ -69,9 +71,9 @@ export async function scanPaid(now, log) {
   let done = 0;
   const rows = await mapPool(list, 6, async (x) => {
     const [ups, detail, price] = await Promise.all([
-      getJson(`${API}/plugins/${x.seq}/updates?size=2000`).catch(() => []),
-      getJson(`${API}/plugins/${x.seq}`).catch(() => null),
-      getJson(`${API}/marketplace/plugin/${x.seq}/prices?countryCode=US`).catch(() => null),
+      getOr(`${API}/plugins/${x.seq}/updates?size=2000`, [], failures),
+      getOr(`${API}/plugins/${x.seq}`, null, failures),
+      getOr(`${API}/marketplace/plugin/${x.seq}/prices?countryCode=US`, null, failures), // 404 は「公開の価格がない」
     ]);
     const first = Math.min(...ups.map((u) => Number(u.cdate)).filter(Boolean));
     done += 1;
@@ -92,6 +94,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const now = new Date();
   const log = (m) => console.error(m);
   fs.mkdirSync(dir, { recursive: true });
-  if (only !== 'paid') fs.writeFileSync(path.join(dir, 'catalog.json'), JSON.stringify({ fetched_at: now.toISOString(), rows: await scanCatalog(log) }));
-  if (only !== 'catalog') fs.writeFileSync(path.join(dir, 'paid.json'), JSON.stringify({ fetched_at: now.toISOString(), rows: await scanPaid(now, log) }));
+  const save = async (file, scan) => {
+    const failures = []; // 取得できなかった項目。0件でなければ、集計は欠けている
+    const rows = await scan(failures);
+    fs.writeFileSync(path.join(dir, file), JSON.stringify({ fetched_at: now.toISOString(), failures, rows }));
+    log(`${file}: ${rows.length} 件、取得の失敗 ${failures.length} 件`);
+  };
+  if (only !== 'paid') await save('catalog.json', (f) => scanCatalog(log, f));
+  if (only !== 'catalog') await save('paid.json', (f) => scanPaid(now, log, f));
 }
