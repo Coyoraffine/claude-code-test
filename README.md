@@ -34,6 +34,7 @@ Claude Code の定期実行(クラウドのスケジュールタスク)で動く
 
 - **承認区分は規則で決まる。** どの変更が自動マージ可能かは [`company/policy.json`](company/policy.json) の `auto_merge_paths` が決め、判定は main 側のスクリプトで行います。AI社員が PR の中で方針を緩めても、その PR には適用されません。
 - **AI社員は自分の権限を広げられない。** 方針、事業の約束([`company/CHARTER.md`](company/CHARTER.md): 事業モデル・目標・撤退基準)、手順書、検査ツール、ワークフロー、テスト、憲法(`CLAUDE.md`)は保護パスで、変更には必ずあなたのマージが必要です。商品のフォルダの中に置いた `CLAUDE.md` や `.claude/` も、次のセッションが読み込むので同じ扱いです。
+- **main への直接の push と、PR のマージは止める。** Claude Code のセッションでは、[`.claude/settings.json`](.claude/settings.json) の禁止規則と、push の送り先を調べる [`ops/git-hooks/pre-push`](ops/git-hooks/pre-push) が止めます。あなたがこのリポジトリで Claude Code と対話するときも同じです(あなたが自分の端末で行う push は止めません)。
 - **課題のルールも変えられない。** 完了条件・依存・担当の変更、止めた課題の再開、試行回数の巻き戻し、完了した状態での課題の追加は、自動では通りません。
 - **あなたの指示は、成果と切り離して受け付ける。** 指示を課題にするだけの PR を先に出すので、成果を却下しても指示は消えません。
 - **検査できないものは自動で通さない。** 画像などのバイナリ、リンク、UTF-8 でない文章は、規則で中身を確かめられないので、あなたの確認に回ります。
@@ -45,7 +46,13 @@ Claude Code の定期実行(クラウドのスケジュールタスク)で動く
 - **予算。** 1日の実行回数、承認待ち PR の件数、1課題の試行回数に上限があり、達すると止まります。着手した時点で「作業中」の PR を出すので、途中で落ちた回も数えられ、ダッシュボードに出ます。
 - **緊急停止。** `company/HALT` があると、AI社員は何もせずに終了し、出ている PR の自動マージも止まります。
 
-**この安全装置の限界。** 上の検査が働くのは、変更が PR を通ったときだけです。定期実行の AI社員は、あなたの GitHub アカウントとして作業し、push 先のブランチも制限されません([公式の説明](https://code.claude.com/docs/en/routines))。main に直接 push しない・自分ではマージしないという約束は手順書で決めているだけで、破れないように止める仕組みはありません。最低限の備えとして、初期設定の4で、main の履歴を消せないようにしてください(何が起きても、元の状態に戻せます)。
+**この安全装置の限界。** 上の検査が働くのは、変更が PR を通ったときだけです。main への直接の push とマージを止める設定は、うっかりを防ぐためのもので、壁ではありません。
+
+- マージの禁止は、命令の書き方で見分けています。`bash -c` で包んだものやスクリプトの中のものは、止められないことがあります([公式の説明](https://code.claude.com/docs/en/permissions))。
+- リポジトリを2つ以上つないだセッションと、Claude のプロジェクトから始めたセッションでは、この設定が読み込まれません([公式の説明](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions))。
+- AI社員はあなたの GitHub アカウントとして作業し、GitHub の側では push 先が制限されません([公式の説明](https://code.claude.com/docs/en/routines))。
+
+最低限の備えとして、初期設定の4で、main の履歴を消せないようにしてください(何が起きても、元の状態に戻せます)。
 
 ## 初期設定(一度だけ)
 
@@ -57,7 +64,7 @@ Claude Code の定期実行(クラウドのスケジュールタスク)で動く
    GitHub の画面なら、ファイルを開いて鉛筆アイコン(Edit)を押し、ファイル名欄を `../../.github/workflows/company-gate.yml` のように書き換えてコミットすれば移動できます。手元の git なら `git mv ops/workflows/*.yml .github/workflows/ && git commit -m "Install company workflows" && git push`。
 3. **既存の `claude-code-review.yml` から AI社員の PR を外す(推奨)。** このワークフローは、PR を出したときと push のたびに、API 課金のレビューを実行します(`ANTHROPIC_API_KEY` を登録している場合)。AI社員は1回の実行で2回以上 push するので、外さないとそのたびに課金されます。`claude-review` ジョブに `if: ${{ !startsWith(github.head_ref, 'claude/') }}` を1行足してください。
 4. **main の履歴を消せないようにする。** リポジトリの Settings にある Rulesets で「New branch ruleset」を作り、対象を既定のブランチ(main)、Enforcement status を Active にして、「Restrict deletions」と「Block force pushes」に印が付いていることを確かめて保存してください。例外(bypass)には誰も入れません。「Require a pull request before merging」は入れないでください。ダッシュボードを書き直すワークフローまで止まるおそれがあります。
-5. Claude Code のスケジュールタスクを2つ作る。
+5. Claude Code のスケジュールタスクを2つ作る。つなぐリポジトリは、この1つだけにする(2つ以上だと、main を守る設定が読み込まれない)。
    - 1日2回: 「`ops/heartbeat.md` を読んで、その手順どおりに1回分を実行する」
    - 週1回: 「`ops/weekly-review.md` を読んで、その手順どおりに実行する」
 6. 事業モデルを決め、販売基盤のアカウントを開設して接続する(課題 T-0001)。

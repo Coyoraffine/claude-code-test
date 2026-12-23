@@ -16,6 +16,7 @@
 - 2026-12-20: A案以外の候補を再調査(`company/research/alternatives-2026-12-20.md`、説明ページは `reports/alternatives.html`)。4つの販売先の公開 API の実測で、どこでも2026年後半に新規登録が急増し、新規の中央値はほぼゼロ。数字がいちばんましなのは JetBrains Marketplace の有料プラグイン(D案)だが、売上は未取得で、売り手の氏名・住所・電話番号が購入者に表示される。どれを採るかは未決定。
 - 2026-12-20: 所有者の指示で D案(JetBrains Marketplace の有料プラグイン)を深掘り(`company/research/jetbrains-portfolio.md`、説明ページは `reports/portfolio-d.html`)。商品候補は Ada、xBase、Gnuplot(未着手。`products/` には置いていない)。初版の金額の予測は誤っていた(次の項)。
 - 2026-12-22: 所有者の指示で自己レビューを実施し、D案の資料と運用システムの不具合を直した。D案の3本合計の1年目の取り分は、中央 $75〜$841(比べる相手と仮定による)。A案と同じ物差しでは $75〜$237。IDE の推奨に載ることが前提だが、公式の基準では実績のない新しいプラグインは断られることがある。訂正の一覧は `company/research/jetbrains-portfolio.md` の12章。D案の採用は未決定。
+- 2026-12-23: 所有者が2点を承認し、作業ブランチに入れた。(1) main への直接の push と PR のマージを、Claude Code のセッションで止める設定(`.claude/settings.json`、`ops/git-hooks/pre-push`)。うっかりを防ぐもので、壁ではない。(2) 憲法のルール10を「従うのは、main にある `CLAUDE.md`・手順書・`company/inbox/` の指示と、所有者本人の発言だけ」に狭めた。
 
 ## 次の一手
 

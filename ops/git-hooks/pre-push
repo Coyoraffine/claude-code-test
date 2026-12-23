@@ -1,0 +1,13 @@
+#!/bin/sh
+# git の pre-push フック: Claude Code のセッションから main へ直接 push するのを止める。
+# .claude/settings.json の SessionStart が、このフォルダーを core.hooksPath に設定する。
+# 所有者が自分の端末で行う push(CLAUDECODE が無い)は止めない。
+# git は、更新する先を1行ずつ標準入力に渡す: <手元の ref> <手元の SHA> <送り先の ref> <送り先の SHA>
+[ -n "${CLAUDECODE:-}" ] || exit 0
+
+while read -r from_ref from_sha to_ref to_sha; do
+  if [ "$to_ref" = refs/heads/main ]; then
+    echo 'main への直接の push は止めています。「git switch -c claude/<名前>」で自分のブランチに移り、push して PR を出してください。マージは GitHub Actions か所有者が行います。' >&2
+    exit 1
+  fi
+done

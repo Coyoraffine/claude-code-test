@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git push * main)",
+      "Bash(git push *:main)",
+      "Bash(git push *--no-verify*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *auto_merge*)",
+      "Bash(gh api */merges*)",
+      "Bash(gh api *refs/heads/main*)",
+      "Bash(gh api *PUT*contents/*)",
+      "Bash(gh api *contents/*PUT*)",
+      "Bash(gh api *DELETE*contents/*)",
+      "Bash(gh api *contents/*DELETE*)",
+      "Bash(curl *pulls/*/merge*)",
+      "mcp__github__merge_pull_request",
+      "mcp__github__enable_pr_auto_merge",
+      "mcp__github__push_files(branch:main)",
+      "mcp__github__create_or_update_file(branch:main)",
+      "mcp__github__delete_file(branch:main)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -C \"$CLAUDE_PROJECT_DIR\" config core.hooksPath ops/git-hooks"
+          }
+        ]
+      }
+    ]
+  }
+}
